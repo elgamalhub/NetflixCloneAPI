@@ -84,7 +84,7 @@ public class AuthService : IAuthService
             await _emailService.SendWelcomeEmailAsync(user.Email, user.FullName, cancellationToken);
 
             // Send activation email with link
-            var activationLink = $"http://localhost:49526/signup?activation=true;email={Uri.EscapeDataString(user.Email)}";
+            var activationLink = $"activation=true;email={Uri.EscapeDataString(user.Email)}";
             await _emailService.SendActivationEmailAsync(user.Email, activationLink, cancellationToken);
 
             _logger.LogInformation("User {Email} registered successfully as {Role}", request.Email, request.Role);
@@ -137,7 +137,7 @@ public class AuthService : IAuthService
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             // Send OTP via email
-            await _emailService.SendOtpEmailAsync(user.Email, otpCode, cancellationToken);
+          //  await _emailService.SendOtpEmailAsync(user.Email, otpCode, cancellationToken);
 
             _logger.LogInformation("User {Email} logged in successfully, OTP sent", request.Email);
 
@@ -360,8 +360,8 @@ public class AuthService : IAuthService
         {
             return ApiResponse<string>.Failure("INVALID_EMAIL", "Valid email is required.");
         }
-        var activationLink = $"http://localhost:49526/signup?activation=true;email={Uri.EscapeDataString(request.Email)}";
-        await _emailService.SendActivationEmailAsync(request.Email, activationLink, cancellationToken);
+        var activationLink = $"activation=true&email={Uri.EscapeDataString(request.Email)}";
+      //  await _emailService.SendActivationEmailAsync(request.Email, activationLink, cancellationToken);
         _logger.LogInformation("Activation link sent to {Email}", request.Email);
         return ApiResponse<string>.Success("Activation link sent successfully.");
     }

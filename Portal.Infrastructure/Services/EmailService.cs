@@ -74,22 +74,23 @@ public class EmailService : IEmailService
     {
         try
         {
-   var subject = "Activate Your Account";
-     var body = $@"
+       var baseUrl = _configuration["FrontEnd:BaseUrl"] ?? "http://localhost:4200/signup?";
+       var subject = "Activate Your Account";
+        var body = $@"
      <h2>Activate Your Account</h2>
-     <p>Please click the link below to activate your account:</p>
-        <p><a href='{activationLink}' style='background-color: #4CAF50; color: white; padding: 14px 20px; text-decoration: none; border-radius: 4px; display: inline-block;'>Activate Account</a></p>
-                <p>Or copy and paste this link into your browser:</p>
-    <p>{activationLink}</p>
-      <p>If you did not request this, please ignore this email.</p>
+  <p>Please click the link below to activate your account:</p>
+   <p><a href='{baseUrl}{activationLink}' style='background-color: #4CAF50; color: white; padding: 14px 20px; text-decoration: none; border-radius: 4px; display: inline-block;'>Activate Account</a></p>
+   <p>Or copy and paste this link into your browser:</p>
+ <p>{baseUrl}{activationLink}</p>
+<p>If you did not request this, please ignore this email.</p>
    ";
      
-         await SendEmailAsync(toEmail, subject, body, cancellationToken);
+      await SendEmailAsync(toEmail, subject, body, cancellationToken);
         _logger.LogInformation("Activation email sent to {Email}", toEmail);
         }
-        catch (Exception ex)
+     catch (Exception ex)
         {
-            _logger.LogError(ex, "Failed to send activation email to {Email}", toEmail);
+ _logger.LogError(ex, "Failed to send activation email to {Email}", toEmail);
             throw;
   }
     }
