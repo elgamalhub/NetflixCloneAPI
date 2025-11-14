@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Portal.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialWithOTPSeed : Migration
+    public partial class InitialCreate_2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -42,6 +42,25 @@ namespace Portal.Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Roles", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Todos",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    NameAr = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NameEn = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    DescriptionAr = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    DescriptionEn = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsCompleted = table.Column<bool>(type: "bit", nullable: false),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Todos", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -140,9 +159,9 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "Id", "CreatedAt", "Description", "Name" },
                 values: new object[,]
                 {
-                    { new Guid("11111111-1111-1111-1111-111111111111"), new DateTime(2025, 11, 12, 21, 59, 12, 690, DateTimeKind.Utc).AddTicks(4573), "Administrator with full system access", "Admin" },
-                    { new Guid("22222222-2222-2222-2222-222222222222"), new DateTime(2025, 11, 12, 21, 59, 12, 690, DateTimeKind.Utc).AddTicks(4956), "Seller who can manage products and orders", "Seller" },
-                    { new Guid("33333333-3333-3333-3333-333333333333"), new DateTime(2025, 11, 12, 21, 59, 12, 690, DateTimeKind.Utc).AddTicks(4958), "Customer who can browse and purchase products", "Customer" }
+                    { new Guid("11111111-1111-1111-1111-111111111111"), new DateTime(2025, 11, 14, 17, 22, 8, 538, DateTimeKind.Utc).AddTicks(5782), "Administrator with full system access", "Admin" },
+                    { new Guid("22222222-2222-2222-2222-222222222222"), new DateTime(2025, 11, 14, 17, 22, 8, 538, DateTimeKind.Utc).AddTicks(6157), "Seller who can manage products and orders", "Seller" },
+                    { new Guid("33333333-3333-3333-3333-333333333333"), new DateTime(2025, 11, 14, 17, 22, 8, 538, DateTimeKind.Utc).AddTicks(6159), "Customer who can browse and purchase products", "Customer" }
                 });
 
             migrationBuilder.InsertData(
@@ -150,9 +169,9 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "Id", "Address", "CreatedAt", "Email", "FullName", "IsActive", "IsEmailVerified", "ModifiedAt", "PasswordHash", "PhoneNumber" },
                 values: new object[,]
                 {
-                    { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), "123 Admin Street, Admin City", new DateTime(2025, 11, 12, 21, 59, 12, 959, DateTimeKind.Utc).AddTicks(9008), "admin@mail.com", "Admin User", true, true, null, "AQAAAAIAAYagAAAAEHXRPzD9vnfPzz/nKgBktwsBFDMEyZtoXKJnTFESAolMWpxUhJbnIkRMMnCH8ATCbw==", "+1234567890" },
-                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), "456 Seller Avenue, Seller City", new DateTime(2025, 11, 12, 21, 59, 12, 959, DateTimeKind.Utc).AddTicks(9020), "seller@mail.com", "Seller User", true, true, null, "AQAAAAIAAYagAAAAEOvLth82xDyL96EBtauHUlbnNXJKjvI3h5OgyO7lUU7SfOVibNAF9CTJsgAygphz3A==", "+1234567891" },
-                    { new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), "789 Customer Road, Customer City", new DateTime(2025, 11, 12, 21, 59, 12, 959, DateTimeKind.Utc).AddTicks(9022), "customer@mail.com", "Customer User", true, true, null, "AQAAAAIAAYagAAAAENAcHIKZkI/Tx+QMEXiHUA1C2jk+W27s9fk+BVjV0sPUTh1Vi7+qIqCQleasOx1ZSQ==", "+1234567892" }
+                    { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), "123 Admin Street, Admin City", new DateTime(2025, 11, 14, 17, 22, 8, 828, DateTimeKind.Utc).AddTicks(9444), "admin@mail.com", "Admin User", true, true, null, "AQAAAAIAAYagAAAAEKj+5S0q1OZ4tlh1e3InARB/x/Ialh9LOpSVDQU4HbxIeQywx2TWVofGw7+XAUtCZw==", "+1234567890" },
+                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), "456 Seller Avenue, Seller City", new DateTime(2025, 11, 14, 17, 22, 8, 828, DateTimeKind.Utc).AddTicks(9473), "seller@mail.com", "Seller User", true, true, null, "AQAAAAIAAYagAAAAELWfagRotCSnkP9umr9Tm5S0KeKShrlKqIpcvjLjp4BLCVXWIK/xJ7Xa1pMhGpu7SQ==", "+1234567891" },
+                    { new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), "789 Customer Road, Customer City", new DateTime(2025, 11, 14, 17, 22, 8, 828, DateTimeKind.Utc).AddTicks(9476), "customer@mail.com", "Customer User", true, true, null, "AQAAAAIAAYagAAAAEOT7yoH8Hsny0puB9Jkv0UAXK5xtyCB6Zow28jGOhKK81dC38eiFVsv3lwJQO6D9wg==", "+1234567892" }
                 });
 
             migrationBuilder.InsertData(
@@ -170,9 +189,9 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "RoleId", "UserId", "AssignedAt" },
                 values: new object[,]
                 {
-                    { new Guid("11111111-1111-1111-1111-111111111111"), new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), new DateTime(2025, 11, 12, 21, 59, 12, 960, DateTimeKind.Utc).AddTicks(2484) },
-                    { new Guid("22222222-2222-2222-2222-222222222222"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), new DateTime(2025, 11, 12, 21, 59, 12, 960, DateTimeKind.Utc).AddTicks(2870) },
-                    { new Guid("33333333-3333-3333-3333-333333333333"), new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), new DateTime(2025, 11, 12, 21, 59, 12, 960, DateTimeKind.Utc).AddTicks(2870) }
+                    { new Guid("11111111-1111-1111-1111-111111111111"), new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), new DateTime(2025, 11, 14, 17, 22, 8, 829, DateTimeKind.Utc).AddTicks(3637) },
+                    { new Guid("22222222-2222-2222-2222-222222222222"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), new DateTime(2025, 11, 14, 17, 22, 8, 829, DateTimeKind.Utc).AddTicks(4000) },
+                    { new Guid("33333333-3333-3333-3333-333333333333"), new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), new DateTime(2025, 11, 14, 17, 22, 8, 829, DateTimeKind.Utc).AddTicks(4001) }
                 });
 
             migrationBuilder.CreateIndex(
@@ -220,6 +239,9 @@ namespace Portal.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "RefreshTokens");
+
+            migrationBuilder.DropTable(
+                name: "Todos");
 
             migrationBuilder.DropTable(
                 name: "UserRoles");

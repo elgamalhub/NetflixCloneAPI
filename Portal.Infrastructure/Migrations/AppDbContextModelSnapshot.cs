@@ -72,15 +72,6 @@ namespace Portal.Infrastructure.Migrations
                             ExpiryDate = new DateTime(2034, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsUsed = false,
                             UserId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")
-                        },
-                        new
-                        {
-                            Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff"),
-                            Code = "123456",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ExpiryDate = new DateTime(2034, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            IsUsed = false,
-                            UserId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc")
                         });
                 });
 
@@ -184,23 +175,16 @@ namespace Portal.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            CreatedAt = new DateTime(2025, 11, 13, 9, 23, 7, 813, DateTimeKind.Utc).AddTicks(5798),
+                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 539, DateTimeKind.Utc).AddTicks(5951),
                             Description = "Administrator with full system access",
                             Name = "Admin"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
-                            CreatedAt = new DateTime(2025, 11, 13, 9, 23, 7, 813, DateTimeKind.Utc).AddTicks(6135),
-                            Description = "Seller who can manage products and orders",
-                            Name = "Seller"
-                        },
-                        new
-                        {
-                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
-                            CreatedAt = new DateTime(2025, 11, 13, 9, 23, 7, 813, DateTimeKind.Utc).AddTicks(6136),
-                            Description = "Customer who can browse and purchase products",
-                            Name = "Customer"
+                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 539, DateTimeKind.Utc).AddTicks(6332),
+                            Description = "Subscriber who can manage products and orders",
+                            Name = "Subscriber"
                         });
                 });
 
@@ -300,37 +284,25 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             Address = "123 Admin Street, Admin City",
-                            CreatedAt = new DateTime(2025, 11, 13, 9, 23, 8, 76, DateTimeKind.Utc).AddTicks(3081),
+                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 736, DateTimeKind.Utc).AddTicks(5993),
                             Email = "admin@mail.com",
                             FullName = "Admin User",
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEOpJS6ms+PsshZxTyjfsr/M+be5ZCUDDpKJ48cJeJ/iSOLa2pihE5idBne9niUmi+g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEvzzN3aL3Kw4aZjA3ZZnGs9TzREqoK++FiUDGtkVvjxmtIi/CK3bjSYmPdJ1xUtDg==",
                             PhoneNumber = "+1234567890"
                         },
                         new
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            Address = "456 Seller Avenue, Seller City",
-                            CreatedAt = new DateTime(2025, 11, 13, 9, 23, 8, 76, DateTimeKind.Utc).AddTicks(3091),
-                            Email = "seller@mail.com",
-                            FullName = "Seller User",
+                            Address = "456 Subscriber Avenue, Subscriber City",
+                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 736, DateTimeKind.Utc).AddTicks(6017),
+                            Email = "subscriber@mail.com",
+                            FullName = "Subscriber User",
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAECmgg2EIcJGzFHQZU8zx2FWnqm3protZjfqi2wLj14LhXf+KoHGEs045pwr5eOOjxA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJJ4vWZtJoyQqRldIrRh9yFWDUwcVtlaR5fp1BowQaknyvuYxDJKfL9q27MesiUpCg==",
                             PhoneNumber = "+1234567891"
-                        },
-                        new
-                        {
-                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
-                            Address = "789 Customer Road, Customer City",
-                            CreatedAt = new DateTime(2025, 11, 13, 9, 23, 8, 76, DateTimeKind.Utc).AddTicks(3092),
-                            Email = "customer@mail.com",
-                            FullName = "Customer User",
-                            IsActive = true,
-                            IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEHjwKvgd2PeokfZXqcfBcFvT6qj0is0ZiEExxqRIPhpJ3mx1b3o1N0XbPNfLlT7XjA==",
-                            PhoneNumber = "+1234567892"
                         });
                 });
 
@@ -356,19 +328,13 @@ namespace Portal.Infrastructure.Migrations
                         {
                             UserId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111"),
-                            AssignedAt = new DateTime(2025, 11, 13, 9, 23, 8, 76, DateTimeKind.Utc).AddTicks(6389)
+                            AssignedAt = new DateTime(2025, 11, 14, 17, 27, 34, 737, DateTimeKind.Utc).AddTicks(247)
                         },
                         new
                         {
                             UserId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222"),
-                            AssignedAt = new DateTime(2025, 11, 13, 9, 23, 8, 76, DateTimeKind.Utc).AddTicks(6723)
-                        },
-                        new
-                        {
-                            UserId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
-                            RoleId = new Guid("33333333-3333-3333-3333-333333333333"),
-                            AssignedAt = new DateTime(2025, 11, 13, 9, 23, 8, 76, DateTimeKind.Utc).AddTicks(6724)
+                            AssignedAt = new DateTime(2025, 11, 14, 17, 27, 34, 737, DateTimeKind.Utc).AddTicks(606)
                         });
                 });
 

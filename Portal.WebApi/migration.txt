@@ -1,0 +1,27 @@
+# 1. Create new migration
+dotnet ef migrations add InitialCreate --project Portal.Infrastructure --startup-project Portal.WebApi
+
+# 2. Create and seed database
+dotnet ef database update --project Portal.Infrastructure --startup-project Portal.WebApi
+================================================
+
+# 1. Drop existing database
+dotnet ef database drop --project Portal.Infrastructure --startup-project Portal.WebApi --force
+
+# 2. Remove all migrations (if needed)
+Remove-Item -Path "Portal.Infrastructure\Migrations" -Recurse -Force
+===============================================
+# 1. Drop database
+dotnet ef database drop --project Portal.Infrastructure --startup-project Portal.WebApi --force
+
+# 2. Recreate from existing migrations
+dotnet ef database update --project Portal.Infrastructure --startup-project Portal.WebApi
+===================
+# 1. Remove last migration
+dotnet ef migrations remove --project Portal.Infrastructure --startup-project Portal.WebApi --force
+
+# 2. Recreate migration with changes
+dotnet ef migrations add FixedMigration --project Portal.Infrastructure --startup-project Portal.WebApi
+
+# 3. Update database
+dotnet ef database update --project Portal.Infrastructure --startup-project Portal.WebApi

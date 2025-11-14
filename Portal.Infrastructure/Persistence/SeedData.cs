@@ -8,16 +8,13 @@ public static class SeedData
 {
     // Predefined GUIDs for consistency
     public static readonly Guid AdminRoleId = Guid.Parse("11111111-1111-1111-1111-111111111111");
-    public static readonly Guid SellerRoleId = Guid.Parse("22222222-2222-2222-2222-222222222222");
-    public static readonly Guid CustomerRoleId = Guid.Parse("33333333-3333-3333-3333-333333333333");
+    public static readonly Guid SubscriberRoleId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
     public static readonly Guid AdminUserId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
-    public static readonly Guid SellerUserId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
-    public static readonly Guid CustomerUserId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc");
+    public static readonly Guid SubscriberUserId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
 
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
-    public static readonly Guid SellerOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
-    public static readonly Guid CustomerOtpId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff");
+    public static readonly Guid SubscriberOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
 
     public static void ConfigureSeedData(ModelBuilder modelBuilder)
     {
@@ -43,8 +40,8 @@ public static class SeedData
         return new List<Role>
         {
             new Role(AdminRoleId, "Admin", "Administrator with full system access"),
-            new Role(SellerRoleId, "Seller", "Seller who can manage products and orders"),
-            new Role(CustomerRoleId, "Customer", "Customer who can browse and purchase products")
+            new Role(SubscriberRoleId, "Subscriber", "Subscriber who can manage products and orders")
+          
         };
     }
 
@@ -63,36 +60,25 @@ public static class SeedData
             true
         );
 
-        var sellerUser = new User(
-            SellerUserId,
-            "seller@mail.com",
+        var subscriberUser = new User(
+            SubscriberUserId,
+            "subscriber@mail.com",
             string.Empty,
-            "Seller User",
+            "Subscriber User",
             "+1234567891",
-            "456 Seller Avenue, Seller City",
+            "456 Subscriber Avenue, Subscriber City",
             true
         );
 
-        var customerUser = new User(
-            CustomerUserId,
-            "customer@mail.com",
-            string.Empty,
-            "Customer User",
-            "+1234567892",
-            "789 Customer Road, Customer City",
-            true
-        );
+   
 
         // Hash passwords
         var adminPasswordHash = passwordHasher.HashPassword(adminUser, "Admin@123");
-        var sellerPasswordHash = passwordHasher.HashPassword(sellerUser, "Seller@123");
-        var customerPasswordHash = passwordHasher.HashPassword(customerUser, "Customer@123");
-
+        var subscriberPasswordHash = passwordHasher.HashPassword(subscriberUser, "Subscriber@123");
         return new List<User>
         {
             new User(AdminUserId, "admin@mail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true),
-            new User(SellerUserId, "seller@mail.com", sellerPasswordHash, "Seller User", "+1234567891", "456 Seller Avenue, Seller City", true),
-            new User(CustomerUserId, "customer@mail.com", customerPasswordHash, "Customer User", "+1234567892", "789 Customer Road, Customer City", true)
+            new User(SubscriberUserId, "subscriber@mail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true),
         };
     }
 
@@ -101,8 +87,7 @@ public static class SeedData
         return new List<UserRole>
         {
             new UserRole(AdminUserId, AdminRoleId),
-            new UserRole(SellerUserId, SellerRoleId),
-            new UserRole(CustomerUserId, CustomerRoleId)
+            new UserRole(SubscriberUserId, SubscriberRoleId),
         };
     }
 
@@ -115,8 +100,7 @@ public static class SeedData
         return new List<OTP>
         {
             new OTP(AdminOtpId, AdminUserId, "123456", createdAt, expiryDate, false),
-            new OTP(SellerOtpId, SellerUserId, "123456", createdAt, expiryDate, false),
-            new OTP(CustomerOtpId, CustomerUserId, "123456", createdAt, expiryDate, false)
+            new OTP(SubscriberOtpId, SubscriberUserId, "123456", createdAt, expiryDate, false),
         };
     }
 }
