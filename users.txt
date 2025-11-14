@@ -1,0 +1,12 @@
+=====================login
+{
+  "email": "admin@mail.com",
+  "password": "Admin@123"
+}
+==================otp==============
+{
+  "email": "admin@mail.com",
+  "password": "Admin@123",
+  "otp": "123456"
+}
+===================================
