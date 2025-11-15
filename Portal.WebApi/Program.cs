@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddWebApiServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -24,17 +25,20 @@ if (app.Environment.IsDevelopment())
     await dbContext.Database.MigrateAsync();
 }
 
-// Redirect root to Swagger UI
-app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
-
 app.UseHttpsRedirection();
 
-// Enable CORS - Must be before Authentication and Authorization
+// Enable CORS - MUST be before MapHub for SignalR to work
 app.UseCors("AllowFrontend");
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Map SignalR hub AFTER CORS is enabled
+app.MapHub<NotificationHub>("/notificationHub");
+
+// Redirect root to Swagger UI
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 app.Run();
