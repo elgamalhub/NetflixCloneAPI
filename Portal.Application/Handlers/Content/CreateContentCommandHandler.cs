@@ -1,59 +1,52 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Portal.Application.Commands.Content;
-using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    //public class CreateContentCommandHandler : IRequestHandler<CreateContentCommand, Guid>
-    //{
+    public class CreateContentCommandHandler : IRequestHandler<CreateContentCommand, Guid>
+    {
+        private readonly IUnitOfWork _uow;
 
-    //    private readonly IUnitOfWork _unitOfWork;
-    //    private readonly IMapper _mapper;
+        public CreateContentCommandHandler(IUnitOfWork uow)
+        {
+            _uow = uow;
+        }
 
-    //    public CreateContentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
-    //    {
-    //        _unitOfWork = unitOfWork;
-    //        _mapper = mapper;
-    //    }
+        public async Task<Guid> Handle(CreateContentCommand request, CancellationToken cancellationToken)
+        {
+            var id = Guid.NewGuid();
 
-    //    public async Task<Guid> Handle(CreateContentCommand request, CancellationToken cancellationToken)
-    //    {
-    //        // 1️⃣ Validate ContentType
-    //        var contentType = await _unitOfWork.ContentTypeRepository.GetByIdAsync(request.ContentTypeId, cancellationToken);
-    //        if (contentType == null)
-    //            throw new Exception("Invalid ContentTypeId.");
+            var content = new Domain.Entities.Content(
+                id,
+                request.TitleEn,
+                request.TitleAr,
+                request.DescriptionEn,
+                request.DescriptionAr,
+                request.ContentTypeId,
+                request.ThumbnailUrl,
+                request.BannerUrl,
+                request.ReleaseDate,
+                request.AgeRating
+            );
 
-    //        // 2️⃣ Validate Categories
-    //        var categories = await _unitOfWork.CategoryRepository.FindAsync(
-    //            c => request.CategoryIds.Contains(c.Id),
-    //            cancellationToken);
+            // Categories
+            foreach (var catId in request.CategoryIds)
+            {
+                content.AddCategory(catId);
+            }
 
-    //        if (categories.Count() != request.CategoryIds.Count)
-    //            throw new Exception("One or more categories are invalid.");
+            // Only Movie has SetMovieInfo
+            if (request.Duration.HasValue && !string.IsNullOrEmpty(request.VideoUrl))
+            {
+                content.SetMovieInfo(request.Duration.Value, request.VideoUrl);
+            }
 
-    //        // 3️⃣ Map DTO → Domain entity
-    //        var content = _mapper.Map<Domain.Entities.Content>(request);
+            await _uow.ContentRepository.AddAsync(content);
+            await _uow.SaveChangesAsync();
 
-    //        // 4️⃣ Add M:N ContentCategory links
-    //        foreach (var categoryId in request.CategoryIds)
-    //        {
-    //            content.ContentCategories.Add(new ContentCategory(content.Id, categoryId));
-    //        }
+            return id;
+        }
+    }
 
-    //        // 5️⃣ Add content to repository
-    //        await _unitOfWork.ContentRepository.AddAsync(content, cancellationToken);
-
-    //        // 6️⃣ Commit
-    //        await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-    //        return content.Id;
-    //    }
-    //}
 }

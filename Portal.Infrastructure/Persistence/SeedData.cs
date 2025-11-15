@@ -16,9 +16,6 @@ public static class SeedData
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid SubscriberOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
 
-    //public static readonly Guid MovieTypeId = Guid.Parse("10000000-0000-0000-0000-000000000001");
-    //public static readonly Guid SeriesTypeId = Guid.Parse("20000000-0000-0000-0000-000000000002");
-
     public static void ConfigureSeedData(ModelBuilder modelBuilder)
     {
         // Seed Roles
@@ -117,10 +114,10 @@ public static class SeedData
     {
         return new List<ContentType>
         {
-            new ContentType("Movie",  "فيلم"),
-            new ContentType("Show", "مسلسل"),
-            new ContentType("Anime", "انمى"),
-            new ContentType("Games", "ألعاب"),
+            new ContentType(Guid.Parse("10000000-0000-0000-0000-000000000001"),"Movies",  "افلام"),
+            new ContentType(Guid.Parse("20000000-0000-0000-0000-000000000002"),"Shows", "مسلسلات"),
+            new ContentType(Guid.Parse("30000000-0000-0000-0000-000000000003"),"Games", "ألعاب"),
+            new ContentType(Guid.Parse("40000000-0000-0000-0000-000000000004"),"New & Popular", "الجديد والشائع"),
         };
     }
 
@@ -133,14 +130,30 @@ public static class SeedData
 
         return new List<Category>
         {
-            new Category(1, "Action",       "حركة",      "Action movies & shows",       "أفلام ومسلسلات حركة"),
-            new Category(2, "Drama",        "دراما",      "Drama content",               "أعمال درامية" ),
-            new Category(3, "Comedy", "كوميديا", "Comedic movies & shows", "أعمال كوميدية" ),
-            new Category(4, "Thriller",     "إثارة",       "Thriller titles",             "أعمال إثارة" ),
-            new Category(5, "Romance",      "رومانسي",    "Romantic content",            "أعمال رومانسية" ),
-            new Category(6, "Sci-Fi", "خيال علمي", "Science fiction content", "خيال علمي" ),
-            new Category(7, "Horror", "رعب", "Horror content", "أعمال رعب" ),
-            new Category(8, "Adventure", "مغامرة", "Adventure movies & shows", "مغامرات" ),
+            new Category(Guid.Parse("10000000-0000-0000-0000-000000000001"),"Action", "حركة", "Action movies & shows", "أفلام ومسلسلات حركة"),
+            new Category(Guid.Parse("20000000-0000-0000-0000-000000000002"),"Dramas", "دراما", "Drama content", "أعمال درامية" ),
+            new Category(Guid.Parse("30000000-0000-0000-0000-000000000003"),"Comedies", "كوميديا", "Comedic movies & shows", "أعمال كوميدية" ),
+            new Category(Guid.Parse("40000000-0000-0000-0000-000000000004"),"Thriller", "إثارة", "Thriller titles", "أعمال إثارة" ),
+            new Category(Guid.Parse("50000000-0000-0000-0000-000000000005"),"Romance", "رومانسي", "Romantic content", "أعمال رومانسية" ),
+            new Category(Guid.Parse("60000000-0000-0000-0000-000000000006"),"Sci-Fi", "خيال علمي", "Science fiction content", "خيال علمي" ),
+            new Category(Guid.Parse("70000000-0000-0000-0000-000000000007"),"Horror", "رعب", "Horror content", "أعمال رعب" ),
+            new Category(Guid.Parse("80000000-0000-0000-0000-000000000008"),"Anime", "أنيمي", "Anime shows and movies", "أنيمي"),
+            new Category(Guid.Parse("90000000-0000-0000-0000-000000000009"),"Award-Winning", "حائز على جوائز", "Award-winning content", "أعمال حائزة على جوائز"),
+            new Category(Guid.Parse("A0000000-0000-0000-0000-00000000000A"),"Classics", "كلاسيكيات", "Classic movies and shows", "أعمال كلاسيكية"),
+            new Category(Guid.Parse("B0000000-0000-0000-0000-00000000000B"),"Crime", "جريمة", "Crime movies and shows", "أعمال جريمة"),
+            new Category(Guid.Parse("C0000000-0000-0000-0000-00000000000C"),"Documentaries", "وثائقيات", "Documentary films and series", "أفلام ومسلسلات وثائقية"),
+            new Category(Guid.Parse("D0000000-0000-0000-0000-00000000000D"),"Egyptian Movies", "أفلام مصرية", "Egyptian movies and shows", "أفلام ومسلسلات مصرية"),
+            new Category(Guid.Parse("E0000000-0000-0000-0000-00000000000E"),"Fantasy", "خيال", "Fantasy movies and shows", "أعمال خيال"),
+            new Category(Guid.Parse("F0000000-0000-0000-0000-00000000000F"),"Holiday Magic", "سحر العطلات", "Holiday themed content", "أعمال خاصة بالعطلات"),
+            new Category(Guid.Parse("11000000-0000-0000-0000-000000000011"),"Hollywood", "هوليوود", "Hollywood movies and shows", "أعمال هوليوود"),
+            new Category(Guid.Parse("12000000-0000-0000-0000-000000000012"),"Independent", "مستقل", "Independent films", "أفلام مستقلة"),
+            new Category(Guid.Parse("13000000-0000-0000-0000-000000000013"),"Kids & Family", "أطفال وعائلة", "Content for kids and families", "أعمال للأطفال والعائلة"),
+            new Category(Guid.Parse("14000000-0000-0000-0000-000000000014"),"Music & Musicals", "موسيقى واستعراضات", "Musical movies and shows", "أفلام ومسلسلات موسيقية"),
+            new Category(Guid.Parse("15000000-0000-0000-0000-000000000015"),"Shorts", "أفلام قصيرة", "Short films and episodes", "أعمال قصيرة"),
+            new Category(Guid.Parse("16000000-0000-0000-0000-000000000016"),"Sports", "رياضة", "Sports related content", "أعمال رياضية"),
+            new Category(Guid.Parse("17000000-0000-0000-0000-000000000017"),"Stand-Up Comedy", "كوميديا ارتجالية", "Stand-up comedy specials", "عروض كوميديا ارتجالية"),
+            new Category(Guid.Parse("18000000-0000-0000-0000-000000000018"),"Who's the Real Monster?", "من هو الوحش الحقيقي؟", "Mystery and suspense content", "أعمال غموض وإثارة"),
+            new Category(Guid.Parse("19000000-0000-0000-0000-000000000019"),"Your Zodiac Watchlist", "قائمة مراقبتك حسب برجك", "Content curated by zodiac sign", "أعمال مخصصة حسب الأبراج")
         };
     }
 }

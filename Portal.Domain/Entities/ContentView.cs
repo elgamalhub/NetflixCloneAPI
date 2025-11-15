@@ -17,9 +17,9 @@ namespace Portal.Domain.Entities
 
         private ContentView() { }
 
-        public ContentView(Guid contentId, Guid userId, int watchDuration, bool isCompleted)
+        public ContentView(Guid id, Guid contentId, Guid userId, int watchDuration, bool isCompleted)
         {
-            Id = Guid.NewGuid();
+            Id = id;
             ContentId = contentId;
             UserId = userId;
             WatchDuration = watchDuration;

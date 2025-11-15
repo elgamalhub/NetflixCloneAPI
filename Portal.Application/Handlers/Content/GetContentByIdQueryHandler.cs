@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetContentByIdQueryHandler : IRequestHandler<GetContentByIdQuery, ContentReadDto>
+    public class GetContentByIdQueryHandler : IRequestHandler<GetContentByIdQuery, ContentDto>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,7 +22,7 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<ContentReadDto> Handle(GetContentByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ContentDto> Handle(GetContentByIdQuery request, CancellationToken cancellationToken)
         {
             // 1️⃣ Fetch content by Id
             var content = await _unitOfWork.ContentRepository.GetByIdAsync(request.Id, cancellationToken);
@@ -30,7 +30,7 @@ namespace Portal.Application.Handlers.Content
                 throw new Exception("Content not found.");
 
             // 2️⃣ Map basic fields
-            var dto = _mapper.Map<ContentReadDto>(content);
+            var dto = _mapper.Map<ContentDto>(content);
 
             // 3️⃣ Fetch ContentType
             var contentType = (await _unitOfWork.ContentTypeRepository

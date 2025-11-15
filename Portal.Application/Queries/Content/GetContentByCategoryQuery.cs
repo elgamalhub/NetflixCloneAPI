@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Queries.Content
 {
-    public class GetContentByCategoryQuery : IRequest<IEnumerable<ContentReadDto>>
+    public class GetContentByCategoryQuery : IRequest<IEnumerable<ContentDto>>
     {
-        public int CategoryId { get; set; }
+        public Guid CategoryId { get; set; }
     }
 }

@@ -6,7 +6,7 @@ using Portal.Domain.Interfaces;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetContentByTypeQueryHandler : IRequestHandler<GetContentByTypeQuery, IEnumerable<ContentReadDto>>
+    public class GetContentByTypeQueryHandler : IRequestHandler<GetContentByTypeQuery, IEnumerable<ContentDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -17,7 +17,7 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<ContentReadDto>> Handle(GetContentByTypeQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<ContentDto>> Handle(GetContentByTypeQuery request, CancellationToken cancellationToken)
         {
             var contents = await _unitOfWork.ContentRepository.FindAsync(
                 c => c.ContentTypeId == request.ContentTypeId,
@@ -25,7 +25,7 @@ namespace Portal.Application.Handlers.Content
 
             var dtos = contents.Select(c =>
             {
-                var dto = _mapper.Map<ContentReadDto>(c);
+                var dto = _mapper.Map<ContentDto>(c);
 
                 // Type
                 var contentType = _unitOfWork.ContentTypeRepository

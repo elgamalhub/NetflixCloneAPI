@@ -33,8 +33,8 @@ namespace Portal.Domain.Entities
         public DateTime UpdatedAt { get; private set; }
 
         // Categories (M:N)
-        private readonly List<int> _categoryIds = new();
-        public IReadOnlyCollection<int> CategoryIds => _categoryIds.AsReadOnly();
+        private readonly List<Guid> _categoryIds = new();
+        public IReadOnlyCollection<Guid> CategoryIds => _categoryIds.AsReadOnly();
 
         // Episodes (only for Series)
         private readonly List<Episode> _episodes = new();
@@ -42,10 +42,10 @@ namespace Portal.Domain.Entities
 
         private Content() { } // EF Core
 
-        public Content(string titleEn, string titleAr, string descEn, string descAr, Guid contentTypeId,
+        public Content(Guid id, string titleEn, string titleAr, string descEn, string descAr, Guid contentTypeId,
                        string thumbnailUrl, string bannerUrl, DateTime releaseDate, int ageRating)
         {
-            Id = Guid.NewGuid();
+            Id = id;
             TitleEn = titleEn;
             TitleAr = titleAr;
             DescriptionEn = descEn;
@@ -73,13 +73,13 @@ namespace Portal.Domain.Entities
         }
 
         // Categories
-        public void AddCategory(int categoryId)
+        public void AddCategory(Guid categoryId)
         {
             if (!_categoryIds.Contains(categoryId))
                 _categoryIds.Add(categoryId);
         }
 
-        public void RemoveCategory(int categoryId)
+        public void RemoveCategory(Guid categoryId)
         {
             _categoryIds.Remove(categoryId);
         }

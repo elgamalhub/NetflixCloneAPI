@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Queries.Content
 {
-    public class GetContentByTypeQuery : IRequest<IEnumerable<ContentReadDto>>
+    public class GetContentByTypeQuery : IRequest<IEnumerable<ContentDto>>
     {
         public Guid ContentTypeId { get; set; }
     }

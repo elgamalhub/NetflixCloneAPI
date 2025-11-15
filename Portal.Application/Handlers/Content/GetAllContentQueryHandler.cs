@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetAllContentQueryHandler : IRequestHandler<GetAllContentQuery, (IEnumerable<ContentReadDto>, int)>
+    public class GetAllContentQueryHandler : IRequestHandler<GetAllContentQuery, PagedContentDto>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,7 +22,7 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<(IEnumerable<ContentReadDto>, int)> Handle(GetAllContentQuery request, CancellationToken cancellationToken)
+        public async Task<PagedContentDto> Handle(GetAllContentQuery request, CancellationToken cancellationToken)
         {
             var filter = request.Filter;
 
@@ -58,7 +58,7 @@ namespace Portal.Application.Handlers.Content
             // 6️⃣ Map to DTOs
             var dtos = pagedContents.Select(c =>
             {
-                var dto = _mapper.Map<ContentReadDto>(c);
+                var dto = _mapper.Map<ContentDto>(c);
 
                 // Fetch ContentType from repository
                 var contentType = _unitOfWork.ContentTypeRepository
@@ -87,7 +87,11 @@ namespace Portal.Application.Handlers.Content
                 return dto;
             }).ToList();
 
-            return (dtos, totalCount);
+            return new PagedContentDto
+            {
+                Contents = dtos,
+                TotalCount = dtos.Count
+            };
         }
     }
 }

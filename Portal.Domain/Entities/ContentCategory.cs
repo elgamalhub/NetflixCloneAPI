@@ -10,13 +10,13 @@ namespace Portal.Domain.Entities
     {
         public Guid Id { get; private set; }
         public Guid ContentId { get; private set; }
-        public int CategoryId { get; private set; }
+        public Guid CategoryId { get; private set; }
 
         private ContentCategory() { }
 
-        public ContentCategory(Guid contentId, int categoryId)
+        public ContentCategory(Guid id, Guid contentId, Guid categoryId)
         {
-            Id = Guid.NewGuid();
+            Id = id;
             ContentId = contentId;
             CategoryId = categoryId;
         }

@@ -10,11 +10,11 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetMostWatchedContentQueryHandler : IRequestHandler<GetMostWatchedContentQuery, IEnumerable<MostWatchedContentDto>>
+    public class GetTrendContentQueryHandler : IRequestHandler<GetMostWatchedContentQuery, IEnumerable<MostWatchedContentDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetMostWatchedContentQueryHandler(IUnitOfWork unitOfWork)
+        public GetTrendContentQueryHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

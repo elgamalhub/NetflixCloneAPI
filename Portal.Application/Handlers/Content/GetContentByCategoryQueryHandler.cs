@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetContentByCategoryQueryHandler : IRequestHandler<GetContentByCategoryQuery, IEnumerable<ContentReadDto>>
+    public class GetContentByCategoryQueryHandler : IRequestHandler<GetContentByCategoryQuery, IEnumerable<ContentDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,7 +22,7 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<ContentReadDto>> Handle(GetContentByCategoryQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<ContentDto>> Handle(GetContentByCategoryQuery request, CancellationToken cancellationToken)
         {
             var contents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken);
 
@@ -34,7 +34,7 @@ namespace Portal.Application.Handlers.Content
             // Map to DTOs
             var dtos = filtered.Select(c =>
             {
-                var dto = _mapper.Map<ContentReadDto>(c);
+                var dto = _mapper.Map<ContentDto>(c);
 
                 // Type
                 var contentType = _unitOfWork.ContentTypeRepository

@@ -16,9 +16,9 @@ namespace Portal.Domain.Entities
 
         private ContentType() { }
 
-        public ContentType(string nameEn, string nameAr)
+        public ContentType(Guid id, string nameEn, string nameAr)
         {
-            Id = Guid.NewGuid();
+            Id = id;
             NameEn = nameEn;
             NameAr = nameAr;
             CreatedAt = DateTime.UtcNow;

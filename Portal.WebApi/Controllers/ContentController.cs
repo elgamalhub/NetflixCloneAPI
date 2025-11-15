@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Portal.Application.Commands.Content;
 using Portal.Application.Queries.Content;
 using Portal.Shared.Dtos;
 
@@ -33,19 +34,21 @@ namespace Portal.WebApi.Controllers
         public async Task<IActionResult> GetById(Guid id)
         {
             var result = await _mediator.Send(new GetContentByIdQuery(id));
+            if(result == null)
+                return NotFound();
             return Ok(result);
         }
 
         // -----------------------------------------
-        // GET: api/Content/MostWatched
-        // Top N most watched
-        [HttpGet("MostWatched")]
-        public async Task<IActionResult> GetMostWatched([FromQuery] int top = 10, [FromQuery] int? lastDays = null)
+        // GET: api/Content/Trending
+        // Top N trending
+        [HttpGet("TrendingContent")]
+        public async Task<IActionResult> GetTrendingContent()
         {
             var query = new GetMostWatchedContentQuery
             {
-                Top = top,
-                LastDays = lastDays
+                Top = 10,
+                LastDays = 10
             };
             var result = await _mediator.Send(query);
             return Ok(result);
@@ -53,8 +56,8 @@ namespace Portal.WebApi.Controllers
 
         // -----------------------------------------
         // GET: api/Content/ByCategory/{categoryId}
-        [HttpGet("ByCategory/{categoryId:int}")]
-        public async Task<IActionResult> GetByCategory(int categoryId)
+        [HttpGet("ByCategory/{categoryId:guid}")]
+        public async Task<IActionResult> GetByCategory(Guid categoryId)
         {
             var result = await _mediator.Send(new GetContentByCategoryQuery { CategoryId = categoryId });
             return Ok(result);
@@ -78,5 +81,29 @@ namespace Portal.WebApi.Controllers
         //    var result = await _mediator.Send(new GetSeriesSeasonsQuery(seriesId));
         //    return Ok(result);
         //}
+        // create content
+        [HttpPost]
+        public async Task<IActionResult> CreateContent([FromBody] CreateContentCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        // update content
+        [HttpPut("{id:guid}")]
+        public async Task<IActionResult> UpdateContent(Guid id, [FromBody] UpdateContentCommand command)
+        {
+            if (id != command.Id)
+                return BadRequest("URL id and body id do not match.");
+
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        //delete content
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> DeleteContent(Guid id)
+        {
+            var result = await _mediator.Send(new DeleteContentCommand(id));
+            return Ok(result);
+        }
     }
 }

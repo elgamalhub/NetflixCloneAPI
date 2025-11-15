@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Queries.Content
 {
-    public class GetAllContentQuery : IRequest<(IEnumerable<ContentReadDto> Contents, int TotalCount)>
+    public class GetAllContentQuery : IRequest<PagedContentDto>
     {
         public FilterDto Filter { get; set; } = null!;
     }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.DTOs.Content
 {
-    public class ContentReadDto
+    public class ContentDto
     {
         public Guid Id { get; set; }
         public string TitleEn { get; set; } = string.Empty;
@@ -22,7 +22,8 @@ namespace Portal.Application.DTOs.Content
 
         public string TypeEn { get; set; } = string.Empty;
         public string TypeAr { get; set; } = string.Empty;
-
+        public DateTime ReleaseDate { get; set; }
+        public int AgeRating { get; set; }
         public List<string> CategoriesEn { get; set; } = new();
         public List<string> CategoriesAr { get; set; } = new();
 
