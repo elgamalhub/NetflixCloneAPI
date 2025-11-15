@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Portal.Domain.Entities;
 
@@ -15,6 +15,9 @@ public static class SeedData
 
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid SubscriberOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
+
+    //public static readonly Guid MovieTypeId = Guid.Parse("10000000-0000-0000-0000-000000000001");
+    //public static readonly Guid SeriesTypeId = Guid.Parse("20000000-0000-0000-0000-000000000002");
 
     public static void ConfigureSeedData(ModelBuilder modelBuilder)
     {
@@ -33,6 +36,10 @@ public static class SeedData
         // Seed OTPs
         var otps = GetOTPs();
         modelBuilder.Entity<OTP>().HasData(otps);
+        // Seed ContentTypes
+        modelBuilder.Entity<ContentType>().HasData(GetContentTypes());
+        // Seed Categories
+        modelBuilder.Entity<Category>().HasData(GetCategories());
     }
 
     private static List<Role> GetRoles()
@@ -101,6 +108,39 @@ public static class SeedData
         {
             new OTP(AdminOtpId, AdminUserId, "123456", createdAt, expiryDate, false),
             new OTP(SubscriberOtpId, SubscriberUserId, "123456", createdAt, expiryDate, false),
+        };
+    }
+    // ----------------------------
+    // Seed Content Types
+    // ----------------------------
+    private static List<ContentType> GetContentTypes()
+    {
+        return new List<ContentType>
+        {
+            new ContentType("Movie",  "فيلم"),
+            new ContentType("Show", "مسلسل"),
+            new ContentType("Anime", "انمى"),
+            new ContentType("Games", "ألعاب"),
+        };
+    }
+
+    // ----------------------------
+    // Seed Categories
+    // ----------------------------
+    private static List<Category> GetCategories()
+    {
+        var createdAt = new DateTime(2025, 1, 1);
+
+        return new List<Category>
+        {
+            new Category(1, "Action",       "حركة",      "Action movies & shows",       "أفلام ومسلسلات حركة"),
+            new Category(2, "Drama",        "دراما",      "Drama content",               "أعمال درامية" ),
+            new Category(3, "Comedy", "كوميديا", "Comedic movies & shows", "أعمال كوميدية" ),
+            new Category(4, "Thriller",     "إثارة",       "Thriller titles",             "أعمال إثارة" ),
+            new Category(5, "Romance",      "رومانسي",    "Romantic content",            "أعمال رومانسية" ),
+            new Category(6, "Sci-Fi", "خيال علمي", "Science fiction content", "خيال علمي" ),
+            new Category(7, "Horror", "رعب", "Horror content", "أعمال رعب" ),
+            new Category(8, "Adventure", "مغامرة", "Adventure movies & shows", "مغامرات" ),
         };
     }
 }

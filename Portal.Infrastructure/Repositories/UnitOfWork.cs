@@ -19,6 +19,13 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<OTP> OTPRepository { get; }
     public IRepository<RefreshToken> RefreshTokenRepository { get; }
     public IRepository<Todo> TodoRepository { get; }
+    public IRepository<Content> ContentRepository { get; }
+    public IRepository<Category> CategoryRepository { get; }
+    public IRepository<ContentType> ContentTypeRepository { get; }
+    public IRepository<ContentCategory> ContentCategoryRepository { get; }
+    public IRepository<ContentView> ContentViewRepository { get; }
+    public IRepository<Episode> EpisodeRepository { get; }
+
 
     public UnitOfWork(AppDbContext context)
     {
@@ -30,6 +37,12 @@ public class UnitOfWork : IUnitOfWork
         OTPRepository = new Repository<OTP>(_context);
         RefreshTokenRepository = new Repository<RefreshToken>(_context);
         TodoRepository = new Repository<Todo>(_context);
+        ContentRepository = new Repository<Content>(_context);
+        CategoryRepository = new Repository<Category>(_context);
+        ContentTypeRepository = new Repository<ContentType>(_context);
+        ContentCategoryRepository = new Repository<ContentCategory>(_context);
+        ContentViewRepository = new Repository<ContentView>(_context);
+        EpisodeRepository = new Repository<Episode>(_context);
     }
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

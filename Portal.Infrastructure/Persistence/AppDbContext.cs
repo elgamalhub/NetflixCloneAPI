@@ -19,11 +19,17 @@ public partial class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfiguration(new ProductConfiguration());
- modelBuilder.ApplyConfiguration(new UserConfiguration());
- modelBuilder.ApplyConfiguration(new RoleConfiguration());
- modelBuilder.ApplyConfiguration(new UserRoleConfiguration());
- modelBuilder.ApplyConfiguration(new OTPConfiguration());
- modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfiguration(new RoleConfiguration());
+        modelBuilder.ApplyConfiguration(new UserRoleConfiguration());
+        modelBuilder.ApplyConfiguration(new OTPConfiguration());
+        modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
+        modelBuilder.ApplyConfiguration(new ContentConfiguration());
+        modelBuilder.ApplyConfiguration(new EpisodeConfiguration());
+        modelBuilder.ApplyConfiguration(new CategoryConfiguration());
+        modelBuilder.ApplyConfiguration(new ContentTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new ContentCategoryConfiguration());
+        modelBuilder.ApplyConfiguration(new ContentViewConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
     }
 }

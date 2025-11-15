@@ -22,6 +22,354 @@ namespace Portal.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Portal.Domain.Entities.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DescriptionAr")
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DescriptionEn")
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Category", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6182),
+                            DescriptionAr = "أفلام ومسلسلات حركة",
+                            DescriptionEn = "Action movies & shows",
+                            NameAr = "حركة",
+                            NameEn = "Action",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6450)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6693),
+                            DescriptionAr = "أعمال درامية",
+                            DescriptionEn = "Drama content",
+                            NameAr = "دراما",
+                            NameEn = "Drama",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6693)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6695),
+                            DescriptionAr = "أعمال كوميدية",
+                            DescriptionEn = "Comedic movies & shows",
+                            NameAr = "كوميديا",
+                            NameEn = "Comedy",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6695)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6696),
+                            DescriptionAr = "أعمال إثارة",
+                            DescriptionEn = "Thriller titles",
+                            NameAr = "إثارة",
+                            NameEn = "Thriller",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6696)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6697),
+                            DescriptionAr = "أعمال رومانسية",
+                            DescriptionEn = "Romantic content",
+                            NameAr = "رومانسي",
+                            NameEn = "Romance",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6697)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6710),
+                            DescriptionAr = "خيال علمي",
+                            DescriptionEn = "Science fiction content",
+                            NameAr = "خيال علمي",
+                            NameEn = "Sci-Fi",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6710)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6711),
+                            DescriptionAr = "أعمال رعب",
+                            DescriptionEn = "Horror content",
+                            NameAr = "رعب",
+                            NameEn = "Horror",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6711)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6712),
+                            DescriptionAr = "مغامرات",
+                            DescriptionEn = "Adventure movies & shows",
+                            NameAr = "مغامرة",
+                            NameEn = "Adventure",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(6712)
+                        });
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.Content", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AgeRating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("BannerUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("ContentTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DescriptionAr")
+                        .IsRequired()
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DescriptionEn")
+                        .IsRequired()
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("Duration")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReleaseDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ThumbnailUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TitleAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TitleEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("VideoUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentTypeId");
+
+                    b.ToTable("Content", (string)null);
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.ContentCategory", b =>
+                {
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ContentId", "CategoryId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("ContentCategory", (string)null);
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.ContentType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContentType", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("80c96a93-49c5-4d38-ab03-8a74ba0bf79c"),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(975),
+                            NameAr = "فيلم",
+                            NameEn = "Movie",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1234)
+                        },
+                        new
+                        {
+                            Id = new Guid("b71ed823-fcf2-45ef-b43f-0931e17b0881"),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1485),
+                            NameAr = "مسلسل",
+                            NameEn = "Show",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1485)
+                        },
+                        new
+                        {
+                            Id = new Guid("af8f856f-a67b-456c-887a-551a0190d014"),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1487),
+                            NameAr = "انمى",
+                            NameEn = "Anime",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1488)
+                        },
+                        new
+                        {
+                            Id = new Guid("dddae233-a626-4d16-8941-375bad5698cf"),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1489),
+                            NameAr = "ألعاب",
+                            NameEn = "Games",
+                            UpdatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 199, DateTimeKind.Utc).AddTicks(1490)
+                        });
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.ContentView", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("WatchDuration")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("WatchedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentId");
+
+                    b.ToTable("ContentView", (string)null);
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.Episode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Duration")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EpisodeNumber")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReleaseDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Season")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TitleAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TitleEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("VideoUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentId");
+
+                    b.ToTable("Episode", (string)null);
+                });
+
             modelBuilder.Entity("Portal.Domain.Entities.OTP", b =>
                 {
                     b.Property<Guid>("Id")
@@ -175,14 +523,14 @@ namespace Portal.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 539, DateTimeKind.Utc).AddTicks(5951),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 10, DateTimeKind.Utc).AddTicks(6611),
                             Description = "Administrator with full system access",
                             Name = "Admin"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
-                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 539, DateTimeKind.Utc).AddTicks(6332),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 10, DateTimeKind.Utc).AddTicks(6870),
                             Description = "Subscriber who can manage products and orders",
                             Name = "Subscriber"
                         });
@@ -284,24 +632,24 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             Address = "123 Admin Street, Admin City",
-                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 736, DateTimeKind.Utc).AddTicks(5993),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 197, DateTimeKind.Utc).AddTicks(8178),
                             Email = "admin@mail.com",
                             FullName = "Admin User",
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEEvzzN3aL3Kw4aZjA3ZZnGs9TzREqoK++FiUDGtkVvjxmtIi/CK3bjSYmPdJ1xUtDg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEJ7u0DKZi+awdoAHDsX8DB3BepHTudlFmHmrxy/fvYqEzTUTIBfxSAc7LbKQa4L/w==",
                             PhoneNumber = "+1234567890"
                         },
                         new
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             Address = "456 Subscriber Avenue, Subscriber City",
-                            CreatedAt = new DateTime(2025, 11, 14, 17, 27, 34, 736, DateTimeKind.Utc).AddTicks(6017),
+                            CreatedAt = new DateTime(2025, 11, 15, 9, 11, 10, 197, DateTimeKind.Utc).AddTicks(8367),
                             Email = "subscriber@mail.com",
                             FullName = "Subscriber User",
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJJ4vWZtJoyQqRldIrRh9yFWDUwcVtlaR5fp1BowQaknyvuYxDJKfL9q27MesiUpCg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEH+DhXuLI74OFTOAJ/1Ck02dfQkyO+4z94Drmm1KEbEUY4mAJ6UJpqRrD30s9ZD4zA==",
                             PhoneNumber = "+1234567891"
                         });
                 });
@@ -328,14 +676,56 @@ namespace Portal.Infrastructure.Migrations
                         {
                             UserId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111"),
-                            AssignedAt = new DateTime(2025, 11, 14, 17, 27, 34, 737, DateTimeKind.Utc).AddTicks(247)
+                            AssignedAt = new DateTime(2025, 11, 15, 9, 11, 10, 198, DateTimeKind.Utc).AddTicks(2277)
                         },
                         new
                         {
                             UserId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222"),
-                            AssignedAt = new DateTime(2025, 11, 14, 17, 27, 34, 737, DateTimeKind.Utc).AddTicks(606)
+                            AssignedAt = new DateTime(2025, 11, 15, 9, 11, 10, 198, DateTimeKind.Utc).AddTicks(2575)
                         });
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.Content", b =>
+                {
+                    b.HasOne("Portal.Domain.Entities.ContentType", null)
+                        .WithMany()
+                        .HasForeignKey("ContentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.ContentCategory", b =>
+                {
+                    b.HasOne("Portal.Domain.Entities.Category", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Portal.Domain.Entities.Content", null)
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.ContentView", b =>
+                {
+                    b.HasOne("Portal.Domain.Entities.Content", null)
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.Episode", b =>
+                {
+                    b.HasOne("Portal.Domain.Entities.Content", null)
+                        .WithMany("Episodes")
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Portal.Domain.Entities.OTP", b =>
@@ -377,6 +767,11 @@ namespace Portal.Infrastructure.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.Content", b =>
+                {
+                    b.Navigation("Episodes");
                 });
 
             modelBuilder.Entity("Portal.Domain.Entities.Role", b =>
