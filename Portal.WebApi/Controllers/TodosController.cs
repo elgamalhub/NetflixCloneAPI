@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using MediatR;
-using Portal.Application.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Portal.Application.Commands.Todos;
+using Portal.Application.DTOs;
 using Portal.Application.Queries.Todos;
+using Portal.Domain.Entities;
 using Portal.Shared.Dtos;
 
 namespace Portal.WebApi.Controllers
@@ -13,14 +15,15 @@ namespace Portal.WebApi.Controllers
     public class TodosController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public TodosController(IMediator mediator)
+        private readonly IHubContext<NotificationHub> _hubContext;
+        public TodosController(IMediator mediator, IHubContext<NotificationHub> hubContext)
         {
             _mediator = mediator;
+            _hubContext = hubContext;
         }
 
         [HttpPost]
-        [Authorize]
+  
         public async Task<IActionResult> Create([FromBody] CreateTodoDto dto, CancellationToken cancellationToken)
         {
             var command = new CreateTodoCommand
@@ -33,6 +36,8 @@ namespace Portal.WebApi.Controllers
             };
 
             var result = await _mediator.Send(command, cancellationToken);
+            var message = $"A new Todo item '{dto.NameAr}' has been added by User X.";
+            await _hubContext.Clients.Group("UserGroup").SendAsync("ReceiveNotification", message);
             return Ok(result);
         }
 
