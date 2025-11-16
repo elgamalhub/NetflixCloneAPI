@@ -18,5 +18,8 @@ public partial class AppDbContext : DbContext
     public DbSet<ContentType> ContentTypes => Set<ContentType>();
     public DbSet<ContentCategory> ContentCategories => Set<ContentCategory>();
     public DbSet<ContentView> ContentViews => Set<ContentView>();
-
+    public DbSet<Emotion> Emotions { get; set; }
+    public DbSet<ContentUserReaction> ContentUserReactions { get; set; }
+    public DbSet<UserList> UserLists { get; set; }
+    public DbSet<UserListItem> UserListItems { get; set; }
 }

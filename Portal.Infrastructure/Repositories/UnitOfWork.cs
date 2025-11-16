@@ -25,6 +25,11 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<ContentCategory> ContentCategoryRepository { get; }
     public IRepository<ContentView> ContentViewRepository { get; }
     public IRepository<Episode> EpisodeRepository { get; }
+    public IRepository<Emotion> EmotionRepository { get; }
+    public IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
+    public IRepository<UserList> UserListRepository { get; }
+    public IRepository<UserListItem> UserListItemRepository { get; }
+
 
 
     public UnitOfWork(AppDbContext context)
@@ -43,6 +48,10 @@ public class UnitOfWork : IUnitOfWork
         ContentCategoryRepository = new Repository<ContentCategory>(_context);
         ContentViewRepository = new Repository<ContentView>(_context);
         EpisodeRepository = new Repository<Episode>(_context);
+        EmotionRepository = new Repository<Emotion>(_context);
+        ContentUserReactionRepository = new Repository<ContentUserReaction>(_context);
+        UserListRepository = new Repository<UserList>(_context);
+        UserListItemRepository = new Repository<UserListItem>(_context);
     }
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

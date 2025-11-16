@@ -21,5 +21,9 @@ public interface IUnitOfWork : IDisposable
  IRepository<ContentCategory> ContentCategoryRepository { get; }
  IRepository<ContentView> ContentViewRepository { get; }
  IRepository<Episode> EpisodeRepository { get; }
- Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    IRepository<Emotion> EmotionRepository { get; }
+    IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
+    IRepository<UserList> UserListRepository { get; }
+    IRepository<UserListItem> UserListItemRepository { get; }
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

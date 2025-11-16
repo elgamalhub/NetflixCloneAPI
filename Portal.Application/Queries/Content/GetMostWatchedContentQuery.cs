@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Queries.Content
 {
-    public class GetMostWatchedContentQuery : IRequest<IEnumerable<MostWatchedContentDto>>
+    public class GetMostWatchedContentQuery : IRequest<IEnumerable<TrendingContentDto>>
     {
         // Number of items to return
         public int Top { get; set; } = 10;
