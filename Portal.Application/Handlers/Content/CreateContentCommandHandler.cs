@@ -1,0 +1,52 @@
+﻿using MediatR;
+using Portal.Application.Commands.Content;
+using Portal.Domain.Interfaces;
+
+namespace Portal.Application.Handlers.Content
+{
+    public class CreateContentCommandHandler : IRequestHandler<CreateContentCommand, Guid>
+    {
+        private readonly IUnitOfWork _uow;
+
+        public CreateContentCommandHandler(IUnitOfWork uow)
+        {
+            _uow = uow;
+        }
+
+        public async Task<Guid> Handle(CreateContentCommand request, CancellationToken cancellationToken)
+        {
+            var id = Guid.NewGuid();
+
+            var content = new Domain.Entities.Content(
+                id,
+                request.TitleEn,
+                request.TitleAr,
+                request.DescriptionEn,
+                request.DescriptionAr,
+                request.ContentTypeId,
+                request.ThumbnailUrl,
+                request.BannerUrl,
+                request.ReleaseDate,
+                request.AgeRating
+            );
+
+            // Categories
+            foreach (var catId in request.CategoryIds)
+            {
+                content.AddCategory(catId);
+            }
+
+            // Only Movie has SetMovieInfo
+            if (request.Duration.HasValue && !string.IsNullOrEmpty(request.VideoUrl))
+            {
+                content.SetMovieInfo(request.Duration.Value, request.VideoUrl);
+            }
+
+            await _uow.ContentRepository.AddAsync(content);
+            await _uow.SaveChangesAsync();
+
+            return id;
+        }
+    }
+
+}

@@ -15,5 +15,11 @@ public interface IUnitOfWork : IDisposable
  IRepository<OTP> OTPRepository { get; }
  IRepository<RefreshToken> RefreshTokenRepository { get; }
  IRepository<Todo> TodoRepository { get; }
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+ IRepository<Content> ContentRepository { get; }
+ IRepository<Category> CategoryRepository { get; }
+ IRepository<ContentType> ContentTypeRepository { get; }
+ IRepository<ContentCategory> ContentCategoryRepository { get; }
+ IRepository<ContentView> ContentViewRepository { get; }
+ IRepository<Episode> EpisodeRepository { get; }
+ Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

@@ -5,11 +5,18 @@ namespace Portal.Infrastructure.Persistence;
 
 public partial class AppDbContext : DbContext
 {
- public DbSet<Product> Products => Set<Product>();
- public DbSet<User> Users => Set<User>();
- public DbSet<Role> Roles => Set<Role>();
- public DbSet<UserRole> UserRoles => Set<UserRole>();
- public DbSet<OTP> OTPs => Set<OTP>();
- public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
- public DbSet<Todo> Todos => Set<Todo>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<Role> Roles => Set<Role>();
+    public DbSet<UserRole> UserRoles => Set<UserRole>();
+    public DbSet<OTP> OTPs => Set<OTP>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<Todo> Todos => Set<Todo>();
+    public DbSet<Content> Contents => Set<Content>();
+    public DbSet<Episode> Episodes => Set<Episode>();
+    public DbSet<Category> Categories => Set<Category>();
+    public DbSet<ContentType> ContentTypes => Set<ContentType>();
+    public DbSet<ContentCategory> ContentCategories => Set<ContentCategory>();
+    public DbSet<ContentView> ContentViews => Set<ContentView>();
+
 }
