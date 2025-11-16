@@ -24,32 +24,44 @@ namespace Portal.Application.Handlers.Content
 
         public async Task<IEnumerable<ContentDto>> Handle(GetContentByCategoryQuery request, CancellationToken cancellationToken)
         {
-            var contents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken);
-
-            // Filter by category
-            var filtered = contents
-                .Where(c => c.CategoryIds.ToList().Contains(request.CategoryId))
+            // 1) Get contentIds that belong to this category using the join table
+            var contentIds = (await _unitOfWork.ContentCategoryRepository
+                .FindAsync(cc => cc.CategoryId == request.CategoryId, cancellationToken))
+                .Select(cc => cc.ContentId)
                 .ToList();
 
-            // Map to DTOs
-            var dtos = filtered.Select(c =>
+            if (!contentIds.Any())
+                return Enumerable.Empty<ContentDto>();
+
+            // 2) Load the content
+            var contents = await _unitOfWork.ContentRepository
+                .FindAsync(c => contentIds.Contains(c.Id), cancellationToken);
+            var dtos = new List<ContentDto>();
+
+            foreach (var c in contents)
             {
                 var dto = _mapper.Map<ContentDto>(c);
 
-                // Type
-                var contentType = _unitOfWork.ContentTypeRepository
-                    .FindAsync(t => t.Id == c.ContentTypeId, cancellationToken).Result.FirstOrDefault();
+                // Load Type
+                var type = (await _unitOfWork.ContentTypeRepository.FindAsync(
+                    t => t.Id == c.ContentTypeId,
+                    cancellationToken)).FirstOrDefault();
 
-                dto.TypeEn = contentType?.NameEn ?? "";
-                dto.TypeAr = contentType?.NameAr ?? "";
+                dto.TypeEn = type?.NameEn ?? "";
+                dto.TypeAr = type?.NameAr ?? "";
 
-                // Categories
-                var categories = _unitOfWork.CategoryRepository
-                    .FindAsync(cat => c.CategoryIds.Contains(cat.Id), cancellationToken).Result.ToList();
+                //Load Categories
+                var catIds = (await _unitOfWork.ContentCategoryRepository
+    .FindAsync(cc => cc.ContentId == c.Id, cancellationToken))
+    .Select(cc => cc.CategoryId)
+    .ToList();
 
-                dto.CategoriesEn = categories.Select(cat => cat.NameEn).ToList();
-                dto.CategoriesAr = categories.Select(cat => cat.NameAr).ToList();
+                var categoriesForThisContent = (await _unitOfWork.CategoryRepository
+                    .FindAsync(cat => catIds.Contains(cat.Id), cancellationToken))
+                    .ToList();
 
+                dto.CategoriesEn = categoriesForThisContent.Select(cat => cat.NameEn).ToList();
+                dto.CategoriesAr = categoriesForThisContent.Select(cat => cat.NameAr).ToList();
                 // Episodes
                 dto.Episodes = c.Episodes.Select(e => new EpisodeDto
                 {
@@ -60,10 +72,11 @@ namespace Portal.Application.Handlers.Content
                     VideoUrl = e.VideoUrl
                 }).ToList();
 
-                return dto;
-            }).ToList();
+                dtos.Add(dto);
+            }
 
             return dtos;
         }
+
     }
 }
