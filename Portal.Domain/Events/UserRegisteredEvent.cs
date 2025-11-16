@@ -1,0 +1,12 @@
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Portal.Domain.Events
+{
+    public record UserRegisteredEvent(Guid UserId, string Email, string Token) : INotification;
+
+}

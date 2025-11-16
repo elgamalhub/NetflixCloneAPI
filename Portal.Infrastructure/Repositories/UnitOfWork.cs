@@ -1,22 +1,27 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Extensions.Logging;
+using Portal.Application.Interfaces;
 using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
 using Portal.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
+
 
 namespace Portal.Infrastructure.Repositories;
 
 public class UnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _context;
+    private readonly ILogger<UnitOfWork> _logger;
+    private IDbContextTransaction? _transaction;
 
+    // Repository backing fields
+    private IUserRepository? _userRepository;
+    private IActivationTokenRepository? _activationTokenRepository;
+    private IOtpRepository? _otpRepository;
     public IRepository<Product> ProductRepository { get; }
-    public IRepository<User> UserRepository { get; }
     public IRepository<Role> RoleRepository { get; }
     public IRepository<UserRole> UserRoleRepository { get; }
-    public IRepository<OTP> OTPRepository { get; }
     public IRepository<RefreshToken> RefreshTokenRepository { get; }
     public IRepository<Todo> TodoRepository { get; }
     public IRepository<Content> ContentRepository { get; }
@@ -26,32 +31,192 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<ContentView> ContentViewRepository { get; }
     public IRepository<Episode> EpisodeRepository { get; }
 
-
-    public UnitOfWork(AppDbContext context)
+    // Logger fields
+    private readonly ILogger<UserRepository> _userLogger;
+    private readonly ILogger<ActivationTokenRepository> _tokenLogger;
+    private readonly ILogger<OtpRepository> _otpLogger;
+    public UnitOfWork(
+        AppDbContext context,
+        ILogger<UnitOfWork> logger,
+        ILogger<UserRepository> userLogger,
+        ILogger<ActivationTokenRepository> tokenLogger,
+        ILogger<OtpRepository> otpLogger)
     {
         _context = context;
-        ProductRepository = new Repository<Product>(_context);
-        UserRepository = new Repository<User>(_context);
-        RoleRepository = new Repository<Role>(_context);
-        UserRoleRepository = new Repository<UserRole>(_context);
-        OTPRepository = new Repository<OTP>(_context);
-        RefreshTokenRepository = new Repository<RefreshToken>(_context);
-        TodoRepository = new Repository<Todo>(_context);
-        ContentRepository = new Repository<Content>(_context);
-        CategoryRepository = new Repository<Category>(_context);
-        ContentTypeRepository = new Repository<ContentType>(_context);
-        ContentCategoryRepository = new Repository<ContentCategory>(_context);
-        ContentViewRepository = new Repository<ContentView>(_context);
-        EpisodeRepository = new Repository<Episode>(_context);
+        _logger = logger;
+        _userLogger = userLogger;
+        _tokenLogger = tokenLogger;
+        _otpLogger = otpLogger;
     }
+
+    public IUserRepository UserRepository
+    => _userRepository ??= new UserRepository(_context, _userLogger);
+
+
+    public IActivationTokenRepository ActivationTokenRepository
+        => _activationTokenRepository ??= new ActivationTokenRepository(_context, _tokenLogger);
+
+    public IOtpRepository OtpRepository =>
+        _otpRepository ??= new OtpRepository(_context, _otpLogger);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        return await _context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            return await _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException dbEx)
+        {
+            _logger.LogError(dbEx, "Database update error occurred while saving changes");
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Unexpected error occurred while saving changes");
+            throw;
+        }
+    }
+
+
+    public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (_transaction != null)
+            {
+                throw new InvalidOperationException("A transaction is already in progress");
+            }
+
+            _transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+            _logger.LogInformation("Database transaction started");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error beginning transaction");
+            throw;
+        }
+    }
+
+    public async Task CommitTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (_transaction == null)
+            {
+                throw new InvalidOperationException("No active transaction to commit");
+            }
+
+            await _transaction.CommitAsync(cancellationToken);
+            _logger.LogInformation("Database transaction committed successfully");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error committing transaction");
+            await RollbackTransactionAsync(cancellationToken);
+            throw;
+        }
+        finally
+        {
+            if (_transaction != null)
+            {
+                await _transaction.DisposeAsync();
+                _transaction = null;
+            }
+        }
+    }
+
+    public async Task RollbackTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (_transaction == null)
+            {
+                _logger.LogWarning("Attempted to rollback transaction, but no transaction is active");
+                return;
+            }
+
+            await _transaction.RollbackAsync(cancellationToken);
+            _logger.LogWarning("Database transaction rolled back");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error rolling back transaction");
+            throw;
+        }
+        finally
+        {
+            if (_transaction != null)
+            {
+                await _transaction.DisposeAsync();
+                _transaction = null;
+            }
+        }
     }
 
     public void Dispose()
     {
-        _context.Dispose();
+        _transaction?.Dispose();
+        _context?.Dispose();
     }
 }
+
+
+#region Old UnitOfWork
+//using Portal.Domain.Entities;
+//using Portal.Domain.Interfaces;
+//using Portal.Infrastructure.Persistence;
+//using Microsoft.EntityFrameworkCore;
+//using System;
+//using System.Threading;
+//using System.Threading.Tasks;
+
+//namespace Portal.Infrastructure.Repositories;
+
+//public class UnitOfWork : IUnitOfWork
+//{
+//    private readonly AppDbContext _context;
+
+//    public IRepository<Product> ProductRepository { get; }
+//    public IRepository<User> UserRepository { get; }
+//    public IRepository<Role> RoleRepository { get; }
+//    public IRepository<UserRole> UserRoleRepository { get; }
+//    public IRepository<OTP> OTPRepository { get; }
+//    public IRepository<RefreshToken> RefreshTokenRepository { get; }
+//    public IRepository<Todo> TodoRepository { get; }
+//    public IRepository<Content> ContentRepository { get; }
+//    public IRepository<Category> CategoryRepository { get; }
+//    public IRepository<ContentType> ContentTypeRepository { get; }
+//    public IRepository<ContentCategory> ContentCategoryRepository { get; }
+//    public IRepository<ContentView> ContentViewRepository { get; }
+//    public IRepository<Episode> EpisodeRepository { get; }
+
+
+//    public UnitOfWork(AppDbContext context)
+//    {
+//        _context = context;
+//        ProductRepository = new Repository<Product>(_context);
+//        UserRepository = new Repository<User>(_context);
+//        RoleRepository = new Repository<Role>(_context);
+//        UserRoleRepository = new Repository<UserRole>(_context);
+//        OTPRepository = new Repository<OTP>(_context);
+//        RefreshTokenRepository = new Repository<RefreshToken>(_context);
+//        TodoRepository = new Repository<Todo>(_context);
+//        ContentRepository = new Repository<Content>(_context);
+//        CategoryRepository = new Repository<Category>(_context);
+//        ContentTypeRepository = new Repository<ContentType>(_context);
+//        ContentCategoryRepository = new Repository<ContentCategory>(_context);
+//        ContentViewRepository = new Repository<ContentView>(_context);
+//        EpisodeRepository = new Repository<Episode>(_context);
+//    }
+
+//    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+//    {
+//        return await _context.SaveChangesAsync(cancellationToken);
+//    }
+
+//    public void Dispose()
+//    {
+//        _context.Dispose();
+//    }
+//}
+#endregion
