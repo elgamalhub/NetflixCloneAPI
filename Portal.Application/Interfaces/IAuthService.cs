@@ -1,13 +1,77 @@
 using Portal.Application.DTOs.Auth;
 using Portal.Shared.DTOs;
+using System.Threading;
+using System.Threading.Tasks;
 
-namespace Portal.Application.Interfaces;
-
-public interface IAuthService
+namespace Application.Common.Interfaces
 {
-    Task<ApiResponse<RegisterResponseDto>> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default);
-    Task<ApiResponse<LoginResponseDto>> LoginAsync(LoginRequestDto request, CancellationToken cancellationToken = default);
-    Task<ApiResponse<VerifyOtpResponseDto>> VerifyOtpAsync(VerifyOtpRequestDto request, CancellationToken cancellationToken = default);
-    Task<ApiResponse<VerifyOtpResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto request, CancellationToken cancellationToken = default);
-    Task<ApiResponse<string>> SendActivationLinkAsync(SendActivationLinkRequestDto request, CancellationToken cancellationToken = default);
+    public interface IAuthService
+    {
+        #region Registration & Activation
+        Task<ApiResponse<RegisterResponseDto>> CreateUserAndActivationTokenAsync(
+            string email,
+            CancellationToken cancellationToken = default);
+
+        Task<ApiResponse<VerifyActivationResponseDto>> VerifyActivationTokenAsync(
+            string token,
+            CancellationToken cancellationToken = default);
+
+        Task<ApiResponse<SetPasswordResponseDto>> SetPasswordAsync(
+            string token,
+            string password,
+            string confirmPassword,
+            CancellationToken cancellationToken = default);
+
+        // Resend activation link (optional but recommended)
+        Task<ApiResponse<RegisterResponseDto>> ResendActivationLinkAsync(
+            string email,
+            CancellationToken cancellationToken = default);
+
+
+        Task<ApiResponse<string>> ActivateAccountAsync(
+            string email,
+            string password,
+            CancellationToken cancellationToken = default);
+        #endregion
+
+        #region Login
+        Task<ApiResponse<LoginResponseDto>> LoginWithPasswordAsync(
+            string email,
+            string password,
+            CancellationToken
+            cancellationToken = default);
+
+        Task<ApiResponse<string>> RequestOtpAsync(
+            string email,
+            CancellationToken cancellationToken = default);
+
+        Task<ApiResponse<LoginResponseDto>> LoginWithOtpAsync(
+            string email,
+            string otpCode,
+            CancellationToken cancellationToken = default);
+        #endregion
+
+        #region Logout
+        Task<ApiResponse<object>> LogoutAsync(
+            string token,
+            CancellationToken cancellationToken = default);
+        #endregion
+    }
 }
+
+
+#region Old IAuthService
+//using Portal.Application.DTOs.Auth;
+//using Portal.Shared.DTOs;
+
+//namespace Portal.Application.Interfaces;
+
+//public interface IAuthService
+//{
+//    Task<ApiResponse<RegisterResponseDto>> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default);
+//    Task<ApiResponse<LoginResponseDto>> LoginAsync(LoginRequestDto request, CancellationToken cancellationToken = default);
+//    Task<ApiResponse<VerifyOtpResponseDto>> VerifyOtpAsync(VerifyOtpRequestDto request, CancellationToken cancellationToken = default);
+//    Task<ApiResponse<VerifyOtpResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto request, CancellationToken cancellationToken = default);
+//    Task<ApiResponse<string>> SendActivationLinkAsync(SendActivationLinkRequestDto request, CancellationToken cancellationToken = default);
+//}
+#endregion

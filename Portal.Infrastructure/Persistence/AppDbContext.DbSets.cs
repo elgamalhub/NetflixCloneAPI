@@ -18,5 +18,6 @@ public partial class AppDbContext : DbContext
     public DbSet<ContentType> ContentTypes => Set<ContentType>();
     public DbSet<ContentCategory> ContentCategories => Set<ContentCategory>();
     public DbSet<ContentView> ContentViews => Set<ContentView>();
+    public DbSet<UserActivationToken> UserActivationTokens { get; set; }
 
 }
