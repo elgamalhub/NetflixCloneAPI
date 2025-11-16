@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Portal.Application.Commands.Content;
+using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
 
 namespace Portal.Application.Handlers.Content
@@ -43,6 +44,12 @@ namespace Portal.Application.Handlers.Content
             }
 
             await _uow.ContentRepository.AddAsync(content);
+            foreach (var categoryId in content.CategoryIds)
+            {
+                var contentCategory = new ContentCategory(Guid.NewGuid(), content.Id, categoryId);
+                await _uow.ContentCategoryRepository.AddAsync(contentCategory);
+            }
+
             await _uow.SaveChangesAsync();
 
             return id;
