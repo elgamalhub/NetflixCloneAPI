@@ -20,6 +20,8 @@ public class UnitOfWork : IUnitOfWork
     private IActivationTokenRepository? _activationTokenRepository;
     private IOtpRepository? _otpRepository;
     private IRefreshTokenRepository _refreshTokenRepository;
+    private ISubscriptionPlanRepository _subscriptionPlanRepository;
+    private IUserSubscriptionRepository _userSubscriptionRepository;
 
     public IRepository<Product> ProductRepository { get; }
     public IRepository<Role> RoleRepository { get; }
@@ -37,13 +39,18 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<ActivationTokenRepository> _tokenLogger;
     private readonly ILogger<OtpRepository> _otpLogger;
     private readonly ILogger<RefreshTokenRepository> _refreshTokenLogger;
+    private readonly ILogger<SubscriptionPlanRepository> _subscriptionPlanLogger;
+    private readonly ILogger<UserSubscriptionRepository> _userSubscriptionLogger;
+
     public UnitOfWork(
         AppDbContext context,
         ILogger<UnitOfWork> logger,
         ILogger<UserRepository> userLogger,
         ILogger<ActivationTokenRepository> tokenLogger,
         ILogger<RefreshTokenRepository> refreshTokenLogger,
-        ILogger<OtpRepository> otpLogger)
+        ILogger<OtpRepository> otpLogger,
+        ILogger<SubscriptionPlanRepository> subscriptionPlanLogger,
+        ILogger<UserSubscriptionRepository> userSubscriptionLogger)
     {
         _context = context;
         _logger = logger;
@@ -51,6 +58,8 @@ public class UnitOfWork : IUnitOfWork
         _tokenLogger = tokenLogger;
         _otpLogger = otpLogger;
         _refreshTokenLogger = refreshTokenLogger;
+        _subscriptionPlanLogger = subscriptionPlanLogger;
+        _userSubscriptionLogger = userSubscriptionLogger;
     }
 
     public IUserRepository UserRepository
@@ -65,6 +74,13 @@ public class UnitOfWork : IUnitOfWork
 
     public IRefreshTokenRepository RefreshTokenRepository =>
         _refreshTokenRepository ??= new RefreshTokenRepository(_context, _refreshTokenLogger);
+
+    public ISubscriptionPlanRepository SubscriptionPlanRepository =>
+        _subscriptionPlanRepository ??= new SubscriptionPlanRepository(_context, _subscriptionPlanLogger);
+
+    public IUserSubscriptionRepository UserSubscriptionRepository =>
+        _userSubscriptionRepository ??= new UserSubscriptionRepository(_context, _userSubscriptionLogger);
+
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         try

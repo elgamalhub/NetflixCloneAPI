@@ -16,6 +16,8 @@ public interface IUnitOfWork : IDisposable
     IOtpRepository OtpRepository { get; }
     IUserRepository UserRepository { get; }
     IRefreshTokenRepository RefreshTokenRepository { get; }
+    ISubscriptionPlanRepository SubscriptionPlanRepository { get; } 
+    IUserSubscriptionRepository UserSubscriptionRepository { get; } 
     IRepository<Role> RoleRepository { get; }
     IRepository<Todo> TodoRepository { get; }
     IRepository<Episode> EpisodeRepository { get; }
