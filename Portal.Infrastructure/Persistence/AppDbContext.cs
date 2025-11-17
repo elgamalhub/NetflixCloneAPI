@@ -34,6 +34,8 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ContentUserReactionConfiguration());
         modelBuilder.ApplyConfiguration(new UserListConfiguration());
         modelBuilder.ApplyConfiguration(new UserListItemConfiguration());
+        modelBuilder.ApplyConfiguration(new SubscriptionPlanConfiguration());
+        modelBuilder.ApplyConfiguration(new UserSubscriptionConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
     }
 }
