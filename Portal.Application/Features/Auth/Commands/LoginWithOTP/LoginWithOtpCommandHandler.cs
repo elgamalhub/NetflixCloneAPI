@@ -27,6 +27,8 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithOTP
             return await _authService.LoginWithOtpAsync(
                 request.Email,
                 request.OtpCode,
+                request.IpAddress,
+                request.UserAgent,
                 cancellationToken);
         }
     }

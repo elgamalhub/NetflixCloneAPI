@@ -27,6 +27,8 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
             return await _authService.LoginWithPasswordAsync(
                 request.Email,
                 request.Password,
+                request.IpAddress,
+                request.UserAgent,
                 cancellationToken);
         }
     }

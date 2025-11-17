@@ -9,7 +9,11 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Features.Auth.Commands.LoginWithOTP
 {
-    public record LoginWithOtpCommand(string Email, string OtpCode)
+    public record LoginWithOtpCommand(
+        string Email, 
+        string OtpCode,
+        string? IpAddress,
+        string? UserAgent)
     : IRequest<ApiResponse<LoginResponseDto>>;
 
 }

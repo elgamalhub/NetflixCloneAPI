@@ -2,5 +2,5 @@ namespace Portal.Application.DTOs.Auth;
 
 public class RefreshTokenRequestDto
 {
-    public string RefreshToken { get; set; } = null!;
+    public string RefreshToken { get; set; } = string.Empty;
 }

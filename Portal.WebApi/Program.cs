@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Portal.Application;
 using Portal.Infrastructure;
+using Portal.Infrastructure.Data.Seeders;
 using Portal.Infrastructure.Persistence;
 using Portal.WebApi;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,8 @@ builder.Services.AddApplicationServices();
 builder.Services.AddEmailInfrastructure(builder.Configuration);
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddSignalR();
+builder.Services.AddOpenApi();
+
 
 var app = builder.Build();
 
@@ -19,11 +23,14 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.MapOpenApi();
+    app.MapScalarApiReference();
 
     // Apply database migrations automatically in development
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await dbContext.Database.MigrateAsync();
+    await SubscriptionPlanSeeder.SeedAsync(dbContext);
 }
 
 app.UseHttpsRedirection();

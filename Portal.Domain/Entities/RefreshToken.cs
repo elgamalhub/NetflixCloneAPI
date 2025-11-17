@@ -3,35 +3,45 @@ namespace Portal.Domain.Entities;
 public class RefreshToken
 {
     public Guid Id { get; private set; }
-    public Guid UserId { get; private set; }
- public string Token { get; private set; } = null!;
-    public DateTime CreatedAt { get; private set; }
-    public DateTime ExpiryDate { get; private set; }
-    public bool IsRevoked { get; private set; }
-    public DateTime? RevokedAt { get; private set; }
 
-    // Navigation Properties
+    public Guid UserId { get; set; }
     public User User { get; set; } = null!;
+
+    public string Token { get; set; } = string.Empty;
+
+    public DateTime CreatedAt { get; set; }
+    public DateTime ExpiresAt { get; set; }
+
+    public bool IsRevoked { get; set; }
+    public DateTime? RevokedAt { get; set; }
+
+    public string? ReplacedByToken { get; set; }
+
+
+    // Device/Session info for tracking
+    public string? IpAddress { get; set; }
+    public string? UserAgent { get; set; }
+
+    // Computed properties
+    public bool IsExpired => DateTime.UtcNow >= ExpiresAt;
+    public bool IsActive => !IsRevoked && !IsExpired;
 
     private RefreshToken() { }
 
     public RefreshToken(Guid userId, string token, int expiryDays = 7)
     {
-     Id = Guid.NewGuid();
+        Id = Guid.NewGuid();
         UserId = userId;
         Token = token;
         CreatedAt = DateTime.UtcNow;
-        ExpiryDate = DateTime.UtcNow.AddDays(expiryDays);
+        ExpiresAt = DateTime.UtcNow.AddDays(expiryDays);
         IsRevoked = false;
     }
 
-    public bool IsExpired() => DateTime.UtcNow > ExpiryDate;
-
-    public bool IsActive() => !IsRevoked && !IsExpired();
-
-    public void Revoke()
+    public void Revoke(string? replacedByToken = null)
     {
         IsRevoked = true;
         RevokedAt = DateTime.UtcNow;
+        ReplacedByToken = replacedByToken;
     }
 }

@@ -65,16 +65,19 @@ public static class SeedData
         // Create temporary user objects for hashing
         var adminUser = new User(
             AdminUserId,
+            AdminRoleId,
             "admin@mail.com",
             string.Empty,
             "Admin User",
             "+1234567890",
             "123 Admin Street, Admin City",
             true
+            
         );
 
         var subscriberUser = new User(
             SubscriberUserId,
+            SubscriberRoleId,
             "subscriber@mail.com",
             string.Empty,
             "Subscriber User",
@@ -90,8 +93,8 @@ public static class SeedData
         var subscriberPasswordHash = passwordHasher.HashPassword(subscriberUser, "Subscriber@123");
         return new List<User>
         {
-            new User(AdminUserId, "admin@mail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true),
-            new User(SubscriberUserId, "subscriber@mail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true),
+            new User(AdminUserId,AdminRoleId, "admin@mail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true),
+            new User(SubscriberUserId,SubscriberRoleId, "subscriber@mail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true),
         };
     }
 

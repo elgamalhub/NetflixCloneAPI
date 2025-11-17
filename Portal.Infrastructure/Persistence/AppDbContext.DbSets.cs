@@ -9,8 +9,10 @@ public partial class AppDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
+    public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
+    public DbSet<UserSubscription>UserSubscriptions { get; set; }
     public DbSet<OTP> OTPs => Set<OTP>();
-    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>() ;
     public DbSet<Todo> Todos => Set<Todo>();
     public DbSet<Content> Contents => Set<Content>();
     public DbSet<Episode> Episodes => Set<Episode>();

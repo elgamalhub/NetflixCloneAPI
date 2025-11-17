@@ -10,7 +10,9 @@ using System.Threading.Tasks;
 namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
 {
     public record LoginWithPasswordCommand(
-    string Email,
-    string Password)
+        string Email,
+        string Password,
+        string? IpAddress,
+        string? UserAgent)
     : IRequest<ApiResponse<LoginResponseDto>>;
 }

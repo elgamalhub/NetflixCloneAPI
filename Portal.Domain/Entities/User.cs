@@ -13,12 +13,19 @@ public class User
     public bool IsActive { get; private set; }
     public string? RefreshToken { get; private set; }
     public DateTime? RefreshTokenExpiryTime { get; private set; }
-
+    public Guid RoleId { get; set; }
+    public Role Role { get; set; }
     // Navigation Properties
     public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
     public ICollection<OTP> OTPs { get; set; } = new List<OTP>();
     public ICollection<UserActivationToken> ActivationTokens { get; set; } = new List<UserActivationToken>();
     public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
+
+    public bool HasCompletedOnboarding { get; set; } = false; // NEW
+    public Guid? CurrentSubscriptionPlanId { get; set; } // NEW
+    public UserSubscription? CurrentSubscription { get; set; } // NEW
+    public UserRegistrationProgress? RegistrationProgress { get; set; }
+    //public ICollection<UserSubscription> Subscriptions { get; set; } = new List<UserSubscription>(); // NEW
 
     // Private constructor for EF Core
     private User() { }
@@ -37,7 +44,7 @@ public class User
     }
 
     // For seed data with specific ID
-    public User(Guid id, string email, string passwordHash, string fullName, string phoneNumber, string address, bool isEmailVerified = false)
+    public User(Guid id, Guid roleId, string email, string passwordHash, string fullName, string phoneNumber, string address, bool isEmailVerified = false)
     {
         Id = id;
         Email = email;
@@ -45,6 +52,7 @@ public class User
         CreatedAt = DateTime.UtcNow;
         IsEmailVerified = isEmailVerified;
         IsActive = true;
+        RoleId = roleId;
     }
 
     //public void UpdateProfile(string fullName, string phoneNumber, string address)
