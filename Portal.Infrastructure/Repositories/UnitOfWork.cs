@@ -30,6 +30,11 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<ContentCategory> ContentCategoryRepository { get; }
     public IRepository<ContentView> ContentViewRepository { get; }
     public IRepository<Episode> EpisodeRepository { get; }
+    public IRepository<Emotion> EmotionRepository { get; }
+    public IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
+    public IRepository<UserList> UserListRepository { get; }
+    public IRepository<UserListItem> UserListItemRepository { get; }
+
 
     // Logger fields
     private readonly ILogger<UserRepository> _userLogger;
@@ -43,6 +48,23 @@ public class UnitOfWork : IUnitOfWork
         ILogger<OtpRepository> otpLogger)
     {
         _context = context;
+        ProductRepository = new Repository<Product>(_context);
+        UserRepository = new Repository<User>(_context);
+        RoleRepository = new Repository<Role>(_context);
+        UserRoleRepository = new Repository<UserRole>(_context);
+        OTPRepository = new Repository<OTP>(_context);
+        RefreshTokenRepository = new Repository<RefreshToken>(_context);
+        TodoRepository = new Repository<Todo>(_context);
+        ContentRepository = new Repository<Content>(_context);
+        CategoryRepository = new Repository<Category>(_context);
+        ContentTypeRepository = new Repository<ContentType>(_context);
+        ContentCategoryRepository = new Repository<ContentCategory>(_context);
+        ContentViewRepository = new Repository<ContentView>(_context);
+        EpisodeRepository = new Repository<Episode>(_context);
+        EmotionRepository = new Repository<Emotion>(_context);
+        ContentUserReactionRepository = new Repository<ContentUserReaction>(_context);
+        UserListRepository = new Repository<UserList>(_context);
+        UserListItemRepository = new Repository<UserListItem>(_context);
         _logger = logger;
         _userLogger = userLogger;
         _tokenLogger = tokenLogger;

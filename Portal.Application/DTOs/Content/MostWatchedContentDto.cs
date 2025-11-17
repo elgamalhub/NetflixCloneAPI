@@ -6,13 +6,20 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.DTOs.Content
 {
-    public class MostWatchedContentDto
+    public class TrendingContentDto
     {
         public Guid ContentId { get; set; }
-        public string TitleEn { get; set; } = string.Empty;
-        public string TitleAr { get; set; } = string.Empty;
-        public string ThumbnailUrl { get; set; } = string.Empty;
-        public string BannerUrl { get; set; } = string.Empty;
-        public int ViewCount { get; set; }
+        public string TitleEn { get; set; } = "";
+        public string TitleAr { get; set; } = "";
+        public string ImageUrl { get; set; } = "";
+        public DateTime ReleaseDate { get; set; }
+        public string DescriptionEn { get; set; } = "";
+        public string DescriptionAr { get; set; } = "";
+        public string TypeEn { get; set; } = "";
+        public string TypeAr { get; set; } = "";
+        public int AgeRating { get; set; }
+        public List<string> CategoriesEn { get; set; } = new();
+        public List<string> CategoriesAr { get; set; } = new();
     }
+
 }

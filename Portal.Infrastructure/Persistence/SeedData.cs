@@ -16,6 +16,13 @@ public static class SeedData
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid SubscriberOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
 
+    public static readonly Guid LoveEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000001");
+    public static readonly Guid LikeEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000002");
+    public static readonly Guid HahaEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000003");
+    public static readonly Guid WowEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000004");
+    public static readonly Guid SadEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000005");
+    public static readonly Guid AngryEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000006");
+
     public static void ConfigureSeedData(ModelBuilder modelBuilder)
     {
         // Seed Roles
@@ -37,6 +44,8 @@ public static class SeedData
         modelBuilder.Entity<ContentType>().HasData(GetContentTypes());
         // Seed Categories
         modelBuilder.Entity<Category>().HasData(GetCategories());
+        // Seed Emotions
+        modelBuilder.Entity<Emotion>().HasData(GetEmotions());
     }
 
     private static List<Role> GetRoles()
@@ -159,5 +168,17 @@ public static class SeedData
             new Category(Guid.Parse("30000000-0000-0000-0000-000000000022"),"Tv Comedies", "كوميديا", "Comedic movies & shows", "أعمال كوميدية",Guid.Parse("20000000-0000-0000-0000-000000000002") ),
             new Category(Guid.Parse("40000000-0000-0000-0000-000000000023"),"Tv Thriller", "إثارة", "Thriller titles", "أعمال إثارة",Guid.Parse("20000000-0000-0000-0000-000000000002")),
         };
+    }
+    private static List<Emotion> GetEmotions()
+    {
+        return new List<Emotion>
+    {
+        new Emotion(LoveEmotionId, "Love", "حب", "❤️", 1),
+        new Emotion(LikeEmotionId, "Like", "إعجاب", "👍", 2),
+        new Emotion(HahaEmotionId, "Haha", "ضحك", "😂", 3),
+        new Emotion(WowEmotionId, "Wow", "واو", "😮", 4),
+        new Emotion(SadEmotionId, "Sad", "حزين", "😢", 5),
+        new Emotion(AngryEmotionId, "Angry", "غاضب", "😠", 6)
+    };
     }
 }

@@ -30,6 +30,10 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ContentTypeConfiguration());
         modelBuilder.ApplyConfiguration(new ContentCategoryConfiguration());
         modelBuilder.ApplyConfiguration(new ContentViewConfiguration());
+        modelBuilder.ApplyConfiguration(new EmotionConfiguration());
+        modelBuilder.ApplyConfiguration(new ContentUserReactionConfiguration());
+        modelBuilder.ApplyConfiguration(new UserListConfiguration());
+        modelBuilder.ApplyConfiguration(new UserListItemConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
     }
 }
