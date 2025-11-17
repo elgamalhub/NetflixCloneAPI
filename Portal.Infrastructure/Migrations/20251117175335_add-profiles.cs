@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Portal.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class addprofiles : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -78,6 +78,22 @@ namespace Portal.Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Products", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ProfileTypes",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    DisplayName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ProfileTypes", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -334,6 +350,30 @@ namespace Portal.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Profiles",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    ProfileTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
+                    AvatarUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ModifiedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Profiles", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Profiles_ProfileTypes_ProfileTypeId",
+                        column: x => x.ProfileTypeId,
+                        principalTable: "ProfileTypes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "RefreshTokens",
                 columns: table => new
                 {
@@ -480,34 +520,34 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "Id", "ContentTypeId", "CreatedAt", "DescriptionAr", "DescriptionEn", "NameAr", "NameEn", "UpdatedAt" },
                 values: new object[,]
                 {
-                    { new Guid("10000000-0000-0000-0000-000000000001"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(4794), "أفلام ومسلسلات حركة", "Action movies & shows", "حركة", "Action", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5139) },
-                    { new Guid("10000000-0000-0000-0000-000000000020"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5723), "أفلام ومسلسلات حركة", "Action movies & shows", "حركة", "Tv Action", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5724) },
-                    { new Guid("11000000-0000-0000-0000-000000000011"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5694), "أعمال هوليوود", "Hollywood movies and shows", "هوليوود", "Hollywood", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5695) },
-                    { new Guid("12000000-0000-0000-0000-000000000012"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5698), "أفلام مستقلة", "Independent films", "مستقل", "Independent", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5698) },
-                    { new Guid("13000000-0000-0000-0000-000000000013"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5702), "أعمال للأطفال والعائلة", "Content for kids and families", "أطفال وعائلة", "Kids & Family", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5703) },
-                    { new Guid("14000000-0000-0000-0000-000000000014"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5706), "أفلام ومسلسلات موسيقية", "Musical movies and shows", "موسيقى واستعراضات", "Music & Musicals", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5706) },
-                    { new Guid("15000000-0000-0000-0000-000000000015"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5708), "أعمال قصيرة", "Short films and episodes", "أفلام قصيرة", "Shorts", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5709) },
-                    { new Guid("16000000-0000-0000-0000-000000000016"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5711), "أعمال رياضية", "Sports related content", "رياضة", "Sports", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5711) },
-                    { new Guid("17000000-0000-0000-0000-000000000017"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5714), "عروض كوميديا ارتجالية", "Stand-up comedy specials", "كوميديا ارتجالية", "Stand-Up Comedy", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5715) },
-                    { new Guid("18000000-0000-0000-0000-000000000018"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5717), "أعمال غموض وإثارة", "Mystery and suspense content", "من هو الوحش الحقيقي؟", "Who's the Real Monster?", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5718) },
-                    { new Guid("19000000-0000-0000-0000-000000000019"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5720), "أعمال مخصصة حسب الأبراج", "Content curated by zodiac sign", "قائمة مراقبتك حسب برجك", "Your Zodiac Watchlist", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5720) },
-                    { new Guid("20000000-0000-0000-0000-000000000002"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5629), "أعمال درامية", "Drama content", "دراما", "Dramas", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5630) },
-                    { new Guid("20000000-0000-0000-0000-000000000021"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5727), "أعمال درامية", "Drama content", "دراما", "Tv Dramas", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5727) },
-                    { new Guid("30000000-0000-0000-0000-000000000003"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5633), "أعمال كوميدية", "Comedic movies & shows", "كوميديا", "Comedies", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5634) },
-                    { new Guid("30000000-0000-0000-0000-000000000022"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5730), "أعمال كوميدية", "Comedic movies & shows", "كوميديا", "Tv Comedies", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5730) },
-                    { new Guid("40000000-0000-0000-0000-000000000004"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5637), "أعمال إثارة", "Thriller titles", "إثارة", "Thriller", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5637) },
-                    { new Guid("40000000-0000-0000-0000-000000000023"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5733), "أعمال إثارة", "Thriller titles", "إثارة", "Tv Thriller", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5733) },
-                    { new Guid("50000000-0000-0000-0000-000000000005"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5640), "أعمال رومانسية", "Romantic content", "رومانسي", "Romance", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5641) },
-                    { new Guid("60000000-0000-0000-0000-000000000006"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5648), "خيال علمي", "Science fiction content", "خيال علمي", "Sci-Fi", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5648) },
-                    { new Guid("70000000-0000-0000-0000-000000000007"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5665), "أعمال رعب", "Horror content", "رعب", "Horror", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5666) },
-                    { new Guid("80000000-0000-0000-0000-000000000008"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5669), "أنيمي", "Anime shows and movies", "أنيمي", "Anime", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5669) },
-                    { new Guid("90000000-0000-0000-0000-000000000009"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5672), "أعمال حائزة على جوائز", "Award-winning content", "حائز على جوائز", "Award-Winning", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5672) },
-                    { new Guid("a0000000-0000-0000-0000-00000000000a"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5676), "أعمال كلاسيكية", "Classic movies and shows", "كلاسيكيات", "Classics", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5676) },
-                    { new Guid("b0000000-0000-0000-0000-00000000000b"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5679), "أعمال جريمة", "Crime movies and shows", "جريمة", "Crime", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5679) },
-                    { new Guid("c0000000-0000-0000-0000-00000000000c"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5682), "أفلام ومسلسلات وثائقية", "Documentary films and series", "وثائقيات", "Documentaries", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5682) },
-                    { new Guid("d0000000-0000-0000-0000-00000000000d"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5685), "أفلام ومسلسلات مصرية", "Egyptian movies and shows", "أفلام مصرية", "Egyptian Movies", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5685) },
-                    { new Guid("e0000000-0000-0000-0000-00000000000e"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5688), "أعمال خيال", "Fantasy movies and shows", "خيال", "Fantasy", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5689) },
-                    { new Guid("f0000000-0000-0000-0000-00000000000f"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5691), "أعمال خاصة بالعطلات", "Holiday themed content", "سحر العطلات", "Holiday Magic", new DateTime(2025, 11, 17, 17, 29, 49, 339, DateTimeKind.Utc).AddTicks(5692) }
+                    { new Guid("10000000-0000-0000-0000-000000000001"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(1738), "أفلام ومسلسلات حركة", "Action movies & shows", "حركة", "Action", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(2657) },
+                    { new Guid("10000000-0000-0000-0000-000000000020"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3956), "أفلام ومسلسلات حركة", "Action movies & shows", "حركة", "Tv Action", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3957) },
+                    { new Guid("11000000-0000-0000-0000-000000000011"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3870), "أعمال هوليوود", "Hollywood movies and shows", "هوليوود", "Hollywood", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3870) },
+                    { new Guid("12000000-0000-0000-0000-000000000012"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3878), "أفلام مستقلة", "Independent films", "مستقل", "Independent", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3879) },
+                    { new Guid("13000000-0000-0000-0000-000000000013"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3889), "أعمال للأطفال والعائلة", "Content for kids and families", "أطفال وعائلة", "Kids & Family", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3890) },
+                    { new Guid("14000000-0000-0000-0000-000000000014"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3899), "أفلام ومسلسلات موسيقية", "Musical movies and shows", "موسيقى واستعراضات", "Music & Musicals", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3900) },
+                    { new Guid("15000000-0000-0000-0000-000000000015"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3909), "أعمال قصيرة", "Short films and episodes", "أفلام قصيرة", "Shorts", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3910) },
+                    { new Guid("16000000-0000-0000-0000-000000000016"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3919), "أعمال رياضية", "Sports related content", "رياضة", "Sports", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3919) },
+                    { new Guid("17000000-0000-0000-0000-000000000017"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3928), "عروض كوميديا ارتجالية", "Stand-up comedy specials", "كوميديا ارتجالية", "Stand-Up Comedy", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3929) },
+                    { new Guid("18000000-0000-0000-0000-000000000018"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3937), "أعمال غموض وإثارة", "Mystery and suspense content", "من هو الوحش الحقيقي؟", "Who's the Real Monster?", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3938) },
+                    { new Guid("19000000-0000-0000-0000-000000000019"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3947), "أعمال مخصصة حسب الأبراج", "Content curated by zodiac sign", "قائمة مراقبتك حسب برجك", "Your Zodiac Watchlist", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3948) },
+                    { new Guid("20000000-0000-0000-0000-000000000002"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3680), "أعمال درامية", "Drama content", "دراما", "Dramas", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3682) },
+                    { new Guid("20000000-0000-0000-0000-000000000021"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3964), "أعمال درامية", "Drama content", "دراما", "Tv Dramas", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3965) },
+                    { new Guid("30000000-0000-0000-0000-000000000003"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3692), "أعمال كوميدية", "Comedic movies & shows", "كوميديا", "Comedies", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3693) },
+                    { new Guid("30000000-0000-0000-0000-000000000022"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3972), "أعمال كوميدية", "Comedic movies & shows", "كوميديا", "Tv Comedies", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3973) },
+                    { new Guid("40000000-0000-0000-0000-000000000004"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3703), "أعمال إثارة", "Thriller titles", "إثارة", "Thriller", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3705) },
+                    { new Guid("40000000-0000-0000-0000-000000000023"), new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3979), "أعمال إثارة", "Thriller titles", "إثارة", "Tv Thriller", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3980) },
+                    { new Guid("50000000-0000-0000-0000-000000000005"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3714), "أعمال رومانسية", "Romantic content", "رومانسي", "Romance", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3715) },
+                    { new Guid("60000000-0000-0000-0000-000000000006"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3744), "خيال علمي", "Science fiction content", "خيال علمي", "Sci-Fi", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3745) },
+                    { new Guid("70000000-0000-0000-0000-000000000007"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3754), "أعمال رعب", "Horror content", "رعب", "Horror", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3756) },
+                    { new Guid("80000000-0000-0000-0000-000000000008"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3764), "أنيمي", "Anime shows and movies", "أنيمي", "Anime", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3765) },
+                    { new Guid("90000000-0000-0000-0000-000000000009"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3773), "أعمال حائزة على جوائز", "Award-winning content", "حائز على جوائز", "Award-Winning", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3774) },
+                    { new Guid("a0000000-0000-0000-0000-00000000000a"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3785), "أعمال كلاسيكية", "Classic movies and shows", "كلاسيكيات", "Classics", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3786) },
+                    { new Guid("b0000000-0000-0000-0000-00000000000b"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3793), "أعمال جريمة", "Crime movies and shows", "جريمة", "Crime", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3794) },
+                    { new Guid("c0000000-0000-0000-0000-00000000000c"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3800), "أفلام ومسلسلات وثائقية", "Documentary films and series", "وثائقيات", "Documentaries", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3801) },
+                    { new Guid("d0000000-0000-0000-0000-00000000000d"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3808), "أفلام ومسلسلات مصرية", "Egyptian movies and shows", "أفلام مصرية", "Egyptian Movies", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3809) },
+                    { new Guid("e0000000-0000-0000-0000-00000000000e"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3854), "أعمال خيال", "Fantasy movies and shows", "خيال", "Fantasy", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3855) },
+                    { new Guid("f0000000-0000-0000-0000-00000000000f"), new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3862), "أعمال خاصة بالعطلات", "Holiday themed content", "سحر العطلات", "Holiday Magic", new DateTime(2025, 11, 17, 17, 53, 34, 693, DateTimeKind.Utc).AddTicks(3863) }
                 });
 
             migrationBuilder.InsertData(
@@ -515,10 +555,10 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "Id", "CreatedAt", "NameAr", "NameEn", "UpdatedAt" },
                 values: new object[,]
                 {
-                    { new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7121), "افلام", "Movies", new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7482) },
-                    { new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7830), "مسلسلات", "Shows", new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7830) },
-                    { new Guid("30000000-0000-0000-0000-000000000003"), new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7833), "ألعاب", "Games", new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7833) },
-                    { new Guid("40000000-0000-0000-0000-000000000004"), new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7834), "الجديد والشائع", "New & Popular", new DateTime(2025, 11, 17, 17, 29, 49, 337, DateTimeKind.Utc).AddTicks(7835) }
+                    { new Guid("10000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(8320), "افلام", "Movies", new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(8880) },
+                    { new Guid("20000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(9299), "مسلسلات", "Shows", new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(9300) },
+                    { new Guid("30000000-0000-0000-0000-000000000003"), new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(9401), "ألعاب", "Games", new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(9402) },
+                    { new Guid("40000000-0000-0000-0000-000000000004"), new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(9403), "الجديد والشائع", "New & Popular", new DateTime(2025, 11, 17, 17, 53, 34, 687, DateTimeKind.Utc).AddTicks(9403) }
                 });
 
             migrationBuilder.InsertData(
@@ -526,12 +566,21 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "Id", "CreatedAt", "DisplayOrder", "Icon", "NameAr", "NameEn", "UpdatedAt" },
                 values: new object[,]
                 {
-                    { new Guid("e0000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(904), 1, "❤️", "حب", "Love", new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1236) },
-                    { new Guid("e0000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1568), 2, "👍", "إعجاب", "Like", new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1568) },
-                    { new Guid("e0000000-0000-0000-0000-000000000003"), new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1570), 3, "😂", "ضحك", "Haha", new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1570) },
-                    { new Guid("e0000000-0000-0000-0000-000000000004"), new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1571), 4, "😮", "واو", "Wow", new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1571) },
-                    { new Guid("e0000000-0000-0000-0000-000000000005"), new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1572), 5, "😢", "حزين", "Sad", new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1572) },
-                    { new Guid("e0000000-0000-0000-0000-000000000006"), new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1577), 6, "😠", "غاضب", "Angry", new DateTime(2025, 11, 17, 17, 29, 49, 340, DateTimeKind.Utc).AddTicks(1577) }
+                    { new Guid("e0000000-0000-0000-0000-000000000001"), new DateTime(2025, 11, 17, 17, 53, 34, 694, DateTimeKind.Utc).AddTicks(8633), 1, "❤️", "حب", "Love", new DateTime(2025, 11, 17, 17, 53, 34, 694, DateTimeKind.Utc).AddTicks(9525) },
+                    { new Guid("e0000000-0000-0000-0000-000000000002"), new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(414), 2, "👍", "إعجاب", "Like", new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(416) },
+                    { new Guid("e0000000-0000-0000-0000-000000000003"), new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(420), 3, "😂", "ضحك", "Haha", new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(421) },
+                    { new Guid("e0000000-0000-0000-0000-000000000004"), new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(424), 4, "😮", "واو", "Wow", new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(425) },
+                    { new Guid("e0000000-0000-0000-0000-000000000005"), new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(428), 5, "😢", "حزين", "Sad", new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(428) },
+                    { new Guid("e0000000-0000-0000-0000-000000000006"), new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(442), 6, "😠", "غاضب", "Angry", new DateTime(2025, 11, 17, 17, 53, 34, 695, DateTimeKind.Utc).AddTicks(443) }
+                });
+
+            migrationBuilder.InsertData(
+                table: "ProfileTypes",
+                columns: new[] { "Id", "CreatedAt", "Description", "DisplayName", "IsActive", "Name" },
+                values: new object[,]
+                {
+                    { new Guid("a1111111-1111-1111-1111-111111111111"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Profile for adult users with access to all content", "Adult", true, "Adult" },
+                    { new Guid("a2222222-2222-2222-2222-222222222222"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Profile for children with age-appropriate content only", "Kids", true, "Kid" }
                 });
 
             migrationBuilder.InsertData(
@@ -548,12 +597,12 @@ namespace Portal.Infrastructure.Migrations
                 columns: new[] { "Id", "CreatedAt", "CurrentSubscriptionPlanId", "Email", "HasCompletedOnboarding", "IsActive", "IsEmailVerified", "ModifiedAt", "PasswordHash", "RefreshToken", "RefreshTokenExpiryTime", "RoleId" },
                 values: new object[,]
                 {
-                    { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "azmyahmedbasuony@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEOlASUmMe/2xgvgcBJX74qWXQI6bAr7g0xbDYc0xe1rbqFD0UCYbhK6f4PASGqOcAA==", null, null, new Guid("11111111-1111-1111-1111-111111111111") },
-                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "ahmedrooshdi@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEJTx1qAtnSucT9sEWlcjysep+B/fGjdd4WskHhXJk4yNqZTbsgfkmIzyuJk3YKse5w==", null, null, new Guid("22222222-2222-2222-2222-222222222222") },
-                    { new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "khamiesm132@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEOlASUmMe/2xgvgcBJX74qWXQI6bAr7g0xbDYc0xe1rbqFD0UCYbhK6f4PASGqOcAA==", null, null, new Guid("11111111-1111-1111-1111-111111111111") },
-                    { new Guid("cccccccc-cccc-cccc-cccc-ccccccccccce"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "abdoe3303@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEOlASUmMe/2xgvgcBJX74qWXQI6bAr7g0xbDYc0xe1rbqFD0UCYbhK6f4PASGqOcAA==", null, null, new Guid("11111111-1111-1111-1111-111111111111") },
-                    { new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "ahmedtalaat20011@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEJTx1qAtnSucT9sEWlcjysep+B/fGjdd4WskHhXJk4yNqZTbsgfkmIzyuJk3YKse5w==", null, null, new Guid("22222222-2222-2222-2222-222222222222") },
-                    { new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "ahmed.elgamal.dev22@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEJTx1qAtnSucT9sEWlcjysep+B/fGjdd4WskHhXJk4yNqZTbsgfkmIzyuJk3YKse5w==", null, null, new Guid("22222222-2222-2222-2222-222222222222") }
+                    { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "azmyahmedbasuony@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEK5+7uFKPkWvfX1nnv8+6i3a0afcBiRHUeQuyqDwMZQ6sunrGi3Y7UaBB1DXYaXVSw==", null, null, new Guid("11111111-1111-1111-1111-111111111111") },
+                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "ahmedrooshdi@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEOeLYaNOd2byjb8AALZKv2cErRjFrle3+dg5agu5Lkm1CT5ac8Rw2Xu7UBBoqjKGTA==", null, null, new Guid("22222222-2222-2222-2222-222222222222") },
+                    { new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "khamiesm132@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEK5+7uFKPkWvfX1nnv8+6i3a0afcBiRHUeQuyqDwMZQ6sunrGi3Y7UaBB1DXYaXVSw==", null, null, new Guid("11111111-1111-1111-1111-111111111111") },
+                    { new Guid("cccccccc-cccc-cccc-cccc-ccccccccccce"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "abdoe3303@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEK5+7uFKPkWvfX1nnv8+6i3a0afcBiRHUeQuyqDwMZQ6sunrGi3Y7UaBB1DXYaXVSw==", null, null, new Guid("11111111-1111-1111-1111-111111111111") },
+                    { new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "ahmedtalaat20011@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEOeLYaNOd2byjb8AALZKv2cErRjFrle3+dg5agu5Lkm1CT5ac8Rw2Xu7UBBoqjKGTA==", null, null, new Guid("22222222-2222-2222-2222-222222222222") },
+                    { new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), null, "ahmed.elgamal.dev22@gmail.com", false, true, true, null, "AQAAAAIAAYagAAAAEOeLYaNOd2byjb8AALZKv2cErRjFrle3+dg5agu5Lkm1CT5ac8Rw2Xu7UBBoqjKGTA==", null, null, new Guid("22222222-2222-2222-2222-222222222222") }
                 });
 
             migrationBuilder.InsertData(
@@ -563,6 +612,17 @@ namespace Portal.Infrastructure.Migrations
                 {
                     { new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"), "123456", new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), new DateTime(2034, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), false, "Login", null, new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa") },
                     { new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), "123456", new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), new DateTime(2034, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), false, "Login", null, new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb") }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Profiles",
+                columns: new[] { "Id", "AvatarUrl", "CreatedAt", "IsActive", "ModifiedAt", "Name", "ProfileTypeId", "UserId" },
+                values: new object[,]
+                {
+                    { new Guid("a1111111-1111-1111-1111-111111111111"), "/avatars/adult-1.png", new DateTime(2025, 11, 17, 17, 53, 34, 697, DateTimeKind.Utc).AddTicks(9981), true, null, "Main Profile", new Guid("a1111111-1111-1111-1111-111111111111"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb") },
+                    { new Guid("a2222222-2222-2222-2222-222222222222"), "/avatars/kid-1.png", new DateTime(2025, 11, 17, 17, 53, 34, 698, DateTimeKind.Utc).AddTicks(909), true, null, "Kids", new Guid("a2222222-2222-2222-2222-222222222222"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb") },
+                    { new Guid("a3333333-3333-3333-3333-333333333333"), "/avatars/adult-2.png", new DateTime(2025, 11, 17, 17, 53, 34, 698, DateTimeKind.Utc).AddTicks(916), true, null, "Ahmed's Profile", new Guid("a1111111-1111-1111-1111-111111111111"), new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd") },
+                    { new Guid("a4444444-4444-4444-4444-444444444444"), "/avatars/kid-2.png", new DateTime(2025, 11, 17, 17, 53, 34, 698, DateTimeKind.Utc).AddTicks(922), true, null, "Kids Corner", new Guid("a2222222-2222-2222-2222-222222222222"), new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd") }
                 });
 
             migrationBuilder.InsertData(
@@ -624,6 +684,32 @@ namespace Portal.Infrastructure.Migrations
                 name: "IX_OTPs_UserId_Code",
                 table: "OTPs",
                 columns: new[] { "UserId", "Code" });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Profiles_ProfileTypeId",
+                table: "Profiles",
+                column: "ProfileTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Profiles_UserId",
+                table: "Profiles",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Profiles_UserId_IsActive",
+                table: "Profiles",
+                columns: new[] { "UserId", "IsActive" });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ProfileTypes_IsActive",
+                table: "ProfileTypes",
+                column: "IsActive");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ProfileTypes_Name",
+                table: "ProfileTypes",
+                column: "Name",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshTokens_Token",
@@ -734,6 +820,14 @@ namespace Portal.Infrastructure.Migrations
                 onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.AddForeignKey(
+                name: "FK_Profiles_Users_UserId",
+                table: "Profiles",
+                column: "UserId",
+                principalTable: "Users",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
+
+            migrationBuilder.AddForeignKey(
                 name: "FK_RefreshTokens_Users_UserId",
                 table: "RefreshTokens",
                 column: "UserId",
@@ -800,6 +894,9 @@ namespace Portal.Infrastructure.Migrations
                 name: "Products");
 
             migrationBuilder.DropTable(
+                name: "Profiles");
+
+            migrationBuilder.DropTable(
                 name: "RefreshTokens");
 
             migrationBuilder.DropTable(
@@ -822,6 +919,9 @@ namespace Portal.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "Emotion");
+
+            migrationBuilder.DropTable(
+                name: "ProfileTypes");
 
             migrationBuilder.DropTable(
                 name: "Content");

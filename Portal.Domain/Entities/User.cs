@@ -21,11 +21,13 @@ public class User
     public ICollection<UserActivationToken> ActivationTokens { get; set; } = new List<UserActivationToken>();
     public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
 
-    public bool HasCompletedOnboarding { get; set; } = false; // NEW
+    public bool HasCompletedOnboarding { get; set; } = false;
     public Guid? CurrentSubscriptionPlanId { get; set; } // NEW
     public UserSubscription? CurrentSubscription { get; set; } // NEW
     public UserRegistrationProgress? RegistrationProgress { get; set; }
-    //public ICollection<UserSubscription> Subscriptions { get; set; } = new List<UserSubscription>(); // NEW
+    
+    // Profiles - Netflix-style user profiles
+    public ICollection<Profile> Profiles { get; set; } = new List<Profile>();
 
     // Private constructor for EF Core
     private User() { }
@@ -52,7 +54,7 @@ public class User
         CreatedAt = DateTime.UtcNow;
         IsEmailVerified = isEmailVerified;
         IsActive = true;
-        RoleId = roleId;
+RoleId = roleId;
     }
 
     //public void UpdateProfile(string fullName, string phoneNumber, string address)
@@ -74,27 +76,27 @@ public class User
 
     public void Deactivate()
     {
-        IsActive = false;
+ IsActive = false;
         ModifiedAt = DateTime.UtcNow;
     }
 
     public void Activate()
     {
         if (IsEmailVerified)
-            throw new InvalidOperationException("User is already activated.");
+     throw new InvalidOperationException("User is already activated.");
 
-        IsActive = true;
-        IsEmailVerified = true;
+      IsActive = true;
+   IsEmailVerified = true;
         ModifiedAt = DateTime.UtcNow;
     }
 
     public void UpdatePasswordHash(string passwordHash)
     {
-        if (string.IsNullOrWhiteSpace(passwordHash))
-            throw new PasswordRequiredException();
+  if (string.IsNullOrWhiteSpace(passwordHash))
+       throw new PasswordRequiredException();
 
-        PasswordHash = passwordHash;
-        ModifiedAt = DateTime.UtcNow;
+   PasswordHash = passwordHash;
+  ModifiedAt = DateTime.UtcNow;
     }
 }
 

@@ -6,6 +6,7 @@ public interface IJwtService
 {
     public string GenerateActivationToken(Guid userId, string email);
     string GenerateAccessToken(Guid userId, string email, List<string> roles);
+    string GenerateAccessTokenWithProfile(Guid userId, string email, List<string> roles, Guid profileId, string profileName, string profileType);
     string GenerateRefreshToken();
     TokenValidationResult ValidateActivationToken(string token);
     //Guid? GetUserIdFromToken(string token);

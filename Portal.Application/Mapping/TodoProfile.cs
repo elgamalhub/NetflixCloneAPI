@@ -4,7 +4,7 @@ using Portal.Application.DTOs;
 
 namespace Portal.Application.Mapping
 {
- public class TodoProfile : Profile
+ public class TodoProfile : AutoMapper.Profile
  {
  public TodoProfile()
  {

@@ -4,7 +4,7 @@ using Portal.Application.DTOs.Auth;
 
 namespace Portal.Application.Mapping;
 
-public class UserProfile : Profile
+public class UserProfile : AutoMapper.Profile
 {
     public UserProfile()
     {

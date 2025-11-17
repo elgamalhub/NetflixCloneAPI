@@ -21,6 +21,8 @@ public class UnitOfWork : IUnitOfWork
     private IRefreshTokenRepository? _refreshTokenRepository;
     private ISubscriptionPlanRepository? _subscriptionPlanRepository;
     private IUserSubscriptionRepository? _userSubscriptionRepository;
+    private IProfileRepository? _profileRepository;
+    private IProfileTypeRepository? _profileTypeRepository;
 
     // Generic repositories
     public IRepository<Product> ProductRepository { get; }
@@ -62,6 +64,8 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<RefreshTokenRepository> _customRefreshTokenLogger;
     private readonly ILogger<SubscriptionPlanRepository> _subscriptionPlanLogger;
     private readonly ILogger<UserSubscriptionRepository> _userSubscriptionLogger;
+    private readonly ILogger<ProfileRepository> _profileLogger;
+    private readonly ILogger<ProfileTypeRepository> _profileTypeLogger;
 
     public UnitOfWork(
         AppDbContext context,
@@ -86,7 +90,9 @@ public class UnitOfWork : IUnitOfWork
         ILogger<Repository<UserListItem>> userListItemLogger,
         ILogger<RefreshTokenRepository> customRefreshTokenLogger,
         ILogger<SubscriptionPlanRepository> subscriptionPlanLogger,
-        ILogger<UserSubscriptionRepository> userSubscriptionLogger)
+        ILogger<UserSubscriptionRepository> userSubscriptionLogger,
+        ILogger<ProfileRepository> profileLogger,
+        ILogger<ProfileTypeRepository> profileTypeLogger)
     {
         _context = context;
         _logger = logger;
@@ -111,6 +117,8 @@ public class UnitOfWork : IUnitOfWork
         _customRefreshTokenLogger = customRefreshTokenLogger;
         _subscriptionPlanLogger = subscriptionPlanLogger;
         _userSubscriptionLogger = userSubscriptionLogger;
+        _profileLogger = profileLogger;
+        _profileTypeLogger = profileTypeLogger;
 
         ProductRepository = new Repository<Product>(_context, _productLogger);
         RoleRepository = new Repository<Role>(_context, _roleLogger);
@@ -146,6 +154,12 @@ public class UnitOfWork : IUnitOfWork
 
     public IUserSubscriptionRepository UserSubscriptionRepository =>
         _userSubscriptionRepository ??= new UserSubscriptionRepository(_context, _userSubscriptionLogger);
+
+    public IProfileRepository ProfileRepository =>
+        _profileRepository ??= new ProfileRepository(_context, _profileLogger);
+
+    public IProfileTypeRepository ProfileTypeRepository =>
+        _profileTypeRepository ??= new ProfileTypeRepository(_context, _profileTypeLogger);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

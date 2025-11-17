@@ -18,7 +18,6 @@ public static class SeedData
     public static readonly Guid SubscriberUserId1 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid SubscriberUserId2 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
 
-
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid AdminOtpId1 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid AdminOtpId2 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
@@ -33,6 +32,10 @@ public static class SeedData
     public static readonly Guid WowEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000004");
     public static readonly Guid SadEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000005");
     public static readonly Guid AngryEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000006");
+
+    // Profile Type GUIDs
+    public static readonly Guid AdultProfileTypeId = Guid.Parse("A1111111-1111-1111-1111-111111111111");
+    public static readonly Guid KidProfileTypeId = Guid.Parse("A2222222-2222-2222-2222-222222222222");
 
     public static void ConfigureSeedData(ModelBuilder modelBuilder)
     {
@@ -57,6 +60,12 @@ public static class SeedData
         modelBuilder.Entity<Category>().HasData(GetCategories());
         // Seed Emotions
         modelBuilder.Entity<Emotion>().HasData(GetEmotions());
+
+        // Seed ProfileTypes
+        modelBuilder.Entity<ProfileType>().HasData(GetProfileTypes());
+
+        // Seed Profiles
+        modelBuilder.Entity<Profile>().HasData(GetProfiles());
     }
 
     private static List<Role> GetRoles()
@@ -104,12 +113,10 @@ public static class SeedData
             new User(Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), SubscriberRoleId, "ahmedrooshdi@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
             new User(Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc"), AdminRoleId, "khamiesm132@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
             new User(Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"), SubscriberRoleId, "ahmedtalaat20011@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
-                       new User(Guid.Parse("cccccccc-cccc-cccc-cccc-ccccccccccce"), AdminRoleId, "abdoe3303@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+            new User(Guid.Parse("cccccccc-cccc-cccc-cccc-ccccccccccce"), AdminRoleId, "abdoe3303@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
 
             new User(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), SubscriberRoleId, "ahmed.elgamal.dev22@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt }
         };
-
-
     }
 
     private static List<UserRole> GetUserRoles()
@@ -133,6 +140,7 @@ public static class SeedData
             new OTP(SubscriberOtpId, SubscriberUserId, "123456", createdAt, expiryDate, false),
         };
     }
+
     // ----------------------------
     // Seed Content Types
     // ----------------------------
@@ -186,16 +194,88 @@ public static class SeedData
             new Category(Guid.Parse("40000000-0000-0000-0000-000000000023"),"Tv Thriller", "إثارة", "Thriller titles", "أعمال إثارة",Guid.Parse("20000000-0000-0000-0000-000000000002")),
         };
     }
+
     private static List<Emotion> GetEmotions()
     {
         return new List<Emotion>
+        {
+            new Emotion(LoveEmotionId, "Love", "حب", "❤️", 1),
+            new Emotion(LikeEmotionId, "Like", "إعجاب", "👍", 2),
+            new Emotion(HahaEmotionId, "Haha", "ضحك", "😂", 3),
+            new Emotion(WowEmotionId, "Wow", "واو", "😮", 4),
+            new Emotion(SadEmotionId, "Sad", "حزين", "😢", 5),
+            new Emotion(AngryEmotionId, "Angry", "غاضب", "😠", 6)
+        };
+    }
+
+    // ----------------------------
+    // Seed ProfileTypes
+    // ----------------------------
+    private static List<ProfileType> GetProfileTypes()
     {
-        new Emotion(LoveEmotionId, "Love", "حب", "❤️", 1),
-        new Emotion(LikeEmotionId, "Like", "إعجاب", "👍", 2),
-        new Emotion(HahaEmotionId, "Haha", "ضحك", "😂", 3),
-        new Emotion(WowEmotionId, "Wow", "واو", "😮", 4),
-        new Emotion(SadEmotionId, "Sad", "حزين", "😢", 5),
-        new Emotion(AngryEmotionId, "Angry", "غاضب", "😠", 6)
-    };
+        var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        return new List<ProfileType>
+        {
+            new ProfileType
+            {
+                Id = AdultProfileTypeId,
+                Name = "Adult",
+                DisplayName = "Adult",
+                Description = "Profile for adult users with access to all content",
+                IsActive = true,
+                CreatedAt = createdAt
+            },
+            new ProfileType
+            {
+                Id = KidProfileTypeId,
+                Name = "Kid",
+                DisplayName = "Kids",
+                Description = "Profile for children with age-appropriate content only",
+                IsActive = true,
+                CreatedAt = createdAt
+            }
+        };
+    }
+
+    // ----------------------------
+    // Seed Profiles
+    // ----------------------------
+    private static List<Profile> GetProfiles()
+    {
+        var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        // Create profiles for first subscriber user (bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb)
+        return new List<Profile>
+        {
+      new Profile(
+  id: Guid.Parse("A1111111-1111-1111-1111-111111111111"),
+      userId: SubscriberUserId, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
+name: "Main Profile",
+         profileTypeId: AdultProfileTypeId,
+           avatarUrl: "/avatars/adult-1.png"
+ ),
+    new Profile(
+    id: Guid.Parse("A2222222-2222-2222-2222-222222222222"),
+     userId: SubscriberUserId, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
+    name: "Kids",
+        profileTypeId: KidProfileTypeId,
+         avatarUrl: "/avatars/kid-1.png"
+     ),
+            // Profiles for second subscriber (dddddddd-dddd-dddd-dddd-dddddddddddd)
+     new Profile(
+     id: Guid.Parse("A3333333-3333-3333-3333-333333333333"),
+      userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
+           name: "Ahmed's Profile",
+          profileTypeId: AdultProfileTypeId,
+     avatarUrl: "/avatars/adult-2.png"
+     ),
+ new Profile(
+         id: Guid.Parse("A4444444-4444-4444-4444-444444444444"),
+    userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
+        name: "Kids Corner",
+       profileTypeId: KidProfileTypeId,
+avatarUrl: "/avatars/kid-2.png"
+            )
+        };
     }
 }

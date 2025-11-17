@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Mapping
 {
-    public class ContentProfile : Profile
+    public class ContentProfile : AutoMapper.Profile
     {
         public ContentProfile()
         {

@@ -15,6 +15,8 @@ public interface IUnitOfWork : IDisposable
     ISubscriptionPlanRepository SubscriptionPlanRepository { get; }
     IUserSubscriptionRepository UserSubscriptionRepository { get; }
     IActivationTokenRepository ActivationTokenRepository { get; }
+    IProfileRepository ProfileRepository { get; }
+    IProfileTypeRepository ProfileTypeRepository { get; }
 
     // Generic repositories (for entities without custom repos)
     IRepository<Role> RoleRepository { get; }

@@ -3,6 +3,7 @@ using Portal.Application;
 using Portal.Infrastructure;
 using Portal.Infrastructure.Data.Seeders;
 using Portal.Infrastructure.Persistence;
+using Portal.Infrastructure.Persistence.Seeders;
 using Portal.WebApi;
 using Scalar.AspNetCore;
 
@@ -31,6 +32,7 @@ if (app.Environment.IsDevelopment())
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await dbContext.Database.MigrateAsync();
     await SubscriptionPlanSeeder.SeedAsync(dbContext);
+    await ProfileSeeder.SeedAsync(dbContext);
 }
 
 app.UseHttpsRedirection();

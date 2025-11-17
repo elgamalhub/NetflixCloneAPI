@@ -10,7 +10,7 @@ public partial class AppDbContext : DbContext
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
-    public DbSet<UserSubscription>UserSubscriptions { get; set; }
+    public DbSet<UserSubscription> UserSubscriptions { get; set; }
     public DbSet<OTP> OTPs => Set<OTP>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>() ;
     public DbSet<Todo> Todos => Set<Todo>();
@@ -25,5 +25,8 @@ public partial class AppDbContext : DbContext
     public DbSet<UserList> UserLists { get; set; }
     public DbSet<UserListItem> UserListItems { get; set; }
     public DbSet<UserActivationToken> UserActivationTokens { get; set; }
-
+    
+    // Profile system
+    public DbSet<ProfileType> ProfileTypes { get; set; }
+    public DbSet<Profile> Profiles { get; set; }
 }
