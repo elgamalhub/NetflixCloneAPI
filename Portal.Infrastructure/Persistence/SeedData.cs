@@ -11,10 +11,21 @@ public static class SeedData
     public static readonly Guid SubscriberRoleId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
     public static readonly Guid AdminUserId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
+    public static readonly Guid AdminUserId1 = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
+    public static readonly Guid AdminUserId2 = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc");
+
     public static readonly Guid SubscriberUserId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
+    public static readonly Guid SubscriberUserId1 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
+    public static readonly Guid SubscriberUserId2 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
+
 
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
+    public static readonly Guid AdminOtpId1 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
+    public static readonly Guid AdminOtpId2 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
+
     public static readonly Guid SubscriberOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
+    public static readonly Guid SubscriberOtpId1 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
+    public static readonly Guid SubscriberOtpId2 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
 
     public static readonly Guid LoveEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000001");
     public static readonly Guid LikeEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000002");
@@ -53,8 +64,8 @@ public static class SeedData
         var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         return new List<Role>
         {
-            new Role(AdminRoleId, "Admin", "Administrator with full system access") { CreatedAt = createdAt },
-            new Role(SubscriberRoleId, "Subscriber", "Subscriber who can manage products and orders") { CreatedAt = createdAt }
+            new Role(Guid.Parse("11111111-1111-1111-1111-111111111111"), "Admin", "Administrator with full system access") { CreatedAt = createdAt },
+            new Role(Guid.Parse("22222222-2222-2222-2222-222222222222"), "Subscriber", "Subscriber who can manage products and orders") { CreatedAt = createdAt }
         };
     }
 
@@ -64,7 +75,7 @@ public static class SeedData
         var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         // Create temporary user objects for hashing
         var adminUser = new User(
-            AdminUserId,
+            Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
             AdminRoleId,
             "admin@mail.com",
             string.Empty,
@@ -74,7 +85,7 @@ public static class SeedData
             true
         );
         var subscriberUser = new User(
-            SubscriberUserId,
+            Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
             SubscriberRoleId,
             "subscriber@mail.com",
             string.Empty,
@@ -83,14 +94,22 @@ public static class SeedData
             "456 Subscriber Avenue, Subscriber City",
             true
         );
+
         // Hash passwords
         var adminPasswordHash = passwordHasher.HashPassword(adminUser, "Admin@123");
         var subscriberPasswordHash = passwordHasher.HashPassword(subscriberUser, "Subscriber@123");
         return new List<User>
         {
-            new User(AdminUserId,AdminRoleId, "azmyahmedbasuony@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
-            new User(SubscriberUserId,SubscriberRoleId, "ahmedrooshdi@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
+            new User(Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), AdminRoleId, "azmyahmedbasuony@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+            new User(Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), SubscriberRoleId, "ahmedrooshdi@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
+            new User(Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc"), AdminRoleId, "khamiesm132@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+            new User(Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"), SubscriberRoleId, "ahmedtalaat20011@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
+                       new User(Guid.Parse("cccccccc-cccc-cccc-cccc-ccccccccccce"), AdminRoleId, "abdoe3303@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+
+            new User(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), SubscriberRoleId, "ahmed.elgamal.dev22@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt }
         };
+
+
     }
 
     private static List<UserRole> GetUserRoles()

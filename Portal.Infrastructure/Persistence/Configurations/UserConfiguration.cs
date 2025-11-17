@@ -16,12 +16,12 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(e => e.IsEmailVerified).IsRequired();
         builder.Property(e => e.IsActive).IsRequired().HasDefaultValue(true);
 
-        // User → Subscriptions (One-to-Many)
-        //builder
-        //    .HasMany(u => u.Subscriptions)
-        //    .WithOne(s => s.User)
-        //    .HasForeignKey(s => s.UserId)
-        //    .OnDelete(DeleteBehavior.Restrict);
+        // User → Role (Many-to-One)
+        builder
+            .HasOne(u => u.Role)
+            .WithMany() // Simplified to Many-to-One
+            .HasForeignKey(u => u.RoleId)
+            .OnDelete(DeleteBehavior.Restrict); // Prevent cascade delete
 
         // User → CurrentSubscription (One-to-One)
         builder
@@ -29,11 +29,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .WithOne()
             .HasForeignKey<User>(u => u.CurrentSubscriptionPlanId)
             .OnDelete(DeleteBehavior.Restrict);
-        builder
-            .HasOne(u => u.Role)
-            .WithOne()
-            .HasForeignKey<User>(u => u.RoleId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }
 
