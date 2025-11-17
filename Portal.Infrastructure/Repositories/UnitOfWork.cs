@@ -15,10 +15,12 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<UnitOfWork> _logger;
     private IDbContextTransaction? _transaction;
 
-    // Repository backing fields
+    // Repository backing fields for custom repositories
     private IUserRepository? _userRepository;
     private IActivationTokenRepository? _activationTokenRepository;
     private IOtpRepository? _otpRepository;
+
+    // Generic repositories
     public IRepository<Product> ProductRepository { get; }
     public IRepository<Role> RoleRepository { get; }
     public IRepository<UserRole> UserRoleRepository { get; }
@@ -35,44 +37,90 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<UserList> UserListRepository { get; }
     public IRepository<UserListItem> UserListItemRepository { get; }
 
+    // Logger fields for generic repositories
+    private readonly ILogger<Repository<Product>> _productLogger;
+    private readonly ILogger<Repository<Role>> _roleLogger;
+    private readonly ILogger<Repository<UserRole>> _userRoleLogger;
+    private readonly ILogger<Repository<RefreshToken>> _refreshTokenLogger;
+    private readonly ILogger<Repository<Todo>> _todoLogger;
+    private readonly ILogger<Repository<Content>> _contentLogger;
+    private readonly ILogger<Repository<Category>> _categoryLogger;
+    private readonly ILogger<Repository<ContentType>> _contentTypeLogger;
+    private readonly ILogger<Repository<ContentCategory>> _contentCategoryLogger;
+    private readonly ILogger<Repository<ContentView>> _contentViewLogger;
+    private readonly ILogger<Repository<Episode>> _episodeLogger;
+    private readonly ILogger<Repository<Emotion>> _emotionLogger;
+    private readonly ILogger<Repository<ContentUserReaction>> _contentUserReactionLogger;
+    private readonly ILogger<Repository<UserList>> _userListLogger;
+    private readonly ILogger<Repository<UserListItem>> _userListItemLogger;
 
-    // Logger fields
+    // Logger fields for custom repositories
     private readonly ILogger<UserRepository> _userLogger;
     private readonly ILogger<ActivationTokenRepository> _tokenLogger;
     private readonly ILogger<OtpRepository> _otpLogger;
+
     public UnitOfWork(
         AppDbContext context,
         ILogger<UnitOfWork> logger,
         ILogger<UserRepository> userLogger,
         ILogger<ActivationTokenRepository> tokenLogger,
-        ILogger<OtpRepository> otpLogger)
+        ILogger<OtpRepository> otpLogger,
+        ILogger<Repository<Product>> productLogger,
+        ILogger<Repository<Role>> roleLogger,
+        ILogger<Repository<UserRole>> userRoleLogger,
+        ILogger<Repository<RefreshToken>> refreshTokenLogger,
+        ILogger<Repository<Todo>> todoLogger,
+        ILogger<Repository<Content>> contentLogger,
+        ILogger<Repository<Category>> categoryLogger,
+        ILogger<Repository<ContentType>> contentTypeLogger,
+        ILogger<Repository<ContentCategory>> contentCategoryLogger,
+        ILogger<Repository<ContentView>> contentViewLogger,
+        ILogger<Repository<Episode>> episodeLogger,
+        ILogger<Repository<Emotion>> emotionLogger,
+        ILogger<Repository<ContentUserReaction>> contentUserReactionLogger,
+        ILogger<Repository<UserList>> userListLogger,
+        ILogger<Repository<UserListItem>> userListItemLogger)
     {
         _context = context;
-        ProductRepository = new Repository<Product>(_context);
-        UserRepository = new Repository<User>(_context);
-        RoleRepository = new Repository<Role>(_context);
-        UserRoleRepository = new Repository<UserRole>(_context);
-        OTPRepository = new Repository<OTP>(_context);
-        RefreshTokenRepository = new Repository<RefreshToken>(_context);
-        TodoRepository = new Repository<Todo>(_context);
-        ContentRepository = new Repository<Content>(_context);
-        CategoryRepository = new Repository<Category>(_context);
-        ContentTypeRepository = new Repository<ContentType>(_context);
-        ContentCategoryRepository = new Repository<ContentCategory>(_context);
-        ContentViewRepository = new Repository<ContentView>(_context);
-        EpisodeRepository = new Repository<Episode>(_context);
-        EmotionRepository = new Repository<Emotion>(_context);
-        ContentUserReactionRepository = new Repository<ContentUserReaction>(_context);
-        UserListRepository = new Repository<UserList>(_context);
-        UserListItemRepository = new Repository<UserListItem>(_context);
         _logger = logger;
         _userLogger = userLogger;
         _tokenLogger = tokenLogger;
         _otpLogger = otpLogger;
+        _productLogger = productLogger;
+        _roleLogger = roleLogger;
+        _userRoleLogger = userRoleLogger;
+        _refreshTokenLogger = refreshTokenLogger;
+        _todoLogger = todoLogger;
+        _contentLogger = contentLogger;
+        _categoryLogger = categoryLogger;
+        _contentTypeLogger = contentTypeLogger;
+        _contentCategoryLogger = contentCategoryLogger;
+        _contentViewLogger = contentViewLogger;
+        _episodeLogger = episodeLogger;
+        _emotionLogger = emotionLogger;
+        _contentUserReactionLogger = contentUserReactionLogger;
+        _userListLogger = userListLogger;
+        _userListItemLogger = userListItemLogger;
+
+        ProductRepository = new Repository<Product>(_context, _productLogger);
+        RoleRepository = new Repository<Role>(_context, _roleLogger);
+        UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
+        RefreshTokenRepository = new Repository<RefreshToken>(_context, _refreshTokenLogger);
+        TodoRepository = new Repository<Todo>(_context, _todoLogger);
+        ContentRepository = new Repository<Content>(_context, _contentLogger);
+        CategoryRepository = new Repository<Category>(_context, _categoryLogger);
+        ContentTypeRepository = new Repository<ContentType>(_context, _contentTypeLogger);
+        ContentCategoryRepository = new Repository<ContentCategory>(_context, _contentCategoryLogger);
+        ContentViewRepository = new Repository<ContentView>(_context, _contentViewLogger);
+        EpisodeRepository = new Repository<Episode>(_context, _episodeLogger);
+        EmotionRepository = new Repository<Emotion>(_context, _emotionLogger);
+        ContentUserReactionRepository = new Repository<ContentUserReaction>(_context, _contentUserReactionLogger);
+        UserListRepository = new Repository<UserList>(_context, _userListLogger);
+        UserListItemRepository = new Repository<UserListItem>(_context, _userListItemLogger);
     }
 
     public IUserRepository UserRepository
-    => _userRepository ??= new UserRepository(_context, _userLogger);
+        => _userRepository ??= new UserRepository(_context, _userLogger);
 
 
     public IActivationTokenRepository ActivationTokenRepository
