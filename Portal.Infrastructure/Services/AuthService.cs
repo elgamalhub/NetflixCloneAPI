@@ -401,9 +401,13 @@ public class AuthService : IAuthService
 
             email = email.Trim().ToLowerInvariant();
 
-            // Get user
-            var user = await _unitOfWork.UserRepository
-                .GetByEmailAsync(email, cancellationToken);
+            // Get user (no need to eager load UserRoles)
+            var users = await _unitOfWork.UserRepository.FindAsync(
+                u => u.Email == email,
+                cancellationToken,
+                u => u.Role // Eager load Role navigation property
+            );
+            var user = users.FirstOrDefault();
 
             if (user == null)
             {
@@ -441,9 +445,8 @@ public class AuthService : IAuthService
                     "Invalid email or password.");
             }
 
-            // Get user roles
-            var userRoles = user.UserRoles?.Select(ur => ur.Role.Name).ToList()
-                ?? new List<string>();
+            // Get user role (single role)
+            var userRoles = user.Role != null ? new List<string> { user.Role.Name } : new List<string>();
 
             // Generate JWT tokens
             var accessToken = _jwtService.GenerateAccessToken(
@@ -476,10 +479,10 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error during password login for {Email}", email);
+            _logger.LogError(ex, "Error during password login for {Email}. Exception: {ExceptionMessage}", email, ex.Message);
             return ApiResponse<LoginResponseDto>.Failure(
                 "SERVER_ERROR",
-                "An error occurred during login.");
+                $"An error occurred during login: {ex.Message}");
         }
     }
 
@@ -1052,6 +1055,8 @@ public class AuthService : IAuthService
 //                RefreshToken = refreshTokenString,
 //                TokenType = "Bearer",
 //                SessionState = Guid.NewGuid().ToString(),
+//
+//
 //                Scope = "openid profile email"
 //            });
 //        }

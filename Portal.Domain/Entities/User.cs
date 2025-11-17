@@ -7,7 +7,7 @@ public class User
     public Guid Id { get; private set; }
     public string Email { get; private set; } = null!;
     public string PasswordHash { get; private set; } = null!;
-    public DateTime CreatedAt { get; private set; }
+    public DateTime CreatedAt { get; set; } // <-- public setter for seeding
     public DateTime? ModifiedAt { get; private set; }
     public bool IsEmailVerified { get; private set; }
     public bool IsActive { get; private set; }

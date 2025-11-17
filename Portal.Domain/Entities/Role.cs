@@ -5,7 +5,7 @@ public class Role
     public Guid Id { get; private set; }
     public string Name { get; private set; } = null!;
     public string Description { get; private set; } = null!;
-    public DateTime CreatedAt { get; private set; }
+    public DateTime CreatedAt { get; set; } // <-- public setter for seeding
 
     private Role() { }
 

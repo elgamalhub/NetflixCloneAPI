@@ -50,18 +50,18 @@ public static class SeedData
 
     private static List<Role> GetRoles()
     {
+        var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         return new List<Role>
         {
-            new Role(AdminRoleId, "Admin", "Administrator with full system access"),
-            new Role(SubscriberRoleId, "Subscriber", "Subscriber who can manage products and orders")
-          
+            new Role(AdminRoleId, "Admin", "Administrator with full system access") { CreatedAt = createdAt },
+            new Role(SubscriberRoleId, "Subscriber", "Subscriber who can manage products and orders") { CreatedAt = createdAt }
         };
     }
 
     private static List<User> GetUsers()
     {
         var passwordHasher = new PasswordHasher<User>();
-        
+        var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         // Create temporary user objects for hashing
         var adminUser = new User(
             AdminUserId,
@@ -72,9 +72,7 @@ public static class SeedData
             "+1234567890",
             "123 Admin Street, Admin City",
             true
-            
         );
-
         var subscriberUser = new User(
             SubscriberUserId,
             SubscriberRoleId,
@@ -85,25 +83,23 @@ public static class SeedData
             "456 Subscriber Avenue, Subscriber City",
             true
         );
-
-   
-
         // Hash passwords
         var adminPasswordHash = passwordHasher.HashPassword(adminUser, "Admin@123");
         var subscriberPasswordHash = passwordHasher.HashPassword(subscriberUser, "Subscriber@123");
         return new List<User>
         {
-            new User(AdminUserId,AdminRoleId, "admin@mail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true),
-            new User(SubscriberUserId,SubscriberRoleId, "subscriber@mail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true),
+            new User(AdminUserId,AdminRoleId, "admin@mail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+            new User(SubscriberUserId,SubscriberRoleId, "subscriber@mail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
         };
     }
 
     private static List<UserRole> GetUserRoles()
     {
+        var assignedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         return new List<UserRole>
         {
-            new UserRole(AdminUserId, AdminRoleId),
-            new UserRole(SubscriberUserId, SubscriberRoleId),
+            new UserRole(AdminUserId, AdminRoleId) { AssignedAt = assignedAt },
+            new UserRole(SubscriberUserId, SubscriberRoleId) { AssignedAt = assignedAt },
         };
     }
 
@@ -112,7 +108,6 @@ public static class SeedData
         // Use fixed dates for seed data consistency
         var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         var expiryDate = new DateTime(2034, 1, 1, 0, 0, 0, DateTimeKind.Utc); // 10 years validity for testing
-
         return new List<OTP>
         {
             new OTP(AdminOtpId, AdminUserId, "123456", createdAt, expiryDate, false),
@@ -126,7 +121,7 @@ public static class SeedData
     {
         return new List<ContentType>
         {
-            new ContentType(Guid.Parse("10000000-0000-0000-0000-000000000001"),"Movies",  "افلام"),
+            new ContentType(Guid.Parse("10000000-0000-0000-0000-000000000001"),"Movies", "افلام"),
             new ContentType(Guid.Parse("20000000-0000-0000-0000-000000000002"),"Shows", "مسلسلات"),
             new ContentType(Guid.Parse("30000000-0000-0000-0000-000000000003"),"Games", "ألعاب"),
             new ContentType(Guid.Parse("40000000-0000-0000-0000-000000000004"),"New & Popular", "الجديد والشائع"),

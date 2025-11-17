@@ -12,11 +12,11 @@ public class UserRoleConfiguration : IEntityTypeConfiguration<UserRole>
  builder.HasOne(ur => ur.User)
  .WithMany(u => u.UserRoles)
  .HasForeignKey(ur => ur.UserId)
- .OnDelete(DeleteBehavior.Cascade);
+ .OnDelete(DeleteBehavior.Restrict); // Prevent cascade path error
  builder.HasOne(ur => ur.Role)
  .WithMany(r => r.UserRoles)
  .HasForeignKey(ur => ur.RoleId)
- .OnDelete(DeleteBehavior.Cascade);
+ .OnDelete(DeleteBehavior.Restrict); // Prevent cascade path error
  builder.Property(ur => ur.AssignedAt).IsRequired();
  }
 }
