@@ -6,7 +6,6 @@ using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
 using Portal.Infrastructure.Persistence;
 
-
 namespace Portal.Infrastructure.Repositories;
 
 public class UnitOfWork : IUnitOfWork
@@ -15,16 +14,15 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<UnitOfWork> _logger;
     private IDbContextTransaction? _transaction;
 
-    // Repository backing fields for custom repositories
+    // Custom repository backing fields
     private IUserRepository? _userRepository;
     private IActivationTokenRepository? _activationTokenRepository;
     private IOtpRepository? _otpRepository;
+    private IRefreshTokenRepository? _refreshTokenRepository;
+    private ISubscriptionPlanRepository? _subscriptionPlanRepository;
+    private IUserSubscriptionRepository? _userSubscriptionRepository;
 
     // Generic repositories
-    private IRefreshTokenRepository _refreshTokenRepository;
-    private ISubscriptionPlanRepository _subscriptionPlanRepository;
-    private IUserSubscriptionRepository _userSubscriptionRepository;
-
     public IRepository<Product> ProductRepository { get; }
     public IRepository<Role> RoleRepository { get; }
     public IRepository<UserRole> UserRoleRepository { get; }
@@ -61,8 +59,7 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<UserRepository> _userLogger;
     private readonly ILogger<ActivationTokenRepository> _tokenLogger;
     private readonly ILogger<OtpRepository> _otpLogger;
-
-    private readonly ILogger<RefreshTokenRepository> _refreshTokenLogger;
+    private readonly ILogger<RefreshTokenRepository> _customRefreshTokenLogger;
     private readonly ILogger<SubscriptionPlanRepository> _subscriptionPlanLogger;
     private readonly ILogger<UserSubscriptionRepository> _userSubscriptionLogger;
 
@@ -86,9 +83,8 @@ public class UnitOfWork : IUnitOfWork
         ILogger<Repository<Emotion>> emotionLogger,
         ILogger<Repository<ContentUserReaction>> contentUserReactionLogger,
         ILogger<Repository<UserList>> userListLogger,
-        ILogger<Repository<UserListItem>> userListItemLogger)
-        ILogger<RefreshTokenRepository> refreshTokenLogger,
-        ILogger<OtpRepository> otpLogger,
+        ILogger<Repository<UserListItem>> userListItemLogger,
+        ILogger<RefreshTokenRepository> customRefreshTokenLogger,
         ILogger<SubscriptionPlanRepository> subscriptionPlanLogger,
         ILogger<UserSubscriptionRepository> userSubscriptionLogger)
     {
@@ -112,11 +108,13 @@ public class UnitOfWork : IUnitOfWork
         _contentUserReactionLogger = contentUserReactionLogger;
         _userListLogger = userListLogger;
         _userListItemLogger = userListItemLogger;
+        _customRefreshTokenLogger = customRefreshTokenLogger;
+        _subscriptionPlanLogger = subscriptionPlanLogger;
+        _userSubscriptionLogger = userSubscriptionLogger;
 
         ProductRepository = new Repository<Product>(_context, _productLogger);
         RoleRepository = new Repository<Role>(_context, _roleLogger);
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
-        RefreshTokenRepository = new Repository<RefreshToken>(_context, _refreshTokenLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
         ContentRepository = new Repository<Content>(_context, _contentLogger);
         CategoryRepository = new Repository<Category>(_context, _categoryLogger);
@@ -128,9 +126,6 @@ public class UnitOfWork : IUnitOfWork
         ContentUserReactionRepository = new Repository<ContentUserReaction>(_context, _contentUserReactionLogger);
         UserListRepository = new Repository<UserList>(_context, _userListLogger);
         UserListItemRepository = new Repository<UserListItem>(_context, _userListItemLogger);
-        _refreshTokenLogger = refreshTokenLogger;
-        _subscriptionPlanLogger = subscriptionPlanLogger;
-        _userSubscriptionLogger = userSubscriptionLogger;
     }
 
     public IUserRepository UserRepository
@@ -144,7 +139,7 @@ public class UnitOfWork : IUnitOfWork
         _otpRepository ??= new OtpRepository(_context, _otpLogger);
 
     public IRefreshTokenRepository RefreshTokenRepository =>
-        _refreshTokenRepository ??= new RefreshTokenRepository(_context, _refreshTokenLogger);
+        _refreshTokenRepository ??= new RefreshTokenRepository(_context, _customRefreshTokenLogger);
 
     public ISubscriptionPlanRepository SubscriptionPlanRepository =>
         _subscriptionPlanRepository ??= new SubscriptionPlanRepository(_context, _subscriptionPlanLogger);
