@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services from each layer
 builder.Services.AddWebApiServices(builder.Configuration);
 builder.Services.AddApplicationServices();
+builder.Services.AddEmailInfrastructure(builder.Configuration);
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddSignalR();
 

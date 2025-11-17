@@ -22,4 +22,6 @@ public partial class AppDbContext : DbContext
     public DbSet<ContentUserReaction> ContentUserReactions { get; set; }
     public DbSet<UserList> UserLists { get; set; }
     public DbSet<UserListItem> UserListItems { get; set; }
+    public DbSet<UserActivationToken> UserActivationTokens { get; set; }
+
 }
