@@ -88,8 +88,8 @@ public static class SeedData
         var subscriberPasswordHash = passwordHasher.HashPassword(subscriberUser, "Subscriber@123");
         return new List<User>
         {
-            new User(AdminUserId,AdminRoleId, "admin@mail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
-            new User(SubscriberUserId,SubscriberRoleId, "subscriber@mail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
+            new User(AdminUserId,AdminRoleId, "azmyahmedbasuony@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+            new User(SubscriberUserId,SubscriberRoleId, "ahmedrooshdi@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
         };
     }
 

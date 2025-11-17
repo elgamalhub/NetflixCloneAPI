@@ -57,11 +57,8 @@ public class JwtService : IJwtService
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
         };
 
-        // Add roles
+        // Add roles using "Role" instead of ClaimTypes.Role
         claims.AddRange(roles.Select(role => new Claim("Role", role)));
-
-        // Add permissions
-        //claims.AddRange(permissions.Select(permission => new Claim("Permissions", permission)));
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
