@@ -8,6 +8,6 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Features.Auth.Commands.Logout
 {
-    public record LogoutCommand(string Token)
-    : IRequest<ApiResponse<object>>;
+    public record LogoutCommand(string? RefreshToken)
+        : IRequest<ApiResponse<object>>;
 }

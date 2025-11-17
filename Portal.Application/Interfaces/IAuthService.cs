@@ -27,19 +27,15 @@ namespace Application.Common.Interfaces
             string email,
             CancellationToken cancellationToken = default);
 
-
-        Task<ApiResponse<string>> ActivateAccountAsync(
-            string email,
-            string password,
-            CancellationToken cancellationToken = default);
         #endregion
 
         #region Login
-        Task<ApiResponse<LoginResponseDto>> LoginWithPasswordAsync(
+        public Task<ApiResponse<LoginResponseDto>> LoginWithPasswordAsync(
             string email,
             string password,
-            CancellationToken
-            cancellationToken = default);
+            string? ipAddress = null,
+            string? userAgent = null,
+            CancellationToken cancellationToken = default);
 
         Task<ApiResponse<string>> RequestOtpAsync(
             string email,
@@ -48,6 +44,14 @@ namespace Application.Common.Interfaces
         Task<ApiResponse<LoginResponseDto>> LoginWithOtpAsync(
             string email,
             string otpCode,
+            string? ipAddress = null,
+            string? userAgent = null,
+            CancellationToken cancellationToken = default);
+
+        Task<ApiResponse<RefreshTokenResponseDto>> RefreshTokenAsync(
+            string refreshToken,
+            string? ipAddress = null,
+            string? userAgent = null,
             CancellationToken cancellationToken = default);
         #endregion
 

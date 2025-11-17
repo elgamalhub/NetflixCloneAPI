@@ -258,7 +258,7 @@ public class AuthService : IAuthService
             }
 
             // Hash password and activate user using domain methods
-            var passwordHash = BCrypt.Net.BCrypt.HashPassword(password);
+            var passwordHash = _passwordHasher.HashPassword(password);
             user.UpdatePasswordHash(passwordHash);
             user.Activate(); // Sets IsEmailVerified = true, IsActive = true
 
@@ -382,27 +382,13 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<ApiResponse<string>> ActivateAccountAsync(string email, string password, CancellationToken cancellationToken = default)
-    {
-        var user = (await _unitOfWork.UserRepository.FindAsync(u => u.Email == email, cancellationToken)).FirstOrDefault();
-        if (user == null)
-            return ApiResponse<string>.Failure("USER_NOT_FOUND", "User not found.");
-
-        if (user.IsEmailVerified)
-            return ApiResponse<string>.Failure("ALREADY_ACTIVATED", "Account already activated.");
-
-        user.UpdatePasswordHash(_passwordHasher.HashPassword(password));
-        user.VerifyEmail();
-
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-        return ApiResponse<string>.Success("Account activated successfully.");
-    }
-
+    
     #region Login
     public async Task<ApiResponse<LoginResponseDto>> LoginWithPasswordAsync(
         string email,
         string password,
+        string? ipAddress = null,
+        string? userAgent = null,
         CancellationToken cancellationToken = default)
     {
         try
@@ -447,7 +433,7 @@ public class AuthService : IAuthService
 
             // Verify password
             if (string.IsNullOrEmpty(user.PasswordHash) ||
-                !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
+                !_passwordHasher.VerifyPassword(password, user.PasswordHash))
             {
                 _logger.LogWarning("Failed password login attempt for user: {Email}", email);
                 return ApiResponse<LoginResponseDto>.Failure(
@@ -465,7 +451,17 @@ public class AuthService : IAuthService
                 user.Email,
                 userRoles);
 
-            var refreshToken = _jwtService.GenerateRefreshToken();
+            var refreshTokenString = _jwtService.GenerateRefreshToken();
+
+            // Save refresh token to database
+            var refreshToken = new RefreshToken(user.Id, refreshTokenString, expiryDays: 7)
+            {
+                IpAddress = ipAddress,
+                UserAgent = userAgent
+            };
+
+            await _unitOfWork.RefreshTokenRepository.AddAsync(refreshToken, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             _logger.LogInformation("User {Email} logged in successfully with password", email);
 
@@ -473,8 +469,9 @@ public class AuthService : IAuthService
                 new LoginResponseDto
                 {
                     Token = accessToken,
+                    RefreshToken = refreshTokenString,
                     Email = user.Email,
-                    ExpiresAt = DateTime.UtcNow.AddHours(8)
+                    ExpiresAt = DateTime.UtcNow.AddHours(1) // Access token expiry
                 });
         }
         catch (Exception ex)
@@ -505,6 +502,8 @@ public class AuthService : IAuthService
     public async Task<ApiResponse<LoginResponseDto>> LoginWithOtpAsync(
         string email,
         string otpCode,
+        string? ipAddress = null,
+        string? userAgent = null,
         CancellationToken cancellationToken = default)
     {
         try
@@ -557,7 +556,6 @@ public class AuthService : IAuthService
             otp.MarkAsUsed();
 
             await _unitOfWork.OtpRepository.UpdateAsync(otp, cancellationToken);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             // Get user roles
             var userRoles = user.UserRoles?.Select(ur => ur.Role.Name).ToList()
@@ -569,7 +567,17 @@ public class AuthService : IAuthService
                 user.Email,
                 userRoles);
 
-            var refreshToken = _jwtService.GenerateRefreshToken();
+            var refreshTokenString = _jwtService.GenerateRefreshToken();
+
+            // Save refresh token to database
+            var refreshToken = new RefreshToken(user.Id, refreshTokenString, expiryDays: 7)
+            {
+                IpAddress = ipAddress,
+                UserAgent = userAgent
+            };
+
+            await _unitOfWork.RefreshTokenRepository.AddAsync(refreshToken, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             _logger.LogInformation("User {Email} logged in successfully with OTP", email);
 
@@ -577,7 +585,7 @@ public class AuthService : IAuthService
                 new LoginResponseDto
                 {
                     Token = accessToken,
-                    //RefreshToken = refreshToken,
+                    RefreshToken = refreshTokenString,
                     Email = user.Email,
                     ExpiresAt = DateTime.UtcNow.AddHours(8)
                 });
@@ -639,22 +647,142 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<ApiResponse<object>> LogoutAsync(
-        string token,
+    public async Task<ApiResponse<RefreshTokenResponseDto>> RefreshTokenAsync(
+        string refreshToken,
+        string? ipAddress = null,
+        string? userAgent = null,
         CancellationToken cancellationToken = default)
     {
-        // TODO: Implement token blacklisting if needed
-        // For now, just return success
-        await Task.CompletedTask;
-
-        _logger.LogInformation("User logged out");
-
-        return ApiResponse<object>.Success(new
+        try
         {
-            Message = "Logged out successfully"
-        });
+            if (string.IsNullOrWhiteSpace(refreshToken))
+                return ApiResponse<RefreshTokenResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Refresh token is required.");
+
+            // Get active refresh token from database
+            var token = await _unitOfWork.RefreshTokenRepository
+                .GetActiveTokenAsync(refreshToken, cancellationToken);
+
+            if (token == null)
+            {
+                _logger.LogWarning("Invalid or expired refresh token attempt");
+                return ApiResponse<RefreshTokenResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Invalid or expired refresh token.");
+            }
+
+            var user = token.User;
+
+            // Check if user is still active
+            if (!user.IsActive)
+            {
+                _logger.LogWarning("Refresh token used for deactivated user: {Email}", user.Email);
+                return ApiResponse<RefreshTokenResponseDto>.Failure(
+                    "ACCOUNT_DEACTIVATED",
+                    "Your account has been deactivated.");
+            }
+
+            // Generate new tokens
+            var userRoles = user.UserRoles?.Select(ur => ur.Role.Name).ToList()
+                ?? new List<string>();
+
+            var newAccessToken = _jwtService.GenerateAccessToken(
+                user.Id,
+                user.Email,
+                userRoles);
+
+            var newRefreshTokenString = _jwtService.GenerateRefreshToken();
+
+            // Create new refresh token
+            var newRefreshToken = new RefreshToken(user.Id, newRefreshTokenString, expiryDays: 7)
+            {
+                IpAddress = ipAddress,
+                UserAgent = userAgent
+            };
+
+            // Revoke old token and save new one
+            token.Revoke(newRefreshTokenString);
+            await _unitOfWork.RefreshTokenRepository.UpdateAsync(token, cancellationToken);
+            await _unitOfWork.RefreshTokenRepository.AddAsync(newRefreshToken, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            _logger.LogInformation("Refresh token rotated for user: {Email}", user.Email);
+
+            return ApiResponse<RefreshTokenResponseDto>.Success(
+                new RefreshTokenResponseDto
+                {
+                    Token = newAccessToken,
+                    RefreshToken = newRefreshTokenString,
+                    ExpiresAt = DateTime.UtcNow.AddHours(1)
+                });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error refreshing token");
+            return ApiResponse<RefreshTokenResponseDto>.Failure(
+                "SERVER_ERROR",
+                "An error occurred while refreshing token.");
+        }
     }
 
+    // UPDATED: Logout now revokes refresh token
+    public async Task<ApiResponse<object>> LogoutAsync(
+        string? refreshToken,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(refreshToken))
+            {
+                await _unitOfWork.RefreshTokenRepository
+                    .RevokeTokenAsync(refreshToken, cancellationToken);
+                await _unitOfWork.SaveChangesAsync(cancellationToken);
+            }
+
+            _logger.LogInformation("User logged out successfully");
+
+            return ApiResponse<object>.Success(new
+            {
+                Message = "Logged out successfully"
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error during logout");
+            return ApiResponse<object>.Failure(
+                "SERVER_ERROR",
+                "An error occurred during logout.");
+        }
+    }
+
+
+    // NEW: Revoke all user tokens (useful for "logout from all devices")
+    public async Task<ApiResponse<object>> RevokeAllUserTokensAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await _unitOfWork.RefreshTokenRepository
+                .RevokeUserTokensAsync(userId, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            _logger.LogInformation("All tokens revoked for user: {UserId}", userId);
+
+            return ApiResponse<object>.Success(new
+            {
+                Message = "All sessions logged out successfully"
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error revoking all user tokens");
+            return ApiResponse<object>.Failure(
+                "SERVER_ERROR",
+                "An error occurred while logging out all sessions.");
+        }
+    }
     #endregion
 
     private async Task<ApiResponse<RegisterResponseDto>> CreateAndSendActivationToken(

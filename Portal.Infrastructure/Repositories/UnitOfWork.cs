@@ -19,10 +19,11 @@ public class UnitOfWork : IUnitOfWork
     private IUserRepository? _userRepository;
     private IActivationTokenRepository? _activationTokenRepository;
     private IOtpRepository? _otpRepository;
+    private IRefreshTokenRepository _refreshTokenRepository;
+
     public IRepository<Product> ProductRepository { get; }
     public IRepository<Role> RoleRepository { get; }
     public IRepository<UserRole> UserRoleRepository { get; }
-    public IRepository<RefreshToken> RefreshTokenRepository { get; }
     public IRepository<Todo> TodoRepository { get; }
     public IRepository<Content> ContentRepository { get; }
     public IRepository<Category> CategoryRepository { get; }
@@ -35,11 +36,13 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<UserRepository> _userLogger;
     private readonly ILogger<ActivationTokenRepository> _tokenLogger;
     private readonly ILogger<OtpRepository> _otpLogger;
+    private readonly ILogger<RefreshTokenRepository> _refreshTokenLogger;
     public UnitOfWork(
         AppDbContext context,
         ILogger<UnitOfWork> logger,
         ILogger<UserRepository> userLogger,
         ILogger<ActivationTokenRepository> tokenLogger,
+        ILogger<RefreshTokenRepository> refreshTokenLogger,
         ILogger<OtpRepository> otpLogger)
     {
         _context = context;
@@ -47,6 +50,7 @@ public class UnitOfWork : IUnitOfWork
         _userLogger = userLogger;
         _tokenLogger = tokenLogger;
         _otpLogger = otpLogger;
+        _refreshTokenLogger = refreshTokenLogger;
     }
 
     public IUserRepository UserRepository
@@ -59,6 +63,8 @@ public class UnitOfWork : IUnitOfWork
     public IOtpRepository OtpRepository =>
         _otpRepository ??= new OtpRepository(_context, _otpLogger);
 
+    public IRefreshTokenRepository RefreshTokenRepository =>
+        _refreshTokenRepository ??= new RefreshTokenRepository(_context, _refreshTokenLogger);
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         try

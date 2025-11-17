@@ -15,6 +15,7 @@ public interface IUnitOfWork : IDisposable
 
     IOtpRepository OtpRepository { get; }
     IUserRepository UserRepository { get; }
+    IRefreshTokenRepository RefreshTokenRepository { get; }
     IRepository<Role> RoleRepository { get; }
     IRepository<Todo> TodoRepository { get; }
     IRepository<Episode> EpisodeRepository { get; }
@@ -24,7 +25,6 @@ public interface IUnitOfWork : IDisposable
     IRepository<Category> CategoryRepository { get; }
     IRepository<ContentType> ContentTypeRepository { get; }
     IRepository<ContentView> ContentViewRepository { get; }
-    IRepository<RefreshToken> RefreshTokenRepository { get; }
     IActivationTokenRepository ActivationTokenRepository { get; }
     IRepository<ContentCategory> ContentCategoryRepository { get; }
 
