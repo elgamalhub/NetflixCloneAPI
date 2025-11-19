@@ -31,7 +31,13 @@ if (app.Environment.IsDevelopment())
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await dbContext.Database.MigrateAsync();
+    
+    // Seed data in the correct order
+    await PlanTypeSeeder.SeedAsync(dbContext);
+    await PaymentTypeSeeder.SeedAsync(dbContext);
     await SubscriptionPlanSeeder.SeedAsync(dbContext);
+    await UserSubscriptionSeeder.SeedAsync(dbContext); // NEW: Seed user subscriptions
+    await UserCardSeeder.SeedAsync(dbContext); // NEW: Seed user cards
     await ProfileSeeder.SeedAsync(dbContext);
 }
 

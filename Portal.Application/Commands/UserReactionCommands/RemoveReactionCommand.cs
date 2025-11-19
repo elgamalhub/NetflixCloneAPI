@@ -10,7 +10,7 @@ namespace Portal.Application.Commands.UserReactionCommands
     public record RemoveReactionCommand : IRequest<RemoveReactionResult>
     {
         public Guid ContentId { get; init; }
-        public Guid UserId { get; init; }
+        public Guid ProfileId { get; init; }
     }
 
     public record RemoveReactionResult(bool Success, string Message);

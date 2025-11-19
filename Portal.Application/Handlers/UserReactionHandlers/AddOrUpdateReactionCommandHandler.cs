@@ -17,7 +17,7 @@ namespace Portal.Application.Handlers.UserReactionHandlers
         {
             // Check if user already reacted to this content
             var existingReactions = await _unitOfWork.ContentUserReactionRepository.FindAsync(
-                r => r.ContentId == request.ContentId && r.UserId == request.UserId,
+                r => r.ContentId == request.ContentId && r.ProfileId == request.ProfileId,
                 cancellationToken
             );
 
@@ -39,7 +39,7 @@ namespace Portal.Application.Handlers.UserReactionHandlers
                 var reaction = new Domain.Entities.ContentUserReaction(
                     reactionId,
                     request.ContentId,
-                    request.UserId,
+                    request.ProfileId,
                     request.EmotionId
                 );
 

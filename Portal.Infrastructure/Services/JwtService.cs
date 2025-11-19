@@ -26,11 +26,10 @@ public class JwtService : IJwtService
         _accessTokenExpiryMinutes = int.Parse(_configuration["Jwt:AccessTokenExpiryMinutes"] ?? "60");
     }
 
-    public string GenerateActivationToken(Guid userId, string email)
+    public string GenerateActivationToken(string email)
     {
         var claims = new List<Claim>
         {
-            new(JwtRegisteredClaimNames.Sub, userId.ToString()),
             new(JwtRegisteredClaimNames.Email, email),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new("token_type", "activation")
@@ -48,17 +47,16 @@ public class JwtService : IJwtService
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
-    public string GenerateAccessToken(Guid userId, string email, List<string> roles)
+    public string GenerateAccessToken(Guid userId, string email, string role)
     {
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, userId.ToString()),
             new(JwtRegisteredClaimNames.Email, email),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new(ClaimTypes.Role, role)
         };
 
-        // Add roles using "Role" instead of ClaimTypes.Role
-        claims.AddRange(roles.Select(role => new Claim("Role", role)));
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -133,8 +131,7 @@ public class JwtService : IJwtService
             };
 
             var principal = tokenHandler.ValidateToken(token, validationParameters, out _);
-            var userIdClaim = principal.FindFirst(ClaimTypes.NameIdentifier)
-                              ?? principal.FindFirst(JwtRegisteredClaimNames.Sub);
+
             var emailClaim = principal.FindFirst(ClaimTypes.Email)
                              ?? principal.FindFirst(JwtRegisteredClaimNames.Email);
             var tokenTypeClaim = principal.FindFirst("token_type");
@@ -149,19 +146,18 @@ public class JwtService : IJwtService
                 };
             }
 
-            if (userIdClaim == null || !Guid.TryParse(userIdClaim.Value, out var userId))
+            if (emailClaim == null || string.IsNullOrWhiteSpace(emailClaim.Value))
             {
                 return new TokenValidationResult
                 {
                     IsValid = false,
-                    ErrorMessage = "Invalid user ID in token"
+                    ErrorMessage = "Invalid or missing email in token"
                 };
             }
 
             return new TokenValidationResult
             {
                 IsValid = true,
-                UserId = userId,
                 Email = emailClaim?.Value ?? string.Empty
             };
         }

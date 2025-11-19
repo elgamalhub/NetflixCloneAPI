@@ -15,5 +15,6 @@ public class RegisterRequestDto
 public class RegisterResponseDto
 {
     public string Message { get; set; } = null!;
-    public Guid UserId { get; set; }
+    public Guid? UserId { get; set; }
+    public string? Token { get; set; } // Add token for testing purposes
 }

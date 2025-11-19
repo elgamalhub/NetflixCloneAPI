@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetContentByCategoryQueryHandler : IRequestHandler<GetContentByCategoryQuery, IEnumerable<ContentDto>>
+    public class GetContentByCategoryQueryHandler : IRequestHandler<GetContentByCategoryQuery, PagedContentDto>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,7 +22,7 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<ContentDto>> Handle(GetContentByCategoryQuery request, CancellationToken cancellationToken)
+        public async Task<PagedContentDto> Handle(GetContentByCategoryQuery request, CancellationToken cancellationToken)
         {
             // 1) Get contentIds that belong to this category using the join table
             var contentIds = (await _unitOfWork.ContentCategoryRepository
@@ -31,11 +31,22 @@ namespace Portal.Application.Handlers.Content
                 .ToList();
 
             if (!contentIds.Any())
-                return Enumerable.Empty<ContentDto>();
-
+                return new PagedContentDto
+                {
+                    Contents = new List<ContentDto>(),
+                    TotalCount = 0
+                };
+            
             // 2) Load the content
             var contents = await _unitOfWork.ContentRepository
-                .FindAsync(c => contentIds.Contains(c.Id), cancellationToken);
+                .FindAsync(c => contentIds.Contains(c.Id), cancellationToken, c=>c.Episodes);
+            // apply pagination 
+
+            contents = contents
+                .Skip((request.PageCount - 1) * request.PageSize)
+                .Take(request.PageSize)
+                .ToList();
+
             var dtos = new List<ContentDto>();
 
             foreach (var c in contents)
@@ -75,7 +86,11 @@ namespace Portal.Application.Handlers.Content
                 dtos.Add(dto);
             }
 
-            return dtos;
+            return new PagedContentDto
+            {
+                Contents = dtos,
+                TotalCount = contentIds.Count
+            };
         }
 
     }

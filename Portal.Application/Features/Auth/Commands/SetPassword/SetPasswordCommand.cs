@@ -9,6 +9,6 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Features.Auth.Commands.SetPassword
 {
-    public record SetPasswordCommand(string Token, string Password, string ConfirmPassword)
-    : IRequest<ApiResponse<SetPasswordResponseDto>>;
+    public record SetPasswordCommand(string Email, string Password, string ConfirmPassword)
+        : IRequest<ApiResponse<SetPasswordResponseDto>>;
 }

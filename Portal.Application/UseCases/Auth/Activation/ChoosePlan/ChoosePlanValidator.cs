@@ -6,8 +6,8 @@ public class ChoosePlanValidator : AbstractValidator<ChoosePlanCommand>
 {
     public ChoosePlanValidator()
     {
-        RuleFor(x => x.Token)
-            .NotEmpty().WithMessage("Token is required");
+        RuleFor(x => x.UserId)
+            .NotEmpty().WithMessage("User ID is required");
 
         RuleFor(x => x.SubscriptionPlanId)
             .NotEmpty().WithMessage("Please select a subscription plan");

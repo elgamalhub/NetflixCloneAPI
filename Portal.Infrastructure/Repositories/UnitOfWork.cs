@@ -23,10 +23,19 @@ public class UnitOfWork : IUnitOfWork
     private IUserSubscriptionRepository? _userSubscriptionRepository;
     private IProfileRepository? _profileRepository;
     private IProfileTypeRepository? _profileTypeRepository;
+    private IRoleRepository? _roleRepository;
 
-    // Generic repositories
+    // NEW: Payment-related repositories
+    private IPaymentRepository? _paymentRepository;
+    private IPaymentTypeRepository? _paymentTypeRepository;
+    private IPlanTypeRepository? _planTypeRepository;
+    private IUserCardRepository? _userCardRepository;
+    private IOfferRepository? _offerRepository;
+    private IWalletPaymentRepository? _walletPaymentRepository;
+    private IUserRegistrationProgressRepository? _userRegistrationProgressRepository;
+
+  // Generic repositories
     public IRepository<Product> ProductRepository { get; }
-    public IRepository<Role> RoleRepository { get; }
     public IRepository<UserRole> UserRoleRepository { get; }
     public IRepository<Todo> TodoRepository { get; }
     public IRepository<Content> ContentRepository { get; }
@@ -37,12 +46,10 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<Episode> EpisodeRepository { get; }
     public IRepository<Emotion> EmotionRepository { get; }
     public IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
-    public IRepository<UserList> UserListRepository { get; }
-    public IRepository<UserListItem> UserListItemRepository { get; }
+    public IRepository<ProfileSavedContent> ProfileSavedContentRepository { get; }
 
     // Logger fields for generic repositories
     private readonly ILogger<Repository<Product>> _productLogger;
-    private readonly ILogger<Repository<Role>> _roleLogger;
     private readonly ILogger<Repository<UserRole>> _userRoleLogger;
     private readonly ILogger<Repository<RefreshToken>> _refreshTokenLogger;
     private readonly ILogger<Repository<Todo>> _todoLogger;
@@ -54,8 +61,7 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<Repository<Episode>> _episodeLogger;
     private readonly ILogger<Repository<Emotion>> _emotionLogger;
     private readonly ILogger<Repository<ContentUserReaction>> _contentUserReactionLogger;
-    private readonly ILogger<Repository<UserList>> _userListLogger;
-    private readonly ILogger<Repository<UserListItem>> _userListItemLogger;
+    private readonly ILogger<Repository<ProfileSavedContent>> _profileSavedContentLogger;
 
     // Logger fields for custom repositories
     private readonly ILogger<UserRepository> _userLogger;
@@ -66,6 +72,16 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<UserSubscriptionRepository> _userSubscriptionLogger;
     private readonly ILogger<ProfileRepository> _profileLogger;
     private readonly ILogger<ProfileTypeRepository> _profileTypeLogger;
+    private readonly ILogger<RoleRepository> _roleLogger; 
+    
+    // NEW: Logger fields for payment repositories
+    private readonly ILogger<PaymentRepository> _paymentLogger;
+    private readonly ILogger<PaymentTypeRepository> _paymentTypeLogger;
+    private readonly ILogger<PlanTypeRepository> _planTypeLogger;
+    private readonly ILogger<UserCardRepository> _userCardLogger;
+    private readonly ILogger<OfferRepository> _offerLogger;
+    private readonly ILogger<WalletPaymentRepository> _walletPaymentLogger;
+    private readonly ILogger<UserRegistrationProgressRepository> _userRegistrationProgressLogger;
 
     public UnitOfWork(
         AppDbContext context,
@@ -74,7 +90,6 @@ public class UnitOfWork : IUnitOfWork
         ILogger<ActivationTokenRepository> tokenLogger,
         ILogger<OtpRepository> otpLogger,
         ILogger<Repository<Product>> productLogger,
-        ILogger<Repository<Role>> roleLogger,
         ILogger<Repository<UserRole>> userRoleLogger,
         ILogger<Repository<RefreshToken>> refreshTokenLogger,
         ILogger<Repository<Todo>> todoLogger,
@@ -86,13 +101,21 @@ public class UnitOfWork : IUnitOfWork
         ILogger<Repository<Episode>> episodeLogger,
         ILogger<Repository<Emotion>> emotionLogger,
         ILogger<Repository<ContentUserReaction>> contentUserReactionLogger,
-        ILogger<Repository<UserList>> userListLogger,
-        ILogger<Repository<UserListItem>> userListItemLogger,
+        ILogger<Repository<ProfileSavedContent>> profileSavedContentLogger,
         ILogger<RefreshTokenRepository> customRefreshTokenLogger,
         ILogger<SubscriptionPlanRepository> subscriptionPlanLogger,
         ILogger<UserSubscriptionRepository> userSubscriptionLogger,
         ILogger<ProfileRepository> profileLogger,
-        ILogger<ProfileTypeRepository> profileTypeLogger)
+        ILogger<ProfileTypeRepository> profileTypeLogger,
+        // NEW: Payment repository loggers
+        ILogger<PaymentRepository> paymentLogger,
+        ILogger<PaymentTypeRepository> paymentTypeLogger,
+        ILogger<PlanTypeRepository> planTypeLogger,
+        ILogger<UserCardRepository> userCardLogger,
+        ILogger<OfferRepository> offerLogger,
+        ILogger<WalletPaymentRepository> walletPaymentLogger,
+        ILogger<UserRegistrationProgressRepository> userRegistrationProgressLogger,
+        ILogger<RoleRepository> roleLogger)
     {
         _context = context;
         _logger = logger;
@@ -100,7 +123,6 @@ public class UnitOfWork : IUnitOfWork
         _tokenLogger = tokenLogger;
         _otpLogger = otpLogger;
         _productLogger = productLogger;
-        _roleLogger = roleLogger;
         _userRoleLogger = userRoleLogger;
         _refreshTokenLogger = refreshTokenLogger;
         _todoLogger = todoLogger;
@@ -112,16 +134,24 @@ public class UnitOfWork : IUnitOfWork
         _episodeLogger = episodeLogger;
         _emotionLogger = emotionLogger;
         _contentUserReactionLogger = contentUserReactionLogger;
-        _userListLogger = userListLogger;
-        _userListItemLogger = userListItemLogger;
+        _profileSavedContentLogger = profileSavedContentLogger;
         _customRefreshTokenLogger = customRefreshTokenLogger;
         _subscriptionPlanLogger = subscriptionPlanLogger;
         _userSubscriptionLogger = userSubscriptionLogger;
         _profileLogger = profileLogger;
         _profileTypeLogger = profileTypeLogger;
+        _roleLogger = roleLogger;
+        
+        // NEW: Initialize payment loggers
+        _paymentLogger = paymentLogger;
+        _paymentTypeLogger = paymentTypeLogger;
+        _planTypeLogger = planTypeLogger;
+        _userCardLogger = userCardLogger;
+        _offerLogger = offerLogger;
+        _walletPaymentLogger = walletPaymentLogger;
+        _userRegistrationProgressLogger = userRegistrationProgressLogger;
 
         ProductRepository = new Repository<Product>(_context, _productLogger);
-        RoleRepository = new Repository<Role>(_context, _roleLogger);
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
         ContentRepository = new Repository<Content>(_context, _contentLogger);
@@ -129,16 +159,14 @@ public class UnitOfWork : IUnitOfWork
         ContentTypeRepository = new Repository<ContentType>(_context, _contentTypeLogger);
         ContentCategoryRepository = new Repository<ContentCategory>(_context, _contentCategoryLogger);
         ContentViewRepository = new Repository<ContentView>(_context, _contentViewLogger);
-        EpisodeRepository = new Repository<Episode>(_context, _episodeLogger);
+    EpisodeRepository = new Repository<Episode>(_context, _episodeLogger);
         EmotionRepository = new Repository<Emotion>(_context, _emotionLogger);
         ContentUserReactionRepository = new Repository<ContentUserReaction>(_context, _contentUserReactionLogger);
-        UserListRepository = new Repository<UserList>(_context, _userListLogger);
-        UserListItemRepository = new Repository<UserListItem>(_context, _userListItemLogger);
+        ProfileSavedContentRepository = new Repository<ProfileSavedContent>(_context, _profileSavedContentLogger);
     }
 
     public IUserRepository UserRepository
         => _userRepository ??= new UserRepository(_context, _userLogger);
-
 
     public IActivationTokenRepository ActivationTokenRepository
         => _activationTokenRepository ??= new ActivationTokenRepository(_context, _tokenLogger);
@@ -147,7 +175,7 @@ public class UnitOfWork : IUnitOfWork
         _otpRepository ??= new OtpRepository(_context, _otpLogger);
 
     public IRefreshTokenRepository RefreshTokenRepository =>
-        _refreshTokenRepository ??= new RefreshTokenRepository(_context, _customRefreshTokenLogger);
+  _refreshTokenRepository ??= new RefreshTokenRepository(_context, _customRefreshTokenLogger);
 
     public ISubscriptionPlanRepository SubscriptionPlanRepository =>
         _subscriptionPlanRepository ??= new SubscriptionPlanRepository(_context, _subscriptionPlanLogger);
@@ -161,42 +189,66 @@ public class UnitOfWork : IUnitOfWork
     public IProfileTypeRepository ProfileTypeRepository =>
         _profileTypeRepository ??= new ProfileTypeRepository(_context, _profileTypeLogger);
 
+    public IRoleRepository RoleRepository =>
+        _roleRepository ??= new RoleRepository(_context, _roleLogger);
+
+    // NEW: Payment repository properties
+    public IPaymentRepository PaymentRepository =>
+        _paymentRepository ??= new PaymentRepository(_context, _paymentLogger);
+
+    public IPaymentTypeRepository PaymentTypeRepository =>
+        _paymentTypeRepository ??= new PaymentTypeRepository(_context, _paymentTypeLogger);
+
+    public IPlanTypeRepository PlanTypeRepository =>
+        _planTypeRepository ??= new PlanTypeRepository(_context, _planTypeLogger);
+
+    public IUserCardRepository UserCardRepository =>
+  _userCardRepository ??= new UserCardRepository(_context, _userCardLogger);
+
+ public IOfferRepository OfferRepository =>
+        _offerRepository ??= new OfferRepository(_context, _offerLogger);
+
+    public IWalletPaymentRepository WalletPaymentRepository =>
+        _walletPaymentRepository ??= new WalletPaymentRepository(_context, _walletPaymentLogger);
+
+    public IUserRegistrationProgressRepository UserRegistrationProgressRepository =>
+        _userRegistrationProgressRepository ??= new UserRegistrationProgressRepository(_context, _userRegistrationProgressLogger);
+
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         try
-        {
+    {
             return await _context.SaveChangesAsync(cancellationToken);
         }
         catch (DbUpdateException dbEx)
         {
             _logger.LogError(dbEx, "Database update error occurred while saving changes");
-            throw;
+   throw;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Unexpected error occurred while saving changes");
-            throw;
+    throw;
         }
     }
 
-
     public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
-        try
+     try
         {
             if (_transaction != null)
-            {
-                throw new InvalidOperationException("A transaction is already in progress");
+   {
+     throw new InvalidOperationException("A transaction is already in progress");
             }
 
             _transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
-            _logger.LogInformation("Database transaction started");
+  _logger.LogInformation("Database transaction started");
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error beginning transaction");
-            throw;
-        }
+         throw;
+     }
     }
 
     public async Task CommitTransactionAsync(CancellationToken cancellationToken = default)
@@ -204,121 +256,60 @@ public class UnitOfWork : IUnitOfWork
         try
         {
             if (_transaction == null)
-            {
-                throw new InvalidOperationException("No active transaction to commit");
+    {
+      throw new InvalidOperationException("No active transaction to commit");
             }
 
-            await _transaction.CommitAsync(cancellationToken);
+     await _transaction.CommitAsync(cancellationToken);
             _logger.LogInformation("Database transaction committed successfully");
-        }
+     }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error committing transaction");
-            await RollbackTransactionAsync(cancellationToken);
-            throw;
-        }
+  _logger.LogError(ex, "Error committing transaction");
+    await RollbackTransactionAsync(cancellationToken);
+      throw;
+  }
         finally
         {
-            if (_transaction != null)
-            {
-                await _transaction.DisposeAsync();
-                _transaction = null;
-            }
-        }
+          if (_transaction != null)
+   {
+    await _transaction.DisposeAsync();
+    _transaction = null;
+          }
+    }
     }
 
     public async Task RollbackTransactionAsync(CancellationToken cancellationToken = default)
     {
-        try
+     try
         {
-            if (_transaction == null)
-            {
-                _logger.LogWarning("Attempted to rollback transaction, but no transaction is active");
-                return;
-            }
+  if (_transaction == null)
+       {
+             _logger.LogWarning("Attempted to rollback transaction, but no transaction is active");
+     return;
+     }
 
             await _transaction.RollbackAsync(cancellationToken);
-            _logger.LogWarning("Database transaction rolled back");
+  _logger.LogWarning("Database transaction rolled back");
         }
-        catch (Exception ex)
+     catch (Exception ex)
         {
             _logger.LogError(ex, "Error rolling back transaction");
-            throw;
+    throw;
         }
-        finally
+  finally
         {
-            if (_transaction != null)
+     if (_transaction != null)
             {
-                await _transaction.DisposeAsync();
+          await _transaction.DisposeAsync();
                 _transaction = null;
-            }
+   }
         }
     }
 
     public void Dispose()
     {
-        _transaction?.Dispose();
+   _transaction?.Dispose();
         _context?.Dispose();
     }
 }
-
-
-#region Old UnitOfWork
-//using Portal.Domain.Entities;
-//using Portal.Domain.Interfaces;
-//using Portal.Infrastructure.Persistence;
-//using Microsoft.EntityFrameworkCore;
-//using System;
-//using System.Threading;
-//using System.Threading.Tasks;
-
-//namespace Portal.Infrastructure.Repositories;
-
-//public class UnitOfWork : IUnitOfWork
-//{
-//    private readonly AppDbContext _context;
-
-//    public IRepository<Product> ProductRepository { get; }
-//    public IRepository<User> UserRepository { get; }
-//    public IRepository<Role> RoleRepository { get; }
-//    public IRepository<UserRole> UserRoleRepository { get; }
-//    public IRepository<OTP> OTPRepository { get; }
-//    public IRepository<RefreshToken> RefreshTokenRepository { get; }
-//    public IRepository<Todo> TodoRepository { get; }
-//    public IRepository<Content> ContentRepository { get; }
-//    public IRepository<Category> CategoryRepository { get; }
-//    public IRepository<ContentType> ContentTypeRepository { get; }
-//    public IRepository<ContentCategory> ContentCategoryRepository { get; }
-//    public IRepository<ContentView> ContentViewRepository { get; }
-//    public IRepository<Episode> EpisodeRepository { get; }
-
-
-//    public UnitOfWork(AppDbContext context)
-//    {
-//        _context = context;
-//        ProductRepository = new Repository<Product>(_context);
-//        UserRepository = new Repository<User>(_context);
-//        RoleRepository = new Repository<Role>(_context);
-//        UserRoleRepository = new Repository<UserRole>(_context);
-//        OTPRepository = new Repository<OTP>(_context);
-//        RefreshTokenRepository = new Repository<RefreshToken>(_context);
-//        TodoRepository = new Repository<Todo>(_context);
-//        ContentRepository = new Repository<Content>(_context);
-//        CategoryRepository = new Repository<Category>(_context);
-//        ContentTypeRepository = new Repository<ContentType>(_context);
-//        ContentCategoryRepository = new Repository<ContentCategory>(_context);
-//        ContentViewRepository = new Repository<ContentView>(_context);
-//        EpisodeRepository = new Repository<Episode>(_context);
-//    }
-
-//    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-//    {
-//        return await _context.SaveChangesAsync(cancellationToken);
-//    }
-
-//    public void Dispose()
-//    {
-//        _context.Dispose();
-//    }
-//}
-#endregion

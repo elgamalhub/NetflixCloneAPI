@@ -10,7 +10,7 @@ namespace Portal.Application.Commands.UserReactionCommands
     public record AddOrUpdateReactionCommand : IRequest<AddOrUpdateReactionResult>
     {
         public Guid ContentId { get; init; }
-        public Guid UserId { get; init; }
+        public Guid ProfileId { get; init; }
         public Guid EmotionId { get; init; }
     }
 

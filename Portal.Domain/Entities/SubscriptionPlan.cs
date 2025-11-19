@@ -9,9 +9,18 @@ namespace Portal.Domain.Entities
     public class SubscriptionPlan
     {
         public Guid Id { get; set; }
+        
+        // Link to PlanType (Basic, Standard, Premium)
+        public Guid PlanTypeId { get; set; }
+        public PlanType PlanType { get; set; } = null!;
+     
         public string Name { get; set; } = string.Empty; // Basic, Standard, Premium
         public string DisplayName { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
+        
+        // Multilingual descriptions
+        public string DescriptionEn { get; set; } = string.Empty;
+        public string DescriptionAr { get; set; } = string.Empty;
+
         public decimal MonthlyPrice { get; set; }
         public string Currency { get; set; } = "EGP";
 
@@ -28,5 +37,6 @@ namespace Portal.Domain.Entities
 
         // Navigation
         public ICollection<UserSubscription> UserSubscriptions { get; set; } = new List<UserSubscription>();
+        public ICollection<Payment> Payments { get; set; } = new List<Payment>();
     }
 }

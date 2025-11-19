@@ -1,4 +1,3 @@
-
 using global::Portal.Domain.Entities;
 using global::Portal.Domain.Interfaces;
 using global::Portal.Shared.DTOs;
@@ -34,29 +33,24 @@ public class ChoosePlanCommandHandler
     {
         try
         {
-            // Get valid activation token
-            var activationToken = await _unitOfWork.ActivationTokenRepository
-                .GetValidTokenAsync(request.Token, cancellationToken);
+            _logger.LogInformation("Processing choose plan request for UserId: {UserId}, PlanId: {PlanId}", 
+                request.UserId, 
+                request.SubscriptionPlanId);
 
-            if (activationToken == null)
-            {
-                _logger.LogWarning("Invalid or expired token for plan selection");
-                return ApiResponse<ChoosePlanResponseDto>.Failure(
-                    "INVALID_TOKEN",
-                    "Invalid or expired activation token.");
-            }
-
-            // Get user
+            // Get user directly from UserId (populated from JWT claims)
             var user = await _unitOfWork.UserRepository
-                .GetByIdAsync(activationToken.UserId, cancellationToken);
+                .GetByIdAsync(request.UserId, cancellationToken);
 
             if (user == null)
             {
-                _logger.LogError("User not found for token: {TokenId}", activationToken.Id);
+                _logger.LogError("User not found: {UserId}", request.UserId);
                 return ApiResponse<ChoosePlanResponseDto>.Failure(
                     "USER_NOT_FOUND",
                     "User not found.");
             }
+
+            _logger.LogInformation("User found: {Email}, HasPassword: {HasPassword}, IsVerified: {IsVerified}, HasCompleted: {HasCompleted}",
+              user.Email, !string.IsNullOrEmpty(user.PasswordHash), user.IsEmailVerified, user.HasCompletedOnboarding);
 
             // Check if user has already completed onboarding
             if (user.HasCompletedOnboarding)
@@ -78,7 +72,7 @@ public class ChoosePlanCommandHandler
 
             // Get subscription plan
             var plan = await _unitOfWork.SubscriptionPlanRepository
-                .GetByIdAsync(request.SubscriptionPlanId, cancellationToken);
+           .GetByIdAsync(request.SubscriptionPlanId, cancellationToken);
 
             if (plan == null || !plan.IsActive)
             {
@@ -88,57 +82,43 @@ public class ChoosePlanCommandHandler
                     "Selected subscription plan is not available.");
             }
 
-            // Create user subscription
-            var subscription = new UserSubscription
-            {
-                Id = Guid.NewGuid(),
-                UserId = user.Id,
-                SubscriptionPlanId = plan.Id,
-                StartDate = DateTime.UtcNow,
-                IsActive = true,
-                Status = "Active",
-                CreatedAt = DateTime.UtcNow
-            };
+            _logger.LogInformation("Plan found: {PlanName}, Price: {Price}", plan.Name, plan.MonthlyPrice);
 
-            await _unitOfWork.UserSubscriptionRepository.AddAsync(subscription, cancellationToken);
+             // DO NOT create subscription yet - wait for payment
+            // Just save the chosen plan for the user
+            
+                // Update user with chosen plan (but don't activate subscription yet)
+                user.CurrentSubscriptionPlanId = plan.Id;
+                // DO NOT set HasCompletedOnboarding = true here! User must complete payment first
 
-            // Update user
-            user.CurrentSubscriptionPlanId = plan.Id;
-            user.HasCompletedOnboarding = true;
-            user.Activate(); // Ensure user is activated
+           await _unitOfWork.UserRepository.UpdateAsync(user, cancellationToken);
 
-            // Mark activation token as used
-            activationToken.IsUsed = true;
-            activationToken.UsedAt = DateTime.UtcNow;
+                _logger.LogInformation("Saving changes to database...");
+             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            await _unitOfWork.UserRepository.UpdateAsync(user, cancellationToken);
-            await _unitOfWork.ActivationTokenRepository.UpdateAsync(activationToken, cancellationToken);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-            _logger.LogInformation(
-                "User {Email} completed onboarding with plan {PlanName}",
+          _logger.LogInformation(
+     "User {Email} chose plan {PlanName}, awaiting payment",
                 user.Email,
-                plan.Name);
+           plan.Name);
 
-            // Publish event for welcome email or analytics
-            await _mediator.Publish(
-                new UserOnboardingCompletedEvent(user.Id, user.Email, plan.Name),
-                cancellationToken);
-
-            return ApiResponse<ChoosePlanResponseDto>.Success(
-                new ChoosePlanResponseDto
+    return ApiResponse<ChoosePlanResponseDto>.Success(
+     new ChoosePlanResponseDto
                 {
-                    Message = "Account setup completed successfully!",
-                    PlanName = plan.DisplayName,
-                    AccountActivated = true
-                });
+           Message = $"Plan selected! Please complete payment of {plan.MonthlyPrice} {plan.Currency} to activate your subscription.",
+    PlanName = plan.DisplayName,
+      AccountActivated = false, // Not activated until payment is complete
+       RequiresPayment = true, // NEW: Indicate payment is required
+     Amount = plan.MonthlyPrice,
+   Currency = plan.Currency
+   });
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error choosing subscription plan");
+            _logger.LogError(ex, "Error choosing subscription plan. Message: {Message}, StackTrace: {StackTrace}", 
+                ex.Message, ex.StackTrace);
             return ApiResponse<ChoosePlanResponseDto>.Failure(
                 "SERVER_ERROR",
-                "An error occurred while processing your request.");
+                $"An error occurred while processing your request: {ex.Message}");
         }
     }
 }

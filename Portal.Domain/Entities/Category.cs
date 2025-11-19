@@ -31,6 +31,14 @@ namespace Portal.Domain.Entities
             CreatedAt = DateTime.UtcNow;    
             UpdatedAt = DateTime.UtcNow;
         }
+        public void Update(string nameEn, string nameAr , string? descEn = null, string? descAr = null)
+        {
+            NameEn = nameEn;
+            NameAr = nameAr;
+            DescriptionEn = descEn;
+            DescriptionAr = descAr;
+            UpdatedAt = DateTime.UtcNow;
+        }
     }
 
 }

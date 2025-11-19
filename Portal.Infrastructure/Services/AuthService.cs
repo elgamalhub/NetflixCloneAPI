@@ -16,23 +16,23 @@ public class AuthService : IAuthService
     private readonly IUnitOfWork _unitOfWork;
     private readonly IPasswordHasher _passwordHasher;
     private readonly IJwtService _jwtService;
-    private readonly IEmailService _emailService;
+ private readonly IEmailService _emailService;
     private readonly ILogger<AuthService> _logger;
-    private readonly IMediator _mediator;
+  private readonly IMediator _mediator;
 
     public AuthService(
-        IUnitOfWork unitOfWork,
+   IUnitOfWork unitOfWork,
         IPasswordHasher passwordHasher,
         IJwtService jwtService,
         IEmailService emailService,
         ILogger<AuthService> logger,
         IMediator mediator)
     {
-        _unitOfWork = unitOfWork;
+   _unitOfWork = unitOfWork;
         _passwordHasher = passwordHasher;
         _jwtService = jwtService;
         _emailService = emailService;
-        _logger = logger;
+     _logger = logger;
         _mediator = mediator;
     }
 
@@ -45,50 +45,71 @@ public class AuthService : IAuthService
     string email,
     CancellationToken cancellationToken = default)
     {
-        try
+     try
         {
-            if (string.IsNullOrWhiteSpace(email))
-                return ApiResponse<RegisterResponseDto>.Failure("INVALID_EMAIL", "Email is required.");
+ if (string.IsNullOrWhiteSpace(email))
+           return ApiResponse<RegisterResponseDto>.Failure("INVALID_EMAIL", "Email is required.");
 
             email = email.Trim().ToLowerInvariant();
 
             var existingUser = await _unitOfWork.UserRepository.GetByEmailAsync(email, cancellationToken);
             if (existingUser is not null)
-            {
-                _logger.LogWarning("Registration attempt with existing email: {Email}", email);
-                return ApiResponse<RegisterResponseDto>.Failure("EMAIL_EXISTS", "Email is already registered.");
+          {
+  _logger.LogWarning("Registration attempt with existing email: {Email}", email);
+     return ApiResponse<RegisterResponseDto>.Failure("EMAIL_EXISTS", "Email is already registered.");
+       }
+
+            // Get Subscriber role (default role for new users)
+            var subscriberRole = (await _unitOfWork.RoleRepository
+                .FindAsync(r => r.Name == "Subscriber", cancellationToken))
+                .FirstOrDefault();
+      
+ if (subscriberRole == null)
+       {
+      _logger.LogError("Subscriber role not found in database");
+      return ApiResponse<RegisterResponseDto>.Failure(
+        "CONFIGURATION_ERROR", 
+        "System configuration error. Please contact support.");
             }
 
-            var user = new User(email);
-            await _unitOfWork.UserRepository.AddAsync(user, cancellationToken);
+            // Create user with Subscriber role
+            var user = new User(email, subscriberRole.Id);
+            
+        await _unitOfWork.UserRepository.AddAsync(user, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             // Generate activation token
-            var token = _jwtService.GenerateActivationToken(user.Id, user.Email);
-            var activationToken = new UserActivationToken
+            var token = _jwtService.GenerateActivationToken(user.Email);
+       var activationToken = new UserToken
             {
                 Id = Guid.NewGuid(),
-                UserId = user.Id,
-                Token = token,
-                CreatedAt = DateTime.UtcNow,
-                ExpiresAt = DateTime.UtcNow.AddHours(24),
-                IsUsed = false
-            };
-            await _unitOfWork.ActivationTokenRepository.AddAsync(activationToken, cancellationToken);
+            UserId = user.Id,
+       Token = token,
+CreatedAt = DateTime.UtcNow,
+    ExpiresAt = DateTime.UtcNow.AddHours(24),
+         IsUsed = false
+       };
+  await _unitOfWork.ActivationTokenRepository.AddAsync(activationToken, cancellationToken);
 
             // Save all changes first
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+   await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            // Publish Domain Event AFTER saving
-            await _mediator.Publish(new UserRegisteredEvent(user.Id, user.Email, token), cancellationToken);
+       // Publish Domain Event AFTER saving
+        await _mediator.Publish(new UserRegisteredEvent(user.Email, token), cancellationToken);
+
+       _logger.LogInformation("User registered successfully: {Email}, Token: {Token}", email, token);
 
             return ApiResponse<RegisterResponseDto>.Success(
-                new RegisterResponseDto { Message = "Activation link sent to email." });
+           new RegisterResponseDto 
+     { 
+        Message = "Activation link sent to email.",
+              Token = token // Include token for testing in Swagger
+    });
         }
-        catch (Exception ex)
+ catch (Exception ex)
         {
-            _logger.LogError(ex, "Error registering user with email {Email}", email);
-            return ApiResponse<RegisterResponseDto>.Failure("SERVER_ERROR", "An error occurred while processing your request.");
+       _logger.LogError(ex, "Error registering user with email {Email}", email);
+          return ApiResponse<RegisterResponseDto>.Failure("SERVER_ERROR", $"An error occurred while processing your request: {ex.Message}");
         }
     }
 
@@ -131,7 +152,7 @@ public class AuthService : IAuthService
 
             // Get user
             var user = await _unitOfWork.UserRepository
-                .GetByIdAsync(activationToken.UserId, cancellationToken);
+                .GetByIdAsync(activationToken.UserId.Value, cancellationToken);
 
             if (user == null)
             {
@@ -174,9 +195,7 @@ public class AuthService : IAuthService
             return ApiResponse<VerifyActivationResponseDto>.Success(
                 new VerifyActivationResponseDto
                 {
-                    UserId = user.Id,
-                    Email = user.Email,
-                    IsValid = true,
+
                     Message = "Token is valid. Please set your password."
                 });
         }
@@ -234,7 +253,7 @@ public class AuthService : IAuthService
 
             // Get user
             var user = await _unitOfWork.UserRepository
-                .GetByIdAsync(activationToken.UserId, cancellationToken);
+                .GetByIdAsync(activationToken.UserId.Value, cancellationToken);
 
             if (user == null)
             {
@@ -341,9 +360,9 @@ public class AuthService : IAuthService
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             // Generate new token
-            var token = _jwtService.GenerateActivationToken(user.Id, user.Email);
+            var token = _jwtService.GenerateActivationToken(user.Email);
 
-            var activationToken = new UserActivationToken
+            var activationToken = new UserToken
             {
                 Id = Guid.NewGuid(),
                 UserId = user.Id,
@@ -364,7 +383,7 @@ public class AuthService : IAuthService
 
             // Publish event to send email
             await _mediator.Publish(
-                new UserRegisteredEvent(user.Id, user.Email, token),
+                new UserRegisteredEvent(user.Email, token),
                 cancellationToken);
 
             return ApiResponse<RegisterResponseDto>.Success(
@@ -376,7 +395,7 @@ public class AuthService : IAuthService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error resending activation link to {Email}", email);
-            return ApiResponse<RegisterResponseDto>.Failure(
+            return ApiResponse<RegisterResponseDto>. Failure(
                 "SERVER_ERROR",
                 "An error occurred while processing your request.");
         }
@@ -426,13 +445,22 @@ public class AuthService : IAuthService
                     "Please verify your email first. Check your inbox for activation link.");
             }
 
-            // Check if account is active
-            if (!user.IsActive)
+            // NEW: Check if payment is completed
+            if (!user.HasCompletedPayment)
+      {
+      _logger.LogWarning("Login attempt for user without completed payment: {Email}", email);
+    return ApiResponse<LoginResponseDto>.Failure(
+         "PAYMENT_REQUIRED",
+          "Please complete your payment to activate your subscription before logging in.");
+         }
+
+         // Check if account is active
+         if (!user.IsActive)
             {
                 _logger.LogWarning("Login attempt for deactivated user: {Email}", email);
-                return ApiResponse<LoginResponseDto>.Failure(
-                    "ACCOUNT_DEACTIVATED",
-                    "Your account has been deactivated. Please contact support.");
+      return ApiResponse<LoginResponseDto>.Failure(
+      "ACCOUNT_DEACTIVATED",
+"Your account has been deactivated. Please contact support.");
             }
 
             // Verify password
@@ -446,13 +474,13 @@ public class AuthService : IAuthService
             }
 
             // Get user role (single role)
-            var userRoles = user.Role != null ? new List<string> { user.Role.Name } : new List<string>();
+            var userRole = user.Role;
 
             // Generate JWT tokens
             var accessToken = _jwtService.GenerateAccessToken(
                 user.Id,
                 user.Email,
-                userRoles);
+                userRole.Name);
 
             var refreshTokenString = _jwtService.GenerateRefreshToken();
 
@@ -549,15 +577,24 @@ public class AuthService : IAuthService
                     "INVALID_OTP",
                     "Invalid or expired OTP code.");
             }
-
-            // Check if account is active
-            if (!user.IsActive)
-            {
-                _logger.LogWarning("OTP login attempt for deactivated user: {Email}", email);
-                return ApiResponse<LoginResponseDto>.Failure(
-                    "ACCOUNT_DEACTIVATED",
-                    "Your account has been deactivated.");
+      
+         // NEW: Check if payment is completed
+            if (!user.HasCompletedPayment)
+  {
+         _logger.LogWarning("OTP login attempt for user without completed payment: {Email}", email);
+   return ApiResponse<LoginResponseDto>.Failure(
+         "PAYMENT_REQUIRED",
+        "Please complete your payment to activate your subscription before logging in.");
             }
+
+       // Check if account is active
+         if (!user.IsActive)
+        {
+            _logger.LogWarning("OTP login attempt for deactivated user: {Email}", email);
+       return ApiResponse<LoginResponseDto>.Failure(
+     "ACCOUNT_DEACTIVATED",
+      "Your account has been deactivated.");
+     }
 
             // Mark OTP as used
             otp.MarkAsUsed();
@@ -565,13 +602,13 @@ public class AuthService : IAuthService
             await _unitOfWork.OtpRepository.UpdateAsync(otp, cancellationToken);
 
             // Get user role (single role)
-            var userRoles = user.Role != null ? new List<string> { user.Role.Name } : new List<string>();
+            var userRole = user.Role;
 
             // Generate JWT tokens
             var accessToken = _jwtService.GenerateAccessToken(
                 user.Id,
                 user.Email,
-                userRoles);
+                userRole.Name);
 
             var refreshTokenString = _jwtService.GenerateRefreshToken();
 
@@ -690,13 +727,12 @@ public class AuthService : IAuthService
             }
 
             // Generate new tokens
-            var userRoles = user.UserRoles?.Select(ur => ur.Role.Name).ToList()
-                ?? new List<string>();
+            var userRole = user.Role;
 
             var newAccessToken = _jwtService.GenerateAccessToken(
                 user.Id,
                 user.Email,
-                userRoles);
+                userRole.Name);
 
             var newRefreshTokenString = _jwtService.GenerateRefreshToken();
 
@@ -796,8 +832,8 @@ public class AuthService : IAuthService
         CancellationToken cancellationToken)
     {
         // Generate activation token
-        var token = _jwtService.GenerateActivationToken(user.Id, user.Email);
-        var activationToken = new UserActivationToken
+        var token = _jwtService.GenerateActivationToken(user.Email);
+        var activationToken = new UserToken
         {
             Id = Guid.NewGuid(),
             UserId = user.Id,
@@ -811,7 +847,7 @@ public class AuthService : IAuthService
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         // Publish Domain Event AFTER saving
-        await _mediator.Publish(new UserRegisteredEvent(user.Id, user.Email, token), cancellationToken);
+        await _mediator.Publish(new UserRegisteredEvent(user.Email, token), cancellationToken);
 
         return ApiResponse<RegisterResponseDto>.Success(
             new RegisterResponseDto { Message = "Activation link sent to email." });

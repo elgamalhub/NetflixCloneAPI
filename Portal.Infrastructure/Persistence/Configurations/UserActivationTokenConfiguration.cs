@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace Portal.Infrastructure.Persistence.Configurations
 {
-    public class UserActivationTokenConfiguration : IEntityTypeConfiguration<UserActivationToken>
+    public class UserActivationTokenConfiguration : IEntityTypeConfiguration<UserToken>
     {
-        public void Configure(EntityTypeBuilder<UserActivationToken> builder)
+        public void Configure(EntityTypeBuilder<UserToken> builder)
         {
             builder.HasKey(e => e.Id);
             builder.HasIndex(e => e.Token).IsUnique();

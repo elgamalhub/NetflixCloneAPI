@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace Portal.Domain.Interfaces
 {
-    public interface IActivationTokenRepository : IRepository<UserActivationToken>
+    public interface IActivationTokenRepository : IRepository<UserToken>
     {
-        Task<UserActivationToken?> GetByTokenAsync(string token, CancellationToken cancellationToken = default);
-        Task<UserActivationToken?> GetValidTokenAsync(string token, CancellationToken cancellationToken = default);
-        Task<IEnumerable<UserActivationToken>> GetUserTokensAsync(Guid userId, CancellationToken cancellationToken = default);
+        Task<UserToken?> GetByTokenAsync(string token, CancellationToken cancellationToken = default);
+        Task<UserToken?> GetValidTokenAsync(string token, CancellationToken cancellationToken = default);
+        Task<IEnumerable<UserToken>> GetUserTokensAsync(Guid userId, CancellationToken cancellationToken = default);
         Task<bool> HasValidTokenAsync(Guid userId, CancellationToken cancellationToken = default);
         Task InvalidateUserTokensAsync(Guid userId, CancellationToken cancellationToken = default);
         Task DeleteExpiredTokensAsync(CancellationToken cancellationToken = default);

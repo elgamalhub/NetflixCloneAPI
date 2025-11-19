@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Infrastructure.Repositories
 {
-    public class ActivationTokenRepository : Repository<UserActivationToken>, IActivationTokenRepository
+    public class ActivationTokenRepository : Repository<UserToken>, IActivationTokenRepository
     {
         public ActivationTokenRepository(
             AppDbContext context,
@@ -21,7 +21,7 @@ namespace Portal.Infrastructure.Repositories
         // ===================================================================
         // GetByTokenAsync - Get token by string value
         // ===================================================================
-        public async Task<UserActivationToken?> GetByTokenAsync(
+        public async Task<UserToken?> GetByTokenAsync(
             string token,
             CancellationToken cancellationToken = default)
         {
@@ -51,7 +51,7 @@ namespace Portal.Infrastructure.Repositories
         // ===================================================================
         // GetValidTokenAsync - Get token only if valid (not used, not expired)
         // ===================================================================
-        public async Task<UserActivationToken?> GetValidTokenAsync(
+        public async Task<UserToken?> GetValidTokenAsync(
             string token,
             CancellationToken cancellationToken = default)
         {
@@ -100,7 +100,7 @@ namespace Portal.Infrastructure.Repositories
         // ===================================================================
         // GetUserTokensAsync - Get all tokens for a specific user
         // ===================================================================
-        public async Task<IEnumerable<UserActivationToken>> GetUserTokensAsync(
+        public async Task<IEnumerable<UserToken>> GetUserTokensAsync(
             Guid userId,
             CancellationToken cancellationToken = default)
         {

@@ -13,14 +13,35 @@ public static class SubscriptionPlanSeeder
         if (await context.SubscriptionPlans.AnyAsync())
             return;
 
+        // Get plan types first
+        var basicType = await context.Set<PlanType>()
+            .FirstOrDefaultAsync(pt => pt.Name == "Basic");
+        var standardType = await context.Set<PlanType>()
+            .FirstOrDefaultAsync(pt => pt.Name == "Standard");
+        var premiumType = await context.Set<PlanType>()
+            .FirstOrDefaultAsync(pt => pt.Name == "Premium");
+
+        if (basicType == null || standardType == null || premiumType == null)
+        {
+            // Plan types not seeded yet, skip
+            return;
+        }
+
+        // Static GUIDs for plans
+        var basicPlanId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+        var standardPlanId = Guid.Parse("22222222-2222-2222-2222-222222222222");
+        var premiumPlanId = Guid.Parse("33333333-3333-3333-3333-333333333333");
+
         var plans = new List<SubscriptionPlan>
         {
             new SubscriptionPlan
             {
-                Id = Guid.NewGuid(),
+                Id = basicPlanId,
+                PlanTypeId = basicType.Id,
                 Name = "Basic",
                 DisplayName = "Basic",
-                Description = "720p",
+                DescriptionEn = "Good video quality in HD (720p)",
+                DescriptionAr = "???? ????? ???? ???? ????? (720 ????)",
                 MonthlyPrice = 100,
                 Currency = "EGP",
                 Resolution = "720p (HD)",
@@ -34,10 +55,12 @@ public static class SubscriptionPlanSeeder
             },
             new SubscriptionPlan
             {
-                Id = Guid.NewGuid(),
+                Id = standardPlanId,
+                PlanTypeId = standardType.Id,
                 Name = "Standard",
                 DisplayName = "Standard",
-                Description = "1080p",
+                DescriptionEn = "Great video quality in Full HD (1080p)",
+                DescriptionAr = "???? ????? ????? ???? Full HD (1080 ????)",
                 MonthlyPrice = 170,
                 Currency = "EGP",
                 Resolution = "1080p (Full HD)",
@@ -51,10 +74,12 @@ public static class SubscriptionPlanSeeder
             },
             new SubscriptionPlan
             {
-                Id = Guid.NewGuid(),
+                Id = premiumPlanId,
+                PlanTypeId = premiumType.Id,
                 Name = "Premium",
                 DisplayName = "Premium",
-                Description = "4K + HDR",
+                DescriptionEn = "Best video quality in Ultra HD (4K) + HDR",
+                DescriptionAr = "???? ???? ????? ???? Ultra HD (4K) + HDR",
                 MonthlyPrice = 240,
                 Currency = "EGP",
                 Resolution = "4K (Ultra HD) + HDR",

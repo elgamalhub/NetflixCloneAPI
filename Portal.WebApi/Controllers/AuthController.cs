@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Portal.API.Extensions;
 using Portal.Application.DTOs.Auth;
+using Portal.Application.DTOs.Payment;
 using Portal.Application.Features.Auth.Commands.LoginWithOTP;
 using Portal.Application.Features.Auth.Commands.LoginWithPassword;
 using Portal.Application.Features.Auth.Commands.Logout;
@@ -14,10 +15,20 @@ using Portal.Application.Features.Auth.Commands.SetPassword;
 using Portal.Application.Features.Auth.Commands.Tokens.RevokeAllUserTokens;
 using Portal.Application.Features.Auth.Commands.VerifyActivation;
 using Portal.Application.Features.Auth.Queries;
+using Portal.Application.Features.Auth.Queries.CheckEmailStatus;
 using Portal.Application.Queries.Auth;
 using Portal.Application.UseCases.Auth.Activation.CheckOnboardingStatus;
 using Portal.Application.UseCases.Auth.Activation.ChoosePlan;
+using Portal.Application.UseCases.Auth.Activation.ChoosePlanWithActivationToken;
 using Portal.Application.UseCases.Auth.Subscriptions.GetAvailablePlans;
+using Portal.Application.UseCases.Payment.AddCard;
+using Portal.Application.UseCases.Payment.GetPaymentHistory;
+using Portal.Application.UseCases.Payment.GetPaymentTypes;
+using Portal.Application.UseCases.Payment.GetUserCards;
+using Portal.Application.UseCases.Payment.ProcessPayment;
+using Portal.Application.UseCases.Payment.SelectPaymentMethod;
+using Portal.Application.UseCases.Payment.ProcessWalletPayment;
+using Portal.Application.UseCases.Payment.ProcessCardPayment;
 using Portal.Shared.DTOs;
 
 namespace Portal.WebApi.Controllers;
@@ -33,6 +44,20 @@ public class AuthController : ControllerBase
     {
         _mediator = mediator;
         _logger = logger;
+    }
+
+    /// <summary>
+    /// Check email status and determine which step user is at in registration flow
+    /// </summary>
+    [HttpPost("check-email")]
+    [ProducesResponseType(typeof(ApiResponse<EmailStatusResponseDto>), 200)]
+    public async Task<IActionResult> CheckEmailStatus(
+        [FromBody] CheckEmailStatusDto dto,
+        CancellationToken cancellationToken)
+    {
+        var query = new CheckEmailStatusQuery(dto.Email);
+        var result = await _mediator.Send(query, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
 
     /// <summary>
@@ -65,9 +90,10 @@ public class AuthController : ControllerBase
     [HttpPost("set-password")]
     [ProducesResponseType(typeof(ApiResponse<SetPasswordResponseDto>), 200)]
     public async Task<IActionResult> SetPassword(
-        [FromBody] SetPasswordCommand command,
+        [FromBody] SetPasswordDto dto,
         CancellationToken cancellationToken)
     {
+        var command = new SetPasswordCommand(dto.Email, dto.Password, dto.ConfirmPassword);
         var result = await _mediator.Send(command, cancellationToken);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
@@ -241,12 +267,157 @@ public class AuthController : ControllerBase
     /// Choose subscription plan (completes onboarding)
     /// </summary>
     [HttpPost("activate/choose-plan")]
+    [Authorize] // Add JWT authentication
     [ProducesResponseType(typeof(ApiResponse<ChoosePlanResponseDto>), 200)]
     public async Task<IActionResult> ChoosePlan(
-        [FromBody] ChoosePlanCommand command,
+        [FromBody] ChoosePlanRequestDto request,
         CancellationToken cancellationToken)
     {
+        var userId = User.GetUserId();
+        if (userId == null)
+            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var command = new ChoosePlanCommand
+        {
+            UserId = userId.Value,
+            SubscriptionPlanId = request.SubscriptionPlanId
+        };
+
         var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Choose subscription plan using activation token (for password-less registration flow)
+    /// </summary>
+    [HttpPost("activate/choose-plan-with-token")]
+    [ProducesResponseType(typeof(ApiResponse<ChoosePlanWithActivationTokenResponseDto>), 200)]
+    public async Task<IActionResult> ChoosePlanWithActivationToken(
+        [FromBody] ChoosePlanWithActivationTokenRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var command = new ChoosePlanWithActivationTokenCommand
+        {
+            ActivationToken = request.ActivationToken,
+            SubscriptionPlanId = request.SubscriptionPlanId
+        };
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Get available payment types (Cash, Card, Wallet)
+    /// </summary>
+    [HttpGet("payment/types")]
+    [ProducesResponseType(typeof(ApiResponse<List<PaymentTypeDto>>), 200)]
+    public async Task<IActionResult> GetPaymentTypes(
+        CancellationToken cancellationToken)
+    {
+        var query = new GetPaymentTypesQuery();
+        var result = await _mediator.Send(query, cancellationToken);
+
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Process payment for subscription
+    /// </summary>
+    [HttpPost("payment/process")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<PaymentResponseDto>), 200)]
+    public async Task<IActionResult> ProcessPayment(
+        [FromBody] PaymentRequestDto request,
+ CancellationToken cancellationToken)
+    {
+var userId = User.GetUserId();
+        if (userId == null)
+   return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var command = new ProcessPaymentCommand
+        {
+UserId = userId.Value,
+SubscriptionPlanId = request.SubscriptionPlanId,
+            PaymentTypeId = request.PaymentTypeId,
+       OfferCode = request.OfferCode,
+      UserCardId = request.UserCardId,
+            Notes = request.Notes
+        };
+
+ var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Add a payment card
+    /// </summary>
+    [HttpPost("payment/cards")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<UserCardDto>), 200)]
+    public async Task<IActionResult> AddCard(
+        [FromBody] AddCardRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+ if (userId == null)
+            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var command = new AddCardCommand
+        {
+            UserId = userId.Value,
+   CardHolderName = request.CardHolderName,
+            CardNumber = request.CardNumber,
+    Cvv = request.Cvv,
+  ExpiryMonth = request.ExpiryMonth,
+         ExpiryYear = request.ExpiryYear,
+   SetAsDefault = request.SetAsDefault,
+ BillingAddressLine1 = request.BillingAddressLine1,
+        BillingAddressLine2 = request.BillingAddressLine2,
+            City = request.City,
+            State = request.State,
+      ZipCode = request.ZipCode,
+  Country = request.Country
+        };
+
+     var result = await _mediator.Send(command, cancellationToken);
+    return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Get user's saved payment cards
+    /// </summary>
+    [HttpGet("payment/cards")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<List<UserCardDto>>), 200)]
+    public async Task<IActionResult> GetUserCards(
+        CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+      if (userId == null)
+            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var query = new GetUserCardsQuery { UserId = userId.Value };
+ var result = await _mediator.Send(query, cancellationToken);
+
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Get user's payment history
+    /// </summary>
+    [HttpGet("payment/history")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<List<PaymentHistoryDto>>), 200)]
+    public async Task<IActionResult> GetPaymentHistory(
+        CancellationToken cancellationToken)
+  {
+     var userId = User.GetUserId();
+        if (userId == null)
+        return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+      var query = new GetPaymentHistoryQuery { UserId = userId.Value };
+        var result = await _mediator.Send(query, cancellationToken);
+
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
 
@@ -254,17 +425,17 @@ public class AuthController : ControllerBase
     /// Check user's onboarding status (for "Finish Setup" button)
     /// </summary>
     [HttpGet("onboarding/status")]
-    [Authorize]
+ [Authorize]
     [ProducesResponseType(typeof(ApiResponse<OnboardingStatusDto>), 200)]
     public async Task<IActionResult> CheckOnboardingStatus(
-        CancellationToken cancellationToken)
+  CancellationToken cancellationToken)
     {
         var userId = User.GetUserId();
         if (userId == null)
-            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+     return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
 
         var query = new CheckOnboardingStatusQuery { UserId = userId.Value };
-        var result = await _mediator.Send(query, cancellationToken);
+      var result = await _mediator.Send(query, cancellationToken);
 
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
@@ -290,6 +461,96 @@ public class AuthController : ControllerBase
 
     //    return result.IsSuccess ? Ok(result) : BadRequest(result);
     //}
+
+    /// <summary>
+    /// Select payment method and get plan details
+    /// </summary>
+    [HttpPost("payment/select-method")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<SelectPaymentMethodResponseDto>), 200)]
+    public async Task<IActionResult> SelectPaymentMethod(
+        [FromBody] SelectPaymentMethodRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+        if (userId == null)
+            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var command = new SelectPaymentMethodCommand
+        {
+            UserId = userId.Value,
+            SubscriptionPlanId = request.SubscriptionPlanId,
+            PaymentTypeId = request.PaymentTypeId
+        };
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Process wallet payment (mobile wallet)
+    /// </summary>
+    [HttpPost("payment/wallet")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<ProcessWalletPaymentResponseDto>), 200)]
+    public async Task<IActionResult> ProcessWalletPayment(
+        [FromBody] ProcessWalletPaymentRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+        if (userId == null)
+            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var command = new ProcessWalletPaymentCommand
+        {
+            UserId = userId.Value,
+            SubscriptionPlanId = request.SubscriptionPlanId,
+            PhoneNumber = request.PhoneNumber,
+            WalletProvider = request.WalletProvider,
+            OfferCode = request.OfferCode
+        };
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Process card payment with card details
+    /// </summary>
+    [HttpPost("payment/card")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<ProcessCardPaymentResponseDto>), 200)]
+    public async Task<IActionResult> ProcessCardPayment(
+        [FromBody] ProcessCardPaymentRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+        if (userId == null)
+            return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+        var command = new ProcessCardPaymentCommand
+        {
+            UserId = userId.Value,
+            SubscriptionPlanId = request.SubscriptionPlanId,
+            CardHolderName = request.CardHolderName,
+            CardNumber = request.CardNumber,
+            Cvv = request.Cvv,
+            ExpiryMonth = request.ExpiryMonth,
+            ExpiryYear = request.ExpiryYear,
+            OfferCode = request.OfferCode,
+            SaveCard = request.SaveCard,
+            BillingAddressLine1 = request.BillingAddressLine1,
+            BillingAddressLine2 = request.BillingAddressLine2,
+            City = request.City,
+            State = request.State,
+            ZipCode = request.ZipCode,
+            Country = request.Country
+        };
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
     ///// <summary>
     ///// Verify OTP and get JWT tokens
     ///// </summary>
@@ -358,143 +619,4 @@ public class AuthController : ControllerBase
     //}
 
 }
-
-
-#region Old AuthController
-//using Microsoft.AspNetCore.Mvc;
-//using MediatR;
-//using Portal.Application.DTOs.Auth;
-//using Portal.Application.Commands.Auth;
-//using Portal.Application.Queries.Auth;
-//using Portal.Shared.DTOs;
-
-//namespace Portal.WebApi.Controllers;
-
-//[ApiController]
-//[Route("api/[controller]")]
-//public class AuthController : ControllerBase
-//{
-//    private readonly IMediator _mediator;
-//    private readonly ILogger<AuthController> _logger;
-
-//    public AuthController(IMediator mediator, ILogger<AuthController> logger)
-//    {
-//        _mediator = mediator;
-//        _logger = logger;
-//    }
-
-//    /// <summary>
-//    /// Register a new user (Customer or Seller)
-//    /// </summary>
-//    [HttpPost("register")]
-//    [ProducesResponseType(typeof(ApiResponse<RegisterResponseDto>), StatusCodes.Status201Created)]
-//    [ProducesResponseType(typeof(ApiResponse<RegisterResponseDto>), StatusCodes.Status400BadRequest)]
-//    public async Task<IActionResult> Register([FromBody] RegisterUserCommand command, CancellationToken cancellationToken)
-//    {
-//        var result = await _mediator.Send(command, cancellationToken);
-
-//        if (result.IsSuccess)
-//        {
-//            return CreatedAtAction(nameof(Register), result);
-//        }
-
-//        return BadRequest(result);
-//    }
-
-//    /// <summary>
-//    /// Login with email and password (generates OTP)
-//    /// </summary>
-//    [HttpPost("login")]
-//    [ProducesResponseType(typeof(ApiResponse<LoginResponseDto>), StatusCodes.Status200OK)]
-//    [ProducesResponseType(typeof(ApiResponse<LoginResponseDto>), StatusCodes.Status401Unauthorized)]
-//    public async Task<IActionResult> Login([FromBody] LoginUserCommand command, CancellationToken cancellationToken)
-//    {
-//        var result = await _mediator.Send(command, cancellationToken);
-
-//        if (result.IsSuccess)
-//        {
-//            return Ok(result);
-//        }
-
-//        return Unauthorized(result);
-//    }
-
-//    /// <summary>
-//    /// Verify OTP and get JWT tokens
-//    /// </summary>
-//    [HttpPost("verify-otp")]
-//    [ProducesResponseType(typeof(ApiResponse<VerifyOtpResponseDto>), StatusCodes.Status200OK)]
-//    [ProducesResponseType(typeof(ApiResponse<VerifyOtpResponseDto>), StatusCodes.Status401Unauthorized)]
-//    public async Task<IActionResult> VerifyOtp([FromBody] VerifyOtpRequestDto request, CancellationToken cancellationToken)
-//    {
-//        var command = new VerifyOtpCommand
-//        {
-//            Email = request.Email,
-//            Password = request.Password,
-//            Otp = request.Otp
-//        };
-
-//        var result = await _mediator.Send(command, cancellationToken);
-
-//        if (result.IsSuccess)
-//        {
-//            return Ok(result);
-//        }
-
-//        return Unauthorized(result);
-//    }
-
-//    /// <summary>
-//    /// Refresh access token using refresh token
-//    /// </summary>
-//    [HttpPost("refresh-token")]
-//    [ProducesResponseType(typeof(ApiResponse<VerifyOtpResponseDto>), StatusCodes.Status200OK)]
-//    [ProducesResponseType(typeof(ApiResponse<VerifyOtpResponseDto>), StatusCodes.Status401Unauthorized)]
-//    public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequestDto request, CancellationToken cancellationToken)
-//    {
-//        var command = new RefreshTokenCommand
-//        {
-//            RefreshToken = request.RefreshToken
-//        };
-
-//        var result = await _mediator.Send(command, cancellationToken);
-
-//        if (result.IsSuccess)
-//        {
-//            return Ok(result);
-//        }
-
-//        return Unauthorized(result);
-//    }
-
-//    /// <summary>
-//    /// Get all users (only name, address, email, phone number)
-//    /// </summary>
-//    [HttpGet("users")]
-//    [ProducesResponseType(typeof(ApiResponse<List<UserListDto>>), StatusCodes.Status200OK)]
-//    public async Task<IActionResult> GetAllUsers(CancellationToken cancellationToken)
-//    {
-//        var query = new GetAllUsersQuery();
-//        var users = await _mediator.Send(query, cancellationToken);
-//        return Ok(ApiResponse<List<UserListDto>>.Success(users));
-//    }
-
-//    /// <summary>
-//    /// Send activation link to email
-//    /// </summary>
-//    [HttpPost("send-activation-link")]
-//    [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
-//    [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-//    public async Task<IActionResult> SendActivationLink([FromBody] SendActivationLinkRequestDto request, CancellationToken cancellationToken)
-//    {
-//        var command = new SendActivationLinkCommand { Email = request.Email };
-//        var result = await _mediator.Send(command, cancellationToken);
-//        if (result.IsSuccess)
-//        {
-//            return Ok(result);
-//        }
-//        return BadRequest(result);
-//    }
-//}
-#endregion
 

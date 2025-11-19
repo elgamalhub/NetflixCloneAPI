@@ -15,13 +15,17 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(e => e.CreatedAt).IsRequired();
         builder.Property(e => e.IsEmailVerified).IsRequired();
         builder.Property(e => e.IsActive).IsRequired().HasDefaultValue(true);
+        
+        // Registration flow tracking
+        builder.Property(e => e.HasCompletedOnboarding).IsRequired().HasDefaultValue(false);
+        builder.Property(e => e.HasCompletedPayment).IsRequired().HasDefaultValue(false); // NEW
 
-        // User → CurrentSubscriptionPlan (Many-to-One)
+        // User → CurrentSubscriptionPlan (Many-to-One) - Points to SubscriptionPlan table
         builder
-            .HasOne(u => u.CurrentSubscription)
+            .HasOne(u => u.CurrentSubscriptionPlan)
             .WithMany()
             .HasForeignKey(u => u.CurrentSubscriptionPlanId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.SetNull); // SetNull to avoid conflicts
    
         // User → Role (Many-to-One)
         builder
@@ -29,6 +33,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .WithMany()
             .HasForeignKey(u => u.RoleId)
             .OnDelete(DeleteBehavior.Cascade);
+        
+        // Index on CurrentSubscriptionPlanId for performance
+        builder.HasIndex(u => u.CurrentSubscriptionPlanId);
     }
 }
 

@@ -10,17 +10,26 @@ public class SubscriptionPlanConfiguration : IEntityTypeConfiguration<Subscripti
     {
     builder.HasKey(sp => sp.Id);
 
+        // NEW: PlanType relationship
+        builder.Property(sp => sp.PlanTypeId)
+            .IsRequired();
+
     builder.Property(sp => sp.Name)
-         .IsRequired()
+      .IsRequired()
   .HasMaxLength(50);
 
         builder.Property(sp => sp.DisplayName)
             .IsRequired()
  .HasMaxLength(100);
 
-        builder.Property(sp => sp.Description)
-            .IsRequired()
+        // NEW: Multilingual descriptions
+        builder.Property(sp => sp.DescriptionEn)
+  .IsRequired()
         .HasMaxLength(500);
+
+        builder.Property(sp => sp.DescriptionAr)
+            .IsRequired()
+            .HasMaxLength(500);
 
         builder.Property(sp => sp.MonthlyPrice)
      .IsRequired()
@@ -33,21 +42,21 @@ public class SubscriptionPlanConfiguration : IEntityTypeConfiguration<Subscripti
 
       builder.Property(sp => sp.Resolution)
          .IsRequired()
-            .HasMaxLength(50);
+       .HasMaxLength(50);
 
   builder.Property(sp => sp.VideoQuality)
      .IsRequired()
  .HasMaxLength(50);
 
-        builder.Property(sp => sp.HasHDR)
+    builder.Property(sp => sp.HasHDR)
        .IsRequired()
 .HasDefaultValue(false);
 
       builder.Property(sp => sp.HasSpatialAudio)
       .IsRequired()
-            .HasDefaultValue(false);
+  .HasDefaultValue(false);
 
-        builder.Property(sp => sp.MaxConcurrentStreams)
+      builder.Property(sp => sp.MaxConcurrentStreams)
     .IsRequired();
 
   builder.Property(sp => sp.MaxDownloadDevices)
@@ -55,13 +64,21 @@ public class SubscriptionPlanConfiguration : IEntityTypeConfiguration<Subscripti
 
 builder.Property(sp => sp.IsActive)
       .IsRequired()
-            .HasDefaultValue(true);
+  .HasDefaultValue(true);
 
       builder.Property(sp => sp.CreatedAt)
-         .IsRequired();
+.IsRequired();
+
+        // NEW: Relationships
+        builder
+       .HasOne(sp => sp.PlanType)
+          .WithMany(pt => pt.Plans)
+            .HasForeignKey(sp => sp.PlanTypeId)
+   .OnDelete(DeleteBehavior.Restrict);
 
         // Index for performance
         builder.HasIndex(sp => sp.Name);
-        builder.HasIndex(sp => sp.IsActive);
+   builder.HasIndex(sp => sp.IsActive);
+   builder.HasIndex(sp => sp.PlanTypeId);
     }
 }

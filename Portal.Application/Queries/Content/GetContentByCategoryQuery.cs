@@ -8,8 +8,10 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Queries.Content
 {
-    public class GetContentByCategoryQuery : IRequest<IEnumerable<ContentDto>>
+    public class GetContentByCategoryQuery : IRequest<PagedContentDto>
     {
         public Guid CategoryId { get; set; }
+        public int PageSize { get; set; } = 10;
+        public int PageCount { get; set; } = 1;
     }
 }

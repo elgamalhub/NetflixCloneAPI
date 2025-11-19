@@ -10,7 +10,7 @@ namespace Portal.Application.UseCases.Auth.Activation.ChoosePlan
 {
     public class ChoosePlanCommand : IRequest<ApiResponse<ChoosePlanResponseDto>>
     {
-        public string Token { get; set; } = string.Empty; // Activation token
+        public Guid UserId { get; set; } // Will be populated from JWT claims
         public Guid SubscriptionPlanId { get; set; }
     }
 }

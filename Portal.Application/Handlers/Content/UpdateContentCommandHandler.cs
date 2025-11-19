@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Portal.Application.Commands.Content;
+using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
 using System.Reflection;
 
@@ -36,7 +37,23 @@ namespace Portal.Application.Handlers.Content
             // Replace categories
             var field = typeof(Domain.Entities.Content).GetField("_categoryIds", BindingFlags.NonPublic | BindingFlags.Instance);
             field!.SetValue(content, new List<Guid>(request.CategoryIds));
-
+            // delete existing ContentCategory entries
+            var existingCategories = await _uow.ContentCategoryRepository
+                .FindAsync(cc => cc.ContentId == content.Id);
+            foreach (var cat in existingCategories)
+            {
+                await _uow.ContentCategoryRepository.DeleteAsync(cat);
+            }
+            // add new ContentCategory entries
+            foreach (var catId in request.CategoryIds)
+            {
+                await _uow.ContentCategoryRepository.AddAsync(new ContentCategory
+                (
+                    Guid.NewGuid(),
+                    content.Id,
+                    catId
+                ));
+            }
             // Movie info
             if (request.Duration.HasValue && !string.IsNullOrEmpty(request.VideoUrl))
                 content.SetMovieInfo(request.Duration.Value, request.VideoUrl);

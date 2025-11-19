@@ -37,7 +37,7 @@ public class GetAvailablePlansQueryHandler
                     Id = p.Id,
                     Name = p.Name,
                     DisplayName = p.DisplayName,
-                    Description = p.Description,
+                    Description = p.DescriptionEn, // Use multilingual description
                     MonthlyPrice = p.MonthlyPrice,
                     Currency = p.Currency,
                     Resolution = p.Resolution,

@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Portal.Application.Commands.Content;
+using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
 using Portal.Shared.Dtos;
 
@@ -57,18 +58,27 @@ namespace Portal.WebApi.Controllers
         // -----------------------------------------
         // GET: api/Content/ByCategory/{categoryId}
         [HttpGet("ByCategory/{categoryId:guid}")]
-        public async Task<IActionResult> GetByCategory(Guid categoryId)
+        public async Task<IActionResult> GetByCategory(Guid categoryId, int pageCount = 1, int pagesize = 10)
         {
-            var result = await _mediator.Send(new GetContentByCategoryQuery { CategoryId = categoryId });
+            var result = await _mediator.Send(new GetContentByCategoryQuery { 
+                
+                CategoryId = categoryId,
+                PageCount = pageCount,
+                PageSize = pagesize
+            });
             return Ok(result);
         }
 
         // -----------------------------------------
         // GET: api/Content/ByType/{typeId}
         [HttpGet("ByType/{typeId:guid}")]
-        public async Task<IActionResult> GetByType(Guid typeId)
+        public async Task<IActionResult> GetByType(Guid typeId,int pageCount=1,int pagesize=10)
         {
-            var result = await _mediator.Send(new GetContentByTypeQuery { ContentTypeId = typeId });
+            var result = await _mediator.Send(new GetContentByTypeQuery { 
+                ContentTypeId = typeId,
+                PageCount = pageCount,
+                PageSize = pagesize
+            });
             return Ok(result);
         }
 

@@ -7,6 +7,6 @@ using System.Threading.Tasks;
 
 namespace Portal.Domain.Events
 {
-    public record UserRegisteredEvent(Guid UserId, string Email, string Token) : INotification;
+    public record UserRegisteredEvent(string Email, string Token) : INotification;
 
 }

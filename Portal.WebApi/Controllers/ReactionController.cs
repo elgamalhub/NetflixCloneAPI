@@ -20,7 +20,7 @@ namespace Portal.WebApi.Controllers
         }
 
         /// <summary>
-        /// Add or update user's reaction to content
+        /// Add or update profile's reaction to content
         /// </summary>
         [HttpPost]
         [Authorize]
@@ -28,17 +28,10 @@ namespace Portal.WebApi.Controllers
             [FromBody] AddReactionRequest request,
             CancellationToken cancellationToken = default)
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out var userId))
-            {
-                return Unauthorized(new { message = "Invalid user authentication" });
-            }
-
             var command = new AddOrUpdateReactionCommand
             {
                 ContentId = request.ContentId,
-                UserId = userId,
+                ProfileId = request.ProfileId,  // Changed from UserId to ProfileId
                 EmotionId = request.EmotionId
             };
 
@@ -47,25 +40,19 @@ namespace Portal.WebApi.Controllers
         }
 
         /// <summary>
-        /// Remove user's reaction from content
+        /// Remove profile's reaction from content
         /// </summary>
-        [HttpDelete("{contentId}")]
+        [HttpDelete]
         [Authorize]
         public async Task<ActionResult<RemoveReactionResult>> RemoveReaction(
-            Guid contentId,
+            [FromQuery] Guid contentId,
+            [FromQuery] Guid profileId,
             CancellationToken cancellationToken = default)
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out var userId))
-            {
-                return Unauthorized(new { message = "Invalid user authentication" });
-            }
-
             var command = new RemoveReactionCommand
             {
                 ContentId = contentId,
-                UserId = userId
+                ProfileId = profileId  // Changed from UserId to ProfileId
             };
 
             var result = await _mediator.Send(command, cancellationToken);
@@ -92,25 +79,18 @@ namespace Portal.WebApi.Controllers
         }
 
         /// <summary>
-        /// Get current user's reaction to a specific content
+        /// Get profile's reaction to a specific content
         /// </summary>
-        [HttpGet("content/{contentId}/my-reaction")]
-        [Authorize]
-        public async Task<ActionResult<UserReactionDto?>> GetMyReaction(
+        [HttpGet("content/{contentId}/profile/{profileId}")]
+        public async Task<ActionResult<UserReactionDto?>> GetProfileReaction(
             Guid contentId,
+            Guid profileId,
             CancellationToken cancellationToken = default)
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out var userId))
-            {
-                return Unauthorized(new { message = "Invalid user authentication" });
-            }
-
             var query = new GetUserReactionQuery
             {
                 ContentId = contentId,
-                UserId = userId
+                ProfileId = profileId  // Changed from UserId to ProfileId
             };
 
             var result = await _mediator.Send(query, cancellationToken);
@@ -127,6 +107,7 @@ namespace Portal.WebApi.Controllers
     public record AddReactionRequest
     {
         public Guid ContentId { get; init; }
+        public Guid ProfileId { get; init; }  // Changed from UserId
         public Guid EmotionId { get; init; }
     }
 }

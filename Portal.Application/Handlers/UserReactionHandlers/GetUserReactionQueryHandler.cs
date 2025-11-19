@@ -16,7 +16,7 @@ namespace Portal.Application.Handlers.UserReactionHandlers
         public async Task<UserReactionDto?> Handle(GetUserReactionQuery request, CancellationToken cancellationToken)
         {
             var reactions = await _unitOfWork.ContentUserReactionRepository.FindAsync(
-                r => r.ContentId == request.ContentId && r.UserId == request.UserId,
+                r => r.ContentId == request.ContentId && r.ProfileId == request.ProfileId,
                 cancellationToken
             );
 

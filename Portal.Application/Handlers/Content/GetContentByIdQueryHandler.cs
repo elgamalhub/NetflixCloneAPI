@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetContentByIdQueryHandler : IRequestHandler<GetContentByIdQuery, ContentDto>
+    public class GetContentByIdQueryHandler : IRequestHandler<GetContentByIdQuery, ContentDto?>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,12 +22,12 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<ContentDto> Handle(GetContentByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ContentDto?> Handle(GetContentByIdQuery request, CancellationToken cancellationToken)
         {
             // 1️⃣ Fetch content by Id
-            var content = await _unitOfWork.ContentRepository.GetByIdAsync(request.Id, cancellationToken);
+            var content = await _unitOfWork.ContentRepository.GetByIdAsync(request.Id, cancellationToken, c=>c.Episodes);
             if (content == null)
-                throw new Exception("Content not found.");
+                return null;
 
             // 2️⃣ Map basic fields
             var dto = _mapper.Map<ContentDto>(content);
@@ -39,7 +39,15 @@ namespace Portal.Application.Handlers.Content
 
             dto.TypeEn = contentType?.NameEn ?? "";
             dto.TypeAr = contentType?.NameAr ?? "";
-
+            // 3️⃣ Fetch Content Categories from ContentCategory table
+            var contentCategories = (await _unitOfWork.ContentCategoryRepository
+                .FindAsync(cc => cc.ContentId == content.Id, cancellationToken))
+                .ToList();
+            var categoryIds = contentCategories.Select(cc => cc.CategoryId).ToList();
+            foreach (var catId in categoryIds)
+            {
+                content.AddCategory(catId);
+            }
             // 4️⃣ Fetch Categories
             var categories = (await _unitOfWork.CategoryRepository
                 .FindAsync(c => content.CategoryIds.Contains(c.Id), cancellationToken))

@@ -6,7 +6,7 @@ using Portal.Domain.Interfaces;
 
 namespace Portal.Application.Handlers.Content
 {
-    public class GetContentByTypeQueryHandler : IRequestHandler<GetContentByTypeQuery, IEnumerable<ContentDto>>
+    public class GetContentByTypeQueryHandler : IRequestHandler<GetContentByTypeQuery, PagedContentDto>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -17,13 +17,37 @@ namespace Portal.Application.Handlers.Content
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<ContentDto>> Handle(GetContentByTypeQuery request, CancellationToken cancellationToken)
+        public async Task<PagedContentDto> Handle(GetContentByTypeQuery request, CancellationToken cancellationToken)
         {
             var contents = await _unitOfWork.ContentRepository.FindAsync(
                 c => c.ContentTypeId == request.ContentTypeId,
-                cancellationToken);
+                cancellationToken, c=>c.Episodes);
+            var contentCounts = contents.Count();
+            var PagenatedContent = contents.Skip((request.PageCount - 1) * request.PageSize)
+                .Take(request.PageSize)
+                .ToList();
+            // get the categoriesId from ContentCategory table
+            // get the categoriesIds for each content from contentCategory table
+            var contentIds = PagenatedContent.Select(c => c.Id).ToList();
+            var contentCategories = await _unitOfWork.ContentCategoryRepository
+                .FindAsync(cc => contentIds.Contains(cc.ContentId), cancellationToken);
+            var contentCategoryDict = contentCategories
+                .GroupBy(cc => cc.ContentId)
+                .ToDictionary(g => g.Key, g => g.Select(cc => cc.CategoryId).ToList());
+            // Assign categoryIds to each content
+            foreach (var content in PagenatedContent)
+            {
+                if (contentCategoryDict.TryGetValue(content.Id, out var categoryIds))
+                {
+                    foreach (var categoryId in categoryIds)
+                    {
+                        content.AddCategory(categoryId);
+                    }
+                }
+            }
 
-            var dtos = contents.Select(c =>
+
+            var dtos = PagenatedContent.Select(c =>
             {
                 var dto = _mapper.Map<ContentDto>(c);
 
@@ -54,7 +78,11 @@ namespace Portal.Application.Handlers.Content
                 return dto;
             }).ToList();
 
-            return dtos;
+            return new PagedContentDto
+            {
+                Contents = dtos,
+                TotalCount = contentCounts
+            };
         }
     }
 }

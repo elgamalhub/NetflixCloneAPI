@@ -21,6 +21,7 @@ public static class InfrastructureEmailRegistration
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<IRoleRepository, RoleRepository>();
         return services;
     }
     

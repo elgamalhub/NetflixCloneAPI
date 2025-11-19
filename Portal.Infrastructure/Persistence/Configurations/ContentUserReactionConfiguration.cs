@@ -17,16 +17,21 @@ namespace Portal.Infrastructure.Persistence.Configurations
 
             builder.HasKey(x => x.Id);
 
-            // A user can only have one reaction per content
-            builder.HasIndex(x => new { x.ContentId, x.UserId })
+            // A profile can only have one reaction per content
+            builder.HasIndex(x => new { x.ContentId, x.ProfileId })
                 .IsUnique();
 
-            builder.HasOne<Content>()
+            builder.HasOne(x => x.Content)
                 .WithMany()
                 .HasForeignKey(x => x.ContentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.HasOne<Emotion>()
+            builder.HasOne(x => x.Profile)
+                .WithMany()
+                .HasForeignKey(x => x.ProfileId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(x => x.Emotion)
                 .WithMany()
                 .HasForeignKey(x => x.EmotionId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -35,7 +40,7 @@ namespace Portal.Infrastructure.Persistence.Configurations
                 .IsRequired();
 
             builder.HasIndex(x => x.ContentId);
-            builder.HasIndex(x => x.UserId);
+            builder.HasIndex(x => x.ProfileId);
             builder.HasIndex(x => x.EmotionId);
         }
     }

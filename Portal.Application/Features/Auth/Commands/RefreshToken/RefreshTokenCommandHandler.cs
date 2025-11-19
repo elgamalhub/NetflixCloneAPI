@@ -89,14 +89,13 @@ namespace Portal.Application.Features.Auth.Commands.RequestRefreshToken
                 }
 
                 // Get user roles for new access token
-                var userRoles = user.UserRoles?.Select(ur => ur.Role.Name).ToList()
-                    ?? new List<string>();
+                var userRole = user.Role;
 
                 // Generate new access token
                 var newAccessToken = _jwtService.GenerateAccessToken(
                     user.Id,
                     user.Email,
-                    userRoles);
+                    userRole.Name);
 
                 // Generate new refresh token
                 var newRefreshTokenString = _jwtService.GenerateRefreshToken();

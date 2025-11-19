@@ -32,8 +32,7 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ContentViewConfiguration());
         modelBuilder.ApplyConfiguration(new EmotionConfiguration());
         modelBuilder.ApplyConfiguration(new ContentUserReactionConfiguration());
-        modelBuilder.ApplyConfiguration(new UserListConfiguration());
-        modelBuilder.ApplyConfiguration(new UserListItemConfiguration());
+        modelBuilder.ApplyConfiguration(new ProfileSavedContentConfiguration());
         modelBuilder.ApplyConfiguration(new SubscriptionPlanConfiguration());
         modelBuilder.ApplyConfiguration(new UserSubscriptionConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileTypeConfiguration());

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
 using Portal.Domain.Interfaces;
@@ -7,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.Content
@@ -27,15 +29,26 @@ namespace Portal.Application.Handlers.Content
             var filter = request.Filter;
 
             // 1️⃣ Fetch all content
-            var allContents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken);
+            var allContents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken, c=>c.Episodes);
 
             var queryable = allContents.AsQueryable();
 
             // 2️⃣ Apply search
             if (!string.IsNullOrWhiteSpace(filter.SearchText))
-                queryable = queryable.Where(c =>
-                    c.TitleEn.Contains(filter.SearchText) ||
-                    c.TitleAr.Contains(filter.SearchText));
+            {
+                var search = Normalize(filter.SearchText);
+
+                // Split into words for multi-word searching
+                var words = search?.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                       .Select(w => w.ToLower());
+                foreach (var word in words ?? Enumerable.Empty<string>())
+                {
+                    queryable = queryable.Where(c =>
+                        c.TitleEn.ToLower().Contains(word) ||
+                        c.TitleAr.ToLower().Contains(word)
+                    );
+                }
+            }
 
             // 3️⃣ Total count
             var totalCount = queryable.Count();
@@ -54,7 +67,24 @@ namespace Portal.Application.Handlers.Content
                 .Skip((filter.PageNumber - 1) * filter.PageSize)
                 .Take(filter.PageSize)
                 .ToList();
-
+            // get the categoriesIds for each content from contentCategory table
+            var contentIds = pagedContents.Select(c => c.Id).ToList();
+            var contentCategories = await _unitOfWork.ContentCategoryRepository
+                .FindAsync(cc => contentIds.Contains(cc.ContentId), cancellationToken);
+            var contentCategoryDict = contentCategories
+                .GroupBy(cc => cc.ContentId)
+                .ToDictionary(g => g.Key, g => g.Select(cc => cc.CategoryId).ToList());
+            // Assign categoryIds to each content
+            foreach (var content in pagedContents)
+            {
+                if (contentCategoryDict.TryGetValue(content.Id, out var categoryIds))
+                {
+                    foreach (var categoryId in categoryIds)
+                    {
+                        content.AddCategory(categoryId);
+                    }
+                }
+            }
             // 6️⃣ Map to DTOs
             var dtos = pagedContents.Select(c =>
             {
@@ -90,8 +120,16 @@ namespace Portal.Application.Handlers.Content
             return new PagedContentDto
             {
                 Contents = dtos,
-                TotalCount = dtos.Count
+                TotalCount = totalCount
             };
+        }
+        string? Normalize(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return null;
+
+            // Replace multiple spaces with a single space
+            return Regex.Replace(text.Trim(), @"\s+", " ");
         }
     }
 }

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Portal.Application.Queries.Content
 {
-    public class GetContentByIdQuery : IRequest<ContentDto>
+    public class GetContentByIdQuery : IRequest<ContentDto?>
     {
         public Guid Id { get; set; }
         public GetContentByIdQuery(Guid id) => Id = id;

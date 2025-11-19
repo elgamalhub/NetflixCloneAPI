@@ -17,9 +17,18 @@ public interface IUnitOfWork : IDisposable
     IActivationTokenRepository ActivationTokenRepository { get; }
     IProfileRepository ProfileRepository { get; }
     IProfileTypeRepository ProfileTypeRepository { get; }
+    
+    // NEW: Payment and Plan repositories
+    IPaymentRepository PaymentRepository { get; }
+    IPaymentTypeRepository PaymentTypeRepository { get; }
+    IPlanTypeRepository PlanTypeRepository { get; }
+    IUserCardRepository UserCardRepository { get; }
+    IOfferRepository OfferRepository { get; }
+    IRoleRepository RoleRepository { get; }
+    IWalletPaymentRepository WalletPaymentRepository { get; }
+    IUserRegistrationProgressRepository UserRegistrationProgressRepository { get; }
 
     // Generic repositories (for entities without custom repos)
-    IRepository<Role> RoleRepository { get; }
     IRepository<Todo> TodoRepository { get; }
     IRepository<Episode> EpisodeRepository { get; }
     IRepository<Product> ProductRepository { get; }
@@ -31,8 +40,7 @@ public interface IUnitOfWork : IDisposable
     IRepository<ContentCategory> ContentCategoryRepository { get; }
     IRepository<Emotion> EmotionRepository { get; }
     IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
-    IRepository<UserList> UserListRepository { get; }
-    IRepository<UserListItem> UserListItemRepository { get; }
+    IRepository<ProfileSavedContent> ProfileSavedContentRepository { get; }
 
     // Transaction and save methods
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

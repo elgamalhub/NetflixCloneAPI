@@ -18,12 +18,16 @@ public class User
     // Navigation Properties
     public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
     public ICollection<OTP> OTPs { get; set; } = new List<OTP>();
-    public ICollection<UserActivationToken> ActivationTokens { get; set; } = new List<UserActivationToken>();
+    public ICollection<UserToken> ActivationTokens { get; set; } = new List<UserToken>();
     public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
 
+    // Registration flow tracking
     public bool HasCompletedOnboarding { get; set; } = false;
-    public Guid? CurrentSubscriptionPlanId { get; set; } // NEW
-    public UserSubscription? CurrentSubscription { get; set; } // NEW
+    public bool HasCompletedPayment { get; set; } = false; // NEW: Track payment completion
+    
+    public Guid? CurrentSubscriptionPlanId { get; set; }
+    public SubscriptionPlan? CurrentSubscriptionPlan { get; set; }
+    
     public UserRegistrationProgress? RegistrationProgress { get; set; }
     
     // Profiles - Netflix-style user profiles
@@ -32,10 +36,10 @@ public class User
     // Private constructor for EF Core
     private User() { }
 
-    public User(string email)
+    public User(string email, Guid roleId)
     {
         if (string.IsNullOrWhiteSpace(email))
-            throw new EmailRequiredException();
+      throw new EmailRequiredException();
 
         Id = Guid.NewGuid();
         Email = email;
@@ -43,159 +47,53 @@ public class User
         CreatedAt = DateTime.UtcNow;
         IsEmailVerified = false;
         IsActive = true;
+        RoleId = roleId;
     }
 
     // For seed data with specific ID
     public User(Guid id, Guid roleId, string email, string passwordHash, string fullName, string phoneNumber, string address, bool isEmailVerified = false)
     {
-        Id = id;
-        Email = email;
-        PasswordHash = passwordHash;
-        CreatedAt = DateTime.UtcNow;
-        IsEmailVerified = isEmailVerified;
+      Id = id;
+ Email = email;
+    PasswordHash = passwordHash;
+    CreatedAt = DateTime.UtcNow;
+   IsEmailVerified = isEmailVerified;
         IsActive = true;
-RoleId = roleId;
+        RoleId = roleId;
     }
-
-    //public void UpdateProfile(string fullName, string phoneNumber, string address)
-    //{
-    //    if (string.IsNullOrWhiteSpace(fullName))
-    //        throw new FullNameRequiredException();
-
-    //    FullName = fullName;
-    //    PhoneNumber = phoneNumber;
-    //    Address = address;
-    //    ModifiedAt = DateTime.UtcNow;
-    //}
 
     public void VerifyEmail()
     {
-        IsEmailVerified = true;
+     IsEmailVerified = true;
         ModifiedAt = DateTime.UtcNow;
     }
 
     public void Deactivate()
     {
- IsActive = false;
+      IsActive = false;
         ModifiedAt = DateTime.UtcNow;
-    }
+}
 
     public void Activate()
     {
-        if (IsEmailVerified)
-     throw new InvalidOperationException("User is already activated.");
-
-      IsActive = true;
-   IsEmailVerified = true;
+        // Allow activation regardless of current state
+        IsActive = true;
+  IsEmailVerified = true;
         ModifiedAt = DateTime.UtcNow;
     }
 
     public void UpdatePasswordHash(string passwordHash)
     {
-  if (string.IsNullOrWhiteSpace(passwordHash))
-       throw new PasswordRequiredException();
+        if (string.IsNullOrWhiteSpace(passwordHash))
+  throw new PasswordRequiredException();
 
-   PasswordHash = passwordHash;
-  ModifiedAt = DateTime.UtcNow;
+        PasswordHash = passwordHash;
+    ModifiedAt = DateTime.UtcNow;
+    }
+    
+    public void MarkPaymentCompleted()
+    {
+        HasCompletedPayment = true;
+        ModifiedAt = DateTime.UtcNow;
     }
 }
-
-
-#region Old User
-//namespace Portal.Domain.Entities;
-
-//public class User
-//{
-//    public Guid Id { get; private set; }
-//    public string Email { get; private set; } = null!;
-//    public string PasswordHash { get; private set; } = null!;
-//    public string FullName { get; private set; } = null!;
-//    public string PhoneNumber { get; private set; } = null!;
-//    public string Address { get; private set; } = null!;
-//    public DateTime CreatedAt { get; private set; }
-//    public DateTime? ModifiedAt { get; private set; }
-//    public bool IsEmailVerified { get; private set; }
-//    public bool IsActive { get; private set; }
-
-//    // Navigation Properties
-//    public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
-//    public ICollection<OTP> OTPs { get; set; } = new List<OTP>();
-//    public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
-
-//    private User() { }
-
-//    public User(string email, string passwordHash, string fullName, string phoneNumber, string address)
-//    {
-//        if (string.IsNullOrWhiteSpace(email))
-//            throw new ArgumentException("Email cannot be empty.", nameof(email));
-
-//        if (string.IsNullOrWhiteSpace(passwordHash))
-//            throw new ArgumentException("Password hash cannot be empty.", nameof(passwordHash));
-
-//if (string.IsNullOrWhiteSpace(fullName))
-//   throw new ArgumentException("Full name cannot be empty.", nameof(fullName));
-
-//     Id = Guid.NewGuid();
-//        Email = email;
-//PasswordHash = passwordHash;
-//        FullName = fullName;
-//PhoneNumber = phoneNumber ?? string.Empty;
-//  Address = address ?? string.Empty;
-//        CreatedAt = DateTime.UtcNow;
-//        IsEmailVerified = false;
-//  IsActive = true;
-//    }
-
-//    // For seed data with specific ID
-//    public User(Guid id, string email, string passwordHash, string fullName, string phoneNumber, string address, bool isEmailVerified = false)
-//    {
-//        Id = id;
-//        Email = email;
-//        PasswordHash = passwordHash;
-//        FullName = fullName;
-//        PhoneNumber = phoneNumber;
-//        Address = address;
-//        CreatedAt = DateTime.UtcNow;
-//        IsEmailVerified = isEmailVerified;
-//        IsActive = true;
-//    }
-
-//    public void UpdateProfile(string fullName, string phoneNumber, string address)
-//    {
-//        if (string.IsNullOrWhiteSpace(fullName))
-//            throw new ArgumentException("Full name cannot be empty.", nameof(fullName));
-
-//        FullName = fullName;
-//   PhoneNumber = phoneNumber;
-//Address = address;
-//        ModifiedAt = DateTime.UtcNow;
-//    }
-
-//    public void VerifyEmail()
-//    {
-//    IsEmailVerified = true;
-//        ModifiedAt = DateTime.UtcNow;
-//    }
-
-//    public void Deactivate()
-//    {
-//        IsActive = false;
-//   ModifiedAt = DateTime.UtcNow;
-//    }
-
-//    public void Activate()
-//    {
-//     IsActive = true;
-//        ModifiedAt = DateTime.UtcNow;
-//    }
-
-//    public void UpdatePasswordHash(string passwordHash)
-//  {
-//        if (string.IsNullOrWhiteSpace(passwordHash))
-//      throw new ArgumentException("Password hash cannot be empty.", nameof(passwordHash));
-
-//        PasswordHash = passwordHash;
-//        ModifiedAt = DateTime.UtcNow;
-//    }
-//}
-#endregion
