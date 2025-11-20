@@ -408,7 +408,9 @@ CreatedAt = DateTime.UtcNow,
         string password,
         string? ipAddress = null,
         string? userAgent = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool isAdminLogin = false // new flag for admin login
+    )
     {
         try
         {
@@ -445,22 +447,22 @@ CreatedAt = DateTime.UtcNow,
                     "Please verify your email first. Check your inbox for activation link.");
             }
 
-            // NEW: Check if payment is completed
-            if (!user.HasCompletedPayment)
-      {
-      _logger.LogWarning("Login attempt for user without completed payment: {Email}", email);
-    return ApiResponse<LoginResponseDto>.Failure(
-         "PAYMENT_REQUIRED",
-          "Please complete your payment to activate your subscription before logging in.");
-         }
+            // NEW: Check if payment is completed (skip for admin login)
+            if (!isAdminLogin && !user.HasCompletedPayment)
+            {
+                _logger.LogWarning("Login attempt for user without completed payment: {Email}", email);
+                return ApiResponse<LoginResponseDto>.Failure(
+                    "PAYMENT_REQUIRED",
+                    "Please complete your payment to activate your subscription before logging in.");
+            }
 
-         // Check if account is active
-         if (!user.IsActive)
+            // Check if account is active
+            if (!user.IsActive)
             {
                 _logger.LogWarning("Login attempt for deactivated user: {Email}", email);
-      return ApiResponse<LoginResponseDto>.Failure(
-      "ACCOUNT_DEACTIVATED",
-"Your account has been deactivated. Please contact support.");
+                return ApiResponse<LoginResponseDto>.Failure(
+                    "ACCOUNT_DEACTIVATED",
+                    "Your account has been deactivated. Please contact support.");
             }
 
             // Verify password
