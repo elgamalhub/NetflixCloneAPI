@@ -31,7 +31,6 @@ public interface IUnitOfWork : IDisposable
     // Generic repositories (for entities without custom repos)
     IRepository<Todo> TodoRepository { get; }
     IRepository<Episode> EpisodeRepository { get; }
-    IRepository<Product> ProductRepository { get; }
     IRepository<Content> ContentRepository { get; }
     IRepository<UserRole> UserRoleRepository { get; }
     IRepository<Category> CategoryRepository { get; }
