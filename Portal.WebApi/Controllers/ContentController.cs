@@ -44,16 +44,19 @@ namespace Portal.WebApi.Controllers
         // GET: api/Content/Trending
         // Top N trending
         [HttpGet("TrendingContent")]
-        public async Task<IActionResult> GetTrendingContent()
+        public async Task<IActionResult> GetTrendingContent(int top=10,int lastdays = 10)
         {
             var query = new GetMostWatchedContentQuery
             {
-                Top = 10,
-                LastDays = 10
+                Top = top,
+                LastDays = lastdays
             };
             var result = await _mediator.Send(query);
             return Ok(result);
         }
+
+
+        
 
         // -----------------------------------------
         // GET: api/Content/ByCategory/{categoryId}
@@ -68,6 +71,7 @@ namespace Portal.WebApi.Controllers
             });
             return Ok(result);
         }
+
 
         // -----------------------------------------
         // GET: api/Content/ByType/{typeId}
