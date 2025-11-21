@@ -20,6 +20,7 @@ public interface IUnitOfWork : IDisposable
     
     // NEW: Payment and Plan repositories
     IPaymentRepository PaymentRepository { get; }
+    IPaymentLogRepository PaymentLogRepository { get; }
     IPaymentTypeRepository PaymentTypeRepository { get; }
     IPlanTypeRepository PlanTypeRepository { get; }
     IUserCardRepository UserCardRepository { get; }

@@ -27,6 +27,7 @@ public class UnitOfWork : IUnitOfWork
 
     // NEW: Payment-related repositories
     private IPaymentRepository? _paymentRepository;
+    private IPaymentLogRepository? _paymentLogRepository;
     private IPaymentTypeRepository? _paymentTypeRepository;
     private IPlanTypeRepository? _planTypeRepository;
     private IUserCardRepository? _userCardRepository;
@@ -74,6 +75,7 @@ public class UnitOfWork : IUnitOfWork
     
     // NEW: Logger fields for payment repositories
     private readonly ILogger<PaymentRepository> _paymentLogger;
+    private readonly ILogger<PaymentLogRepository> _paymentLogLogger;
     private readonly ILogger<PaymentTypeRepository> _paymentTypeLogger;
     private readonly ILogger<PlanTypeRepository> _planTypeLogger;
     private readonly ILogger<UserCardRepository> _userCardLogger;
@@ -106,6 +108,7 @@ public class UnitOfWork : IUnitOfWork
         ILogger<ProfileTypeRepository> profileTypeLogger,
         // NEW: Payment repository loggers
         ILogger<PaymentRepository> paymentLogger,
+        ILogger<PaymentLogRepository> paymentLogLogger,
         ILogger<PaymentTypeRepository> paymentTypeLogger,
         ILogger<PlanTypeRepository> planTypeLogger,
         ILogger<UserCardRepository> userCardLogger,
@@ -140,6 +143,7 @@ public class UnitOfWork : IUnitOfWork
         
         // NEW: Initialize payment loggers
         _paymentLogger = paymentLogger;
+        _paymentLogLogger = paymentLogLogger;
         _paymentTypeLogger = paymentTypeLogger;
         _planTypeLogger = planTypeLogger;
         _userCardLogger = userCardLogger;
@@ -190,6 +194,9 @@ public class UnitOfWork : IUnitOfWork
     // NEW: Payment repository properties
     public IPaymentRepository PaymentRepository =>
         _paymentRepository ??= new PaymentRepository(_context, _paymentLogger);
+
+    public IPaymentLogRepository PaymentLogRepository =>
+        _paymentLogRepository ??= new PaymentLogRepository(_context, _paymentLogLogger);
 
     public IPaymentTypeRepository PaymentTypeRepository =>
         _paymentTypeRepository ??= new PaymentTypeRepository(_context, _paymentTypeLogger);

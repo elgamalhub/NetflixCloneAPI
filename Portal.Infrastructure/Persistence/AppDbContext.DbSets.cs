@@ -17,6 +17,7 @@ public partial class AppDbContext : DbContext
     // Payment
     public DbSet<PaymentType> PaymentTypes { get; set; }
     public DbSet<Payment> Payments { get; set; }
+    public DbSet<PaymentLog> PaymentLogs { get; set; }
     public DbSet<UserCard> UserCards { get; set; }
     public DbSet<Offer> Offers { get; set; }
     public DbSet<WalletPayment> WalletPayments { get; set; }
