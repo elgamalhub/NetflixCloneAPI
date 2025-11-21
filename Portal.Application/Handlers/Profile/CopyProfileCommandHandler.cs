@@ -35,13 +35,13 @@ public class CopyProfileCommandHandler : IRequestHandler<CopyProfileCommand, Api
 
         if (string.IsNullOrWhiteSpace(request.AccountEmail))
         {
-            _logger.LogWarning("CopyProfileCommand received with empty TargetAccountEmail");
-            return ApiResponse<CopyProfileResponseDto>.Failure("INVALID_INPUT", "TargetAccountEmail is required.");
+            _logger.LogWarning("CopyProfileCommand received with empty AccountEmail");
+            return ApiResponse<CopyProfileResponseDto>.Failure("INVALID_INPUT", "AccountEmail is required.");
         }
 
         try
         {
-            // Load source profile (include related navigation if needed)
+            // Load source profile
             var profile = await _unitOfWork.ProfileRepository
                 .GetByIdAsync(request.ProfileId, cancellationToken);
 
@@ -52,7 +52,7 @@ public class CopyProfileCommandHandler : IRequestHandler<CopyProfileCommand, Api
             }
 
             // Load target account
-            var targetEmail = request.AccountEmail.Trim().ToLowerInvariant();
+            var targetEmail = request.AccountEmail.Trim();
             var targetAccount = await _unitOfWork.AccountRepository
                 .GetByEmailAsync(targetEmail, cancellationToken);
 
@@ -69,6 +69,16 @@ public class CopyProfileCommandHandler : IRequestHandler<CopyProfileCommand, Api
                 return ApiResponse<CopyProfileResponseDto>.Failure("PROFILE_ALREADY_OWNED", "Profile already belongs to the target account.");
             }
 
+            // Validate profile count limit (max 5)
+            var existingProfileCount = await _unitOfWork.ProfileRepository
+                .GetUserProfileCountAsync(targetAccount.Id, cancellationToken);
+
+            if (existingProfileCount >= 5)
+            {
+                _logger.LogInformation("Copy aborted: target account {Email} already has {Count} profiles (limit reached)", targetEmail, existingProfileCount);
+                return ApiResponse<CopyProfileResponseDto>.Failure("MAX_PROFILES_REACHED", "Target account already has the maximum number of profiles (5).");
+            }
+
             // Create a new Profile instance for the target account using domain ctor
             var newProfile = new Profile(
                 userId: targetAccount.Id,
@@ -82,14 +92,96 @@ public class CopyProfileCommandHandler : IRequestHandler<CopyProfileCommand, Api
             CopyOptionalPropertyIfExists(profile, newProfile, "Language");
             CopyOptionalPropertyIfExists(profile, newProfile, "AgeRestriction");
 
-            // Do NOT copy watch history or other user activity.
+            // Fetch saved contents for source profile (many-to-many ProfileSavedContent)
+            var savedContents = await _unitOfWork.ProfileSavedContentRepository
+                .FindAsync(sc => sc.ProfileId == profile.Id, cancellationToken);
 
-            // Persist
+            // Add new profile (tracked by EF)
             await _unitOfWork.ProfileRepository.AddAsync(newProfile, cancellationToken);
+
+            if (savedContents != null)
+            {
+                foreach (var sc in savedContents)
+                {
+                    // Skip if target already has the same ProfileId+ContentId pair to avoid unique index violation
+                    var existing = await _unitOfWork.ProfileSavedContentRepository
+                        .FirstOrDefaultAsync(psc => psc.ProfileId == newProfile.Id && psc.ContentId == sc.ContentId, cancellationToken);
+
+                    if (existing != null)
+                    {
+                        _logger.LogInformation("Skipping saved content copy for content {ContentId} because target profile {ProfileId} already has it", sc.ContentId, newProfile.Id);
+                        continue;
+                    }
+
+                    // Prefer using domain constructor if available: ProfileSavedContent(Guid profileId, Guid contentId, int displayOrder)
+                    var pscType = sc.GetType();
+                    var ctor = pscType.GetConstructor(new Type[] { typeof(Guid), typeof(Guid), typeof(int) });
+
+                    if (ctor != null)
+                    {
+                        // attempt to read display order, fallback to 0
+                        var displayOrderProp = pscType.GetProperty("DisplayOrder", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        var displayOrder = 0;
+                        if (displayOrderProp != null)
+                        {
+                            var val = displayOrderProp.GetValue(sc);
+                            if (val is int i) displayOrder = i;
+                        }
+
+                        var newSaved = (ProfileSavedContent?)ctor.Invoke(new object[] { newProfile.Id, sc.ContentId, displayOrder });
+                        if (newSaved != null)
+                        {
+                            await _unitOfWork.ProfileSavedContentRepository.AddAsync(newSaved, cancellationToken);
+                            continue;
+                        }
+                    }
+
+                    // Fallback: create instance and copy properties (exclude Id)
+                    var newSavedFallback = (ProfileSavedContent?)Activator.CreateInstance(pscType, true);
+                    if (newSavedFallback == null)
+                    {
+                        _logger.LogWarning("Unable to create instance of ProfileSavedContent for cloning. Skipping content id {ContentId}", sc.ContentId);
+                        continue;
+                    }
+
+                    // Copy public writable properties except Id and ProfileId
+                    foreach (var prop in pscType.GetProperties(BindingFlags.Instance | BindingFlags.Public))
+                    {
+                        if (!prop.CanWrite) continue;
+                        if (string.Equals(prop.Name, "Id", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop.Name, "ProfileId", StringComparison.OrdinalIgnoreCase)) continue;
+
+                        var value = prop.GetValue(sc);
+                        prop.SetValue(newSavedFallback, value);
+                    }
+
+                    // Set ProfileId to newProfile.Id (property or backing field)
+                    var profileIdProp = pscType.GetProperty("ProfileId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (profileIdProp != null && profileIdProp.CanWrite)
+                    {
+                        profileIdProp.SetValue(newSavedFallback, newProfile.Id);
+                    }
+                    else
+                    {
+                        var backingField = pscType.GetField("<ProfileId>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic);
+                        if (backingField != null)
+                            backingField.SetValue(newSavedFallback, newProfile.Id);
+                    }
+
+                    // If ContentId property isn't set by above, set it explicitly
+                    var contentIdProp = pscType.GetProperty("ContentId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (contentIdProp != null && contentIdProp.CanWrite)
+                        contentIdProp.SetValue(newSavedFallback, sc.ContentId);
+
+                    await _unitOfWork.ProfileSavedContentRepository.AddAsync(newSavedFallback, cancellationToken);
+                }
+            }
+
+            // Persist everything in one save
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            _logger.LogInformation("Profile {ProfileId} copied to account {TargetAccountId} as new profile {NewProfileId}",
-                profile.Id, targetAccount.Id, newProfile.Id);
+            _logger.LogInformation("Profile {ProfileId} copied to account {TargetAccountId} as new profile {NewProfileId} with saved contents count {Count}",
+                profile.Id, targetAccount.Id, newProfile.Id, savedContents is null ? 0 : (int?)(await GetCountAsync(savedContents, cancellationToken)) ?? 0);
 
             var response = new CopyProfileResponseDto
             {
@@ -129,5 +221,12 @@ public class CopyProfileCommandHandler : IRequestHandler<CopyProfileCommand, Api
         {
             backingField.SetValue(target, value);
         }
+    }
+
+    private static async Task<int> GetCountAsync<T>(IEnumerable<T> items, CancellationToken cancellationToken)
+    {
+        // simple helper to avoid LINQ.Count() polluting using list - kept async signature for potential future DB ops
+        await Task.CompletedTask;
+        return items is ICollection<T> c ? c.Count : System.Linq.Enumerable.Count(items);
     }
 }
