@@ -80,43 +80,45 @@ public class SelectProfileCommandHandler
             // OTP logic for locked profiles
             if (profile.IsLocked)
             {
-                var otpEmail = profile.Email ?? user.Email;
-                var otpCode = new Random().Next(100000, 999999).ToString();
-                var otp = new OTP(user.Id, otpCode, 5) { Purpose = "ProfileUnlock" };
-                await _unitOfWork.OtpRepository.AddAsync(otp, cancellationToken);
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
-                await _emailService.SendOtpEmailAsync(otpEmail, otpCode, cancellationToken);
-                _logger.LogInformation("OTP sent to {Email} for unlocking profile {ProfileId}", otpEmail, profile.Id);
-                return ApiResponse<SelectProfileResponseDto>.Success(
-                    new SelectProfileResponseDto
-                    {
-                        Message = $"Profile is locked. OTP has been sent to {otpEmail}.",
-                        Otp = otpCode,
-                        ProfileId = profile.Id,
-                        ProfileName = profile.Name,
-                        ProfileType = profile.ProfileType.DisplayName
-                    }
-                );
-            }
-            else
-            {
-                // Validate OTP
-                var otp = await _unitOfWork.OtpRepository.GetValidOTPAsync(request.OtpCode, "ProfileUnlock", cancellationToken);
-                if (otp == null || otp.UserId != user.Id)
+                if (string.IsNullOrWhiteSpace(request.OtpCode))
                 {
-                    _logger.LogWarning("Invalid OTP for unlocking profile {ProfileId}", profile.Id);
-                    return ApiResponse<SelectProfileResponseDto>.Failure(
-                        "INVALID_OTP",
-                        "Invalid or expired OTP code.");
+                    // No OTP provided, send OTP and return message
+                    var otpEmail = profile.Email ?? user.Email;
+                    var otpCode = new Random().Next(100000, 999999).ToString();
+                    var otp = new OTP(user.Id, otpCode, 5) { Purpose = "ProfileUnlock" };
+                    await _unitOfWork.OtpRepository.AddAsync(otp, cancellationToken);
+                    await _unitOfWork.SaveChangesAsync(cancellationToken);
+                    await _emailService.SendOtpEmailAsync(otpEmail, otpCode, cancellationToken);
+                    _logger.LogInformation("OTP sent to {Email} for unlocking profile {ProfileId}", otpEmail, profile.Id);
+                    return ApiResponse<SelectProfileResponseDto>.Success(
+                        new SelectProfileResponseDto
+                        {
+                            Message = $"Profile is locked. OTP has been sent to {otpEmail}.",
+                            Otp = otpCode,
+                            ProfileId = profile.Id,
+                            ProfileName = profile.Name,
+                            ProfileType = profile.ProfileType.DisplayName
+                        }
+                    );
                 }
-                otp.MarkAsUsed();
-                await _unitOfWork.OtpRepository.UpdateAsync(otp, cancellationToken);
-                // Do NOT unlock the profile or update IsLocked here
-                // Just return authenticated data
-                goto ReturnAuthenticated;
+                else
+                {
+                    // OTP provided, validate it
+                    var otp = await _unitOfWork.OtpRepository.GetValidOTPAsync(request.OtpCode, "ProfileUnlock", cancellationToken);
+                    if (otp == null || otp.UserId != user.Id)
+                    {
+                        _logger.LogWarning("Invalid OTP for unlocking profile {ProfileId}", profile.Id);
+                        return ApiResponse<SelectProfileResponseDto>.Failure(
+                            "INVALID_OTP",
+                            "Invalid or expired OTP code.");
+                    }
+                    otp.MarkAsUsed();
+                    await _unitOfWork.OtpRepository.UpdateAsync(otp, cancellationToken);
+                    // Optionally unlock the profile here if needed
+                }
             }
+            // If not locked, skip OTP logic and authenticate
 
-            ReturnAuthenticated:
             var roles = new List<string> { user.Role?.Name ?? "User" };
             var accessToken = _jwtService.GenerateAccessTokenWithProfile(
                 user.Id,
@@ -140,7 +142,7 @@ public class SelectProfileCommandHandler
             return ApiResponse<SelectProfileResponseDto>.Success(
                 new SelectProfileResponseDto
                 {
-                    Message = "Profile unlocked and authenticated.",
+                    Message = profile.IsLocked ? "Profile unlocked and authenticated." : "Profile selected and authenticated.",
                     AccessToken = accessToken,
                     RefreshToken = refreshToken,
                     ProfileId = profile.Id,
