@@ -78,6 +78,7 @@ public class AuthController : ControllerBase
     /// </summary>
     [HttpGet("verify-activation")]
     [ProducesResponseType(typeof(ApiResponse<VerifyActivationResponseDto>), 200)]
+
     public async Task<IActionResult> VerifyActivation([FromQuery] string token)
     {
         var result = await _mediator.Send(new VerifyActivationCommand(token));

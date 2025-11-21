@@ -91,4 +91,15 @@ if (string.IsNullOrWhiteSpace(name))
         IsLocked = false;
         ModifiedAt = DateTime.UtcNow;
     }
+    public void TransferTo(Guid newUserId)
+    {
+        if (newUserId == Guid.Empty)
+            throw new ArgumentException("newUserId must be a valid GUID", nameof(newUserId));
+
+        UserId = newUserId;
+        ModifiedAt = DateTime.UtcNow;
+    }
 }
+
+
+
