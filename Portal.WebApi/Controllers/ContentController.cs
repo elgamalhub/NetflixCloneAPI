@@ -4,6 +4,7 @@ using Portal.Application.Commands.Content;
 using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
 using Portal.Shared.Dtos;
+using Portal.Shared.DTOs;
 
 namespace Portal.WebApi.Controllers
 {
@@ -26,6 +27,67 @@ namespace Portal.WebApi.Controllers
         {
             var result = await _mediator.Send(new GetAllContentQuery { Filter = filter });
             return Ok(result);
+        }
+
+        /// <summary>
+        /// Get all content with optional filtering by content type
+        /// </summary>
+        [HttpGet("byProfileId")]
+        public async Task<ActionResult<GetAllContentByBrofileIDResult>> GetAllContentByBrofileID(
+            [FromQuery] Guid? contentTypeId,
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new GetAllContentByBrofileIDQuery
+            {
+                ContentTypeId = contentTypeId,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+
+            var result = await _mediator.Send(query, cancellationToken);
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// filter content based on profile, content type, and categories with pagination
+        [HttpGet("filtered")]
+        public async Task<ActionResult<ApiResponse<GetFilteredContentResult>>> GetFilteredContent(
+    [FromQuery] Guid? profileId,
+    [FromQuery] Guid? contentTypeId,
+    [FromQuery] List<Guid>? categoryIds,
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 20,
+    CancellationToken cancellationToken = default)
+        {
+            // Validation
+            if (pageNumber < 1)
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_PAGE_NUMBER",
+                    "Page number must be greater than 0"));
+            }
+
+            if (pageSize < 1 || pageSize > 100)
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_PAGE_SIZE",
+                    "Page size must be between 1 and 100"));
+            }
+
+            var query = new GetFilteredContentQuery
+            {
+                ProfileId = profileId,
+                ContentTypeId = contentTypeId,
+                CategoryIds = categoryIds,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+
+            var result = await _mediator.Send(query, cancellationToken);
+
+            return Ok(ApiResponse<GetFilteredContentResult>.Success(result));
         }
 
         // -----------------------------------------
