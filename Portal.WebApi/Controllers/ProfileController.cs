@@ -2,14 +2,15 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Portal.API.Extensions;
+using Portal.Application.Commands.Profile.CopyProfile;
+using Portal.Application.Commands.Profile.TransferProfile;
 using Portal.Application.DTOs.Profile;
 using Portal.Application.UseCases.Profile.CreateProfile;
 using Portal.Application.UseCases.Profile.GetUserProfiles;
 using Portal.Application.UseCases.Profile.SelectProfile;
+using Portal.Application.UseCases.Profile.TransferProfile;
 using Portal.Application.UseCases.Profile.VerifyProfileOtp;
 using Portal.Shared.DTOs;
-using Portal.Application.UseCases.Profile.TransferProfile;
-using Portal.Application.Commands.Profile.TransferProfile;
 
 namespace Portal.WebApi.Controllers;
 
@@ -123,5 +124,43 @@ public class ProfileController : ControllerBase
 
         // Fallback
         return BadRequest(result);
+    }
+    [HttpPost("copy")]
+    public async Task<IActionResult> CopyProfile([FromBody] CopyProfileRequestDto dto, CancellationToken cancellationToken)
+    {
+        if (dto == null)
+            return BadRequest(ApiResponse<CopyProfileResponseDto>.Failure("INVALID_INPUT", "Request body is required."));
+
+        if (dto.ProfileId == Guid.Empty || string.IsNullOrWhiteSpace(dto.AccountEmail))
+            return BadRequest(ApiResponse<CopyProfileResponseDto>.Failure("INVALID_INPUT", "ProfileId and AccountEmail are required."));
+
+        try
+        {
+            var command = new CopyProfileCommand
+            {
+                ProfileId = dto.ProfileId,
+                AccountEmail = dto.AccountEmail
+            };
+
+            var result = await _mediator.Send(command, cancellationToken);
+
+            if (result.IsSuccess)
+                return Ok(result);
+
+            var code = result.Error?.Code ?? string.Empty;
+
+            if (code == "PROFILE_NOT_FOUND" || code == "ACCOUNT_NOT_FOUND")
+                return NotFound(result);
+
+            if (code == "PROFILE_ALREADY_OWNED" || code == "INVALID_INPUT")
+                return BadRequest(result);
+
+            return BadRequest(result);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Unhandled error copying profile {ProfileId} to {Email}", dto.ProfileId, dto.AccountEmail);
+            return StatusCode(500, ApiResponse<CopyProfileResponseDto>.Failure("SERVER_ERROR", "An error occurred while copying the profile."));
+        }
     }
 }
