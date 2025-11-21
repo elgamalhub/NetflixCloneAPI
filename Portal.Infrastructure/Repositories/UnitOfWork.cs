@@ -16,6 +16,7 @@ public class UnitOfWork : IUnitOfWork
 
     // Custom repository backing fields
     private IUserRepository? _userRepository;
+    private IAccountRepository? _accountRepository;
     private IActivationTokenRepository? _activationTokenRepository;
     private IOtpRepository? _otpRepository;
     private IRefreshTokenRepository? _refreshTokenRepository;
@@ -65,6 +66,7 @@ public class UnitOfWork : IUnitOfWork
     // Logger fields for custom repositories
     private readonly ILogger<UserRepository> _userLogger;
     private readonly ILogger<ActivationTokenRepository> _tokenLogger;
+    private readonly ILogger<AccountRepository> _accountLogger;
     private readonly ILogger<OtpRepository> _otpLogger;
     private readonly ILogger<RefreshTokenRepository> _customRefreshTokenLogger;
     private readonly ILogger<SubscriptionPlanRepository> _subscriptionPlanLogger;
@@ -88,6 +90,7 @@ public class UnitOfWork : IUnitOfWork
         ILogger<UnitOfWork> logger,
         ILogger<UserRepository> userLogger,
         ILogger<ActivationTokenRepository> tokenLogger,
+        ILogger<AccountRepository> accountLogger,
         ILogger<OtpRepository> otpLogger,
         ILogger<Repository<UserRole>> userRoleLogger,
         ILogger<Repository<RefreshToken>> refreshTokenLogger,
@@ -121,6 +124,7 @@ public class UnitOfWork : IUnitOfWork
         _logger = logger;
         _userLogger = userLogger;
         _tokenLogger = tokenLogger;
+        _accountLogger = accountLogger;
         _otpLogger = otpLogger;
         _userRoleLogger = userRoleLogger;
         _refreshTokenLogger = refreshTokenLogger;
@@ -215,6 +219,9 @@ public class UnitOfWork : IUnitOfWork
 
     public IUserRegistrationProgressRepository UserRegistrationProgressRepository =>
         _userRegistrationProgressRepository ??= new UserRegistrationProgressRepository(_context, _userRegistrationProgressLogger);
+
+    public IAccountRepository AccountRepository =>
+     _accountRepository ??= new AccountRepository(_context, _accountLogger);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
