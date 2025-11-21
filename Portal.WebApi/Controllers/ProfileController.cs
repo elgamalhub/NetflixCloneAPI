@@ -1,12 +1,15 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Portal.API.Extensions;
+using Portal.Application.DTOs.Profile;
+using Portal.Application.UseCases.Profile.CreateProfile;
 using Portal.Application.UseCases.Profile.GetUserProfiles;
 using Portal.Application.UseCases.Profile.SelectProfile;
 using Portal.Application.UseCases.Profile.VerifyProfileOtp;
-using Portal.Application.UseCases.Profile.CreateProfile;
-using Portal.Application.DTOs.Profile;
-using Portal.API.Extensions;
+using Portal.Shared.DTOs;
+using Portal.Application.UseCases.Profile.TransferProfile;
+using Portal.Application.Commands.Profile.TransferProfile;
 
 namespace Portal.WebApi.Controllers;
 
@@ -90,5 +93,35 @@ public class ProfileController : ControllerBase
         body.UserId = userId;
         var result = await _mediator.Send(body);
         return Ok(result);
+    }
+
+    [HttpPost("transfer")]
+    public async Task<IActionResult> TransferProfile([FromBody] TransferProfileRequest request)
+    {
+        if (request == null)
+            return BadRequest(ApiResponse<TransferProfileResponse>.Failure("INVALID_INPUT", "Request body is required."));
+
+        var command = new TransferProfileCommand
+        {
+            Email = request.Email,
+            ProfileId = request.ProfileId
+        };
+
+        var result = await _mediator.Send(command);
+
+        if (result.IsSuccess)
+            return Ok(result);
+
+        // Map specific error codes to HTTP status codes
+        var code = result.Error?.Code ?? string.Empty;
+
+        if (code == "ACCOUNT_NOT_FOUND" || code == "PROFILE_NOT_FOUND")
+            return NotFound(result);
+
+        if (code == "PROFILE_ALREADY_OWNED")
+            return BadRequest(result);
+
+        // Fallback
+        return BadRequest(result);
     }
 }

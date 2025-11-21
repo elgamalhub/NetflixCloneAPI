@@ -54,4 +54,25 @@ p => p.UserId == userId,
             p => p.PaymentType,
 p => p.SubscriptionPlan!);
     }
+
+    // In your PaymentRepository.cs (inside the repository folder)
+    public async Task<Payment?> GetLatestCompletedPaymentAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        // Get all completed payments for the user
+        var payments = await FindAsync(
+            p => p.UserId == userId && p.Status == "Completed",
+            cancellationToken,
+            p => p.PaymentType,
+            p => p.SubscriptionPlan!
+            
+        );
+
+        // Return the latest one by CompletedAt
+        return payments
+            .OrderByDescending(p => p.CompletedAt)
+            .FirstOrDefault();
+    }
+
 }
