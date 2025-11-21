@@ -24,12 +24,15 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
             LoginWithPasswordCommand request,
             CancellationToken cancellationToken)
         {
+            // Pass IsAdminLogin to the service for admin login logic
             return await _authService.LoginWithPasswordAsync(
                 request.Email,
                 request.Password,
                 request.IpAddress,
                 request.UserAgent,
-                cancellationToken);
+                cancellationToken,
+                request.IsAdminLogin // new flag
+            );
         }
     }
 }

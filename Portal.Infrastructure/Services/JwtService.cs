@@ -54,9 +54,8 @@ public class JwtService : IJwtService
             new(JwtRegisteredClaimNames.Sub, userId.ToString()),
             new(JwtRegisteredClaimNames.Email, email),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new(ClaimTypes.Role, role)
+            new("role", role) // Use "Role" instead of ClaimTypes.Role
         };
-
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -304,4 +303,4 @@ public class JwtService : IJwtService
 //        return null;
 //    }
 //}
-#endregion
+#endregion#endregion

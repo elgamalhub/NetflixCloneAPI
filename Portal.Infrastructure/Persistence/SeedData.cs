@@ -17,6 +17,7 @@ public static class SeedData
     public static readonly Guid SubscriberUserId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
     public static readonly Guid SubscriberUserId1 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid SubscriberUserId2 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
+    public static readonly Guid SubscriberUserId3 = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff");
 
     public static readonly Guid AdminOtpId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
     public static readonly Guid AdminOtpId1 = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
@@ -25,6 +26,8 @@ public static class SeedData
     public static readonly Guid SubscriberOtpId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
     public static readonly Guid SubscriberOtpId1 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
     public static readonly Guid SubscriberOtpId2 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee");
+    public static readonly Guid SubscriberOtpId3 = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeeb");
+
 
     public static readonly Guid LoveEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000001");
     public static readonly Guid LikeEmotionId = Guid.Parse("E0000000-0000-0000-0000-000000000002");
@@ -114,6 +117,7 @@ public static class SeedData
             new User(Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc"), AdminRoleId, "khamiesm132@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
             new User(Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"), SubscriberRoleId, "ahmedtalaat20011@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
             new User(Guid.Parse("cccccccc-cccc-cccc-cccc-ccccccccccce"), AdminRoleId, "abdoe3303@gmail.com", adminPasswordHash, "Admin User", "+1234567890", "123 Admin Street, Admin City", true) { CreatedAt = createdAt },
+            new User(Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff"), SubscriberRoleId, "azmyahmedbasuony@outlook.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt },
 
             new User(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), SubscriberRoleId, "ahmed.elgamal.dev22@gmail.com", subscriberPasswordHash, "Subscriber User", "+1234567891", "456 Subscriber Avenue, Subscriber City", true) { CreatedAt = createdAt }
         };
@@ -247,35 +251,101 @@ public static class SeedData
         // Create profiles for first subscriber user (bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb)
         return new List<Profile>
         {
-      new Profile(
-  id: Guid.Parse("A1111111-1111-1111-1111-111111111111"),
-      userId: SubscriberUserId, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
-name: "Main Profile",
-         profileTypeId: AdultProfileTypeId,
-           avatarUrl: "/avatars/adult-1.png"
- ),
-    new Profile(
-    id: Guid.Parse("A2222222-2222-2222-2222-222222222222"),
-     userId: SubscriberUserId, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
-    name: "Kids",
-        profileTypeId: KidProfileTypeId,
-         avatarUrl: "/avatars/kid-1.png"
-     ),
+            new Profile(
+                id: Guid.Parse("A1111111-1111-1111-1111-111111111111"),
+                userId: SubscriberUserId,
+                name: "Main Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-1.png",
+                isLocked: true,
+                email: "ahmedrooshdi@gmail.com" // Email for locked profile
+            ),
+              new Profile(
+                id: Guid.Parse("A1111111-1111-1111-1111-111111111112"),
+                userId: SubscriberUserId,
+                name: "Secondary Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-1.png",
+                isLocked: false,
+                email: null
+            ),
+            new Profile(
+                id: Guid.Parse("A2222222-2222-2222-2222-222222222222"),
+                userId: SubscriberUserId,
+                name: "Kids",
+                profileTypeId: KidProfileTypeId,
+                avatarUrl: "/avatars/kid-1.png",
+                isLocked: false,
+                email: null
+            ),
+               new Profile(
+                id: Guid.Parse("A2222222-2222-2222-2222-222222222223"),
+                userId: SubscriberUserId,
+                name: "Kids2",
+                profileTypeId: KidProfileTypeId,
+                avatarUrl: "/avatars/kid-1.png",
+                isLocked: true,
+                email: "ahmedrooshdi@gmail.com"
+            ),
             // Profiles for second subscriber (dddddddd-dddd-dddd-dddd-dddddddddddd)
-     new Profile(
-     id: Guid.Parse("A3333333-3333-3333-3333-333333333333"),
-      userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
-           name: "Ahmed's Profile",
-          profileTypeId: AdultProfileTypeId,
-     avatarUrl: "/avatars/adult-2.png"
-     ),
- new Profile(
-         id: Guid.Parse("A4444444-4444-4444-4444-444444444444"),
-    userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
-        name: "Kids Corner",
-       profileTypeId: KidProfileTypeId,
-avatarUrl: "/avatars/kid-2.png"
-            )
+            new Profile(
+                id: Guid.Parse("A3333333-3333-3333-3333-333333333333"),
+                userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
+                name: "Ahmed's Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-2.png",
+                isLocked: true // Adult profile locked
+            ),
+            new Profile(
+                id: Guid.Parse("A4444444-4444-4444-4444-444444444444"),
+                userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
+                name: "Kids Corner",
+                profileTypeId: KidProfileTypeId,
+                avatarUrl: "/avatars/kid-2.png",
+                isLocked: false
+            ),
+            ///////////////////////////////azmy
+            new Profile(
+                id: Guid.Parse("A5555555-5555-5555-5555-555555555555"),
+                userId: SubscriberUserId3, // ffffffffffff-ffff-ffff-ffff-ffffffffffff
+                name: "Main Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-1.png",
+                isLocked: true // Adult profile locked
+            ),
+              new Profile(
+                id: Guid.Parse("A5555555-5555-5555-5555-555555555556"),
+                userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
+                name: "Secondary Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-1.png",
+                isLocked: false // Adult profile locked
+            ),
+            new Profile(
+                id: Guid.Parse("A5555555-5555-5555-5555-555555555557"),
+                userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
+                name: "Kids",
+                profileTypeId: KidProfileTypeId,
+                avatarUrl: "/avatars/kid-1.png",
+                isLocked: false
+            ),
+               new Profile(
+                id: Guid.Parse("A2222222-2222-2222-2222-222222222227"),
+                userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
+                name: "Kids2",
+                profileTypeId: KidProfileTypeId,
+                avatarUrl: "/avatars/kid-1.png",
+                isLocked: true
+            ),
+            // Profiles for second subscriber (dddddddd-dddd-dddd-dddd-dddddddddddd)
+            new Profile(
+                id: Guid.Parse("A3333333-3333-3333-3333-333333333339"),
+                userId: SubscriberUserId3, // dddddddd-dddd-dddd-dddd-dddddddddddd
+                name: "Ahmed's Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-2.png",
+                isLocked: true // Adult profile locked
+            ),
         };
     }
 }

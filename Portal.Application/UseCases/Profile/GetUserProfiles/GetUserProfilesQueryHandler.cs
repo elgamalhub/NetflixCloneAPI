@@ -38,8 +38,9 @@ public class GetUserProfilesQueryHandler
                 ProfileType = p.ProfileType.DisplayName,
           ProfileTypeId = p.ProfileTypeId,
                 IsActive = p.IsActive,
-          AvatarUrl = p.AvatarUrl
-            }).ToList();
+          AvatarUrl = p.AvatarUrl,
+          IsLocked = p.IsLocked
+  }).ToList();
 
             _logger.LogInformation(
           "Retrieved {Count} profiles for user {UserId}",

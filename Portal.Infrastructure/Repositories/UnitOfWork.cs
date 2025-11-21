@@ -27,6 +27,7 @@ public class UnitOfWork : IUnitOfWork
 
     // NEW: Payment-related repositories
     private IPaymentRepository? _paymentRepository;
+    private IPaymentLogRepository? _paymentLogRepository;
     private IPaymentTypeRepository? _paymentTypeRepository;
     private IPlanTypeRepository? _planTypeRepository;
     private IUserCardRepository? _userCardRepository;
@@ -35,7 +36,6 @@ public class UnitOfWork : IUnitOfWork
     private IUserRegistrationProgressRepository? _userRegistrationProgressRepository;
 
   // Generic repositories
-    public IRepository<Product> ProductRepository { get; }
     public IRepository<UserRole> UserRoleRepository { get; }
     public IRepository<Todo> TodoRepository { get; }
     public IRepository<Content> ContentRepository { get; }
@@ -49,7 +49,6 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<ProfileSavedContent> ProfileSavedContentRepository { get; }
 
     // Logger fields for generic repositories
-    private readonly ILogger<Repository<Product>> _productLogger;
     private readonly ILogger<Repository<UserRole>> _userRoleLogger;
     private readonly ILogger<Repository<RefreshToken>> _refreshTokenLogger;
     private readonly ILogger<Repository<Todo>> _todoLogger;
@@ -76,6 +75,7 @@ public class UnitOfWork : IUnitOfWork
     
     // NEW: Logger fields for payment repositories
     private readonly ILogger<PaymentRepository> _paymentLogger;
+    private readonly ILogger<PaymentLogRepository> _paymentLogLogger;
     private readonly ILogger<PaymentTypeRepository> _paymentTypeLogger;
     private readonly ILogger<PlanTypeRepository> _planTypeLogger;
     private readonly ILogger<UserCardRepository> _userCardLogger;
@@ -89,7 +89,6 @@ public class UnitOfWork : IUnitOfWork
         ILogger<UserRepository> userLogger,
         ILogger<ActivationTokenRepository> tokenLogger,
         ILogger<OtpRepository> otpLogger,
-        ILogger<Repository<Product>> productLogger,
         ILogger<Repository<UserRole>> userRoleLogger,
         ILogger<Repository<RefreshToken>> refreshTokenLogger,
         ILogger<Repository<Todo>> todoLogger,
@@ -109,6 +108,7 @@ public class UnitOfWork : IUnitOfWork
         ILogger<ProfileTypeRepository> profileTypeLogger,
         // NEW: Payment repository loggers
         ILogger<PaymentRepository> paymentLogger,
+        ILogger<PaymentLogRepository> paymentLogLogger,
         ILogger<PaymentTypeRepository> paymentTypeLogger,
         ILogger<PlanTypeRepository> planTypeLogger,
         ILogger<UserCardRepository> userCardLogger,
@@ -122,7 +122,6 @@ public class UnitOfWork : IUnitOfWork
         _userLogger = userLogger;
         _tokenLogger = tokenLogger;
         _otpLogger = otpLogger;
-        _productLogger = productLogger;
         _userRoleLogger = userRoleLogger;
         _refreshTokenLogger = refreshTokenLogger;
         _todoLogger = todoLogger;
@@ -144,6 +143,7 @@ public class UnitOfWork : IUnitOfWork
         
         // NEW: Initialize payment loggers
         _paymentLogger = paymentLogger;
+        _paymentLogLogger = paymentLogLogger;
         _paymentTypeLogger = paymentTypeLogger;
         _planTypeLogger = planTypeLogger;
         _userCardLogger = userCardLogger;
@@ -151,7 +151,6 @@ public class UnitOfWork : IUnitOfWork
         _walletPaymentLogger = walletPaymentLogger;
         _userRegistrationProgressLogger = userRegistrationProgressLogger;
 
-        ProductRepository = new Repository<Product>(_context, _productLogger);
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
         ContentRepository = new Repository<Content>(_context, _contentLogger);
@@ -195,6 +194,9 @@ public class UnitOfWork : IUnitOfWork
     // NEW: Payment repository properties
     public IPaymentRepository PaymentRepository =>
         _paymentRepository ??= new PaymentRepository(_context, _paymentLogger);
+
+    public IPaymentLogRepository PaymentLogRepository =>
+        _paymentLogRepository ??= new PaymentLogRepository(_context, _paymentLogLogger);
 
     public IPaymentTypeRepository PaymentTypeRepository =>
         _paymentTypeRepository ??= new PaymentTypeRepository(_context, _paymentTypeLogger);

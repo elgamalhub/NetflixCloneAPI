@@ -9,6 +9,7 @@ public static class UserCardSeeder
     // Use the same IDs from SeedData.cs - subscribers who paid with card
     private static readonly Guid SubscriberUser2Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"); // ahmedtalaat20011@gmail.com
     private static readonly Guid SubscriberUser3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"); // ahmed.elgamal.dev22@gmail.com
+    private static readonly Guid SubscriberUser4Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff"); // azmyahmedbasuony@outlook.com
 
     public static async Task SeedAsync(AppDbContext context)
     {
@@ -84,7 +85,29 @@ public static class UserCardSeeder
     State = "Cairo Governorate",
        ZipCode = "11511",
        Country = "Egypt"
-     }
+     },
+  //////////////////azmy
+    new UserCard
+   {
+       Id = Guid.NewGuid(),
+      UserId = SubscriberUser4Id,
+      CardHolderName = "Azmy Ahmed",
+     Last4Digits = "1234",
+      Brand = "American Express",
+         ExpiryMonth = 3,
+        ExpiryYear = 2025,
+   Token = $"tok_amex_{Guid.NewGuid():N}",
+  PaymentGateway = "Stripe",
+   IsDefault = false,
+      IsActive = true,
+      CreatedAt = now.AddDays(-10),
+ BillingAddressLine1 = "123 Tahrir Street",
+     City = "Cairo",
+    State = "Cairo Governorate",
+       ZipCode = "11511",
+       Country = "Egypt"
+     },
+
  };
 
         await context.UserCards.AddRangeAsync(cards);

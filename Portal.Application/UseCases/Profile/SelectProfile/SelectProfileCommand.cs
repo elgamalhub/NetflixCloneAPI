@@ -7,4 +7,5 @@ public class SelectProfileCommand : IRequest<ApiResponse<SelectProfileResponseDt
 {
  public Guid UserId { get; set; }
     public Guid ProfileId { get; set; }
+    public string? OtpCode { get; set; } // Optional OTP for locked profiles
 }

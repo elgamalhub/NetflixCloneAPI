@@ -10,7 +10,7 @@ public static class UserSubscriptionSeeder
     private static readonly Guid SubscriberUser1Id = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"); // ahmedrooshdi@gmail.com
     private static readonly Guid SubscriberUser2Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd"); // ahmedtalaat20011@gmail.com
     private static readonly Guid SubscriberUser3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"); // ahmed.elgamal.dev22@gmail.com
-
+    private static readonly Guid SubscriberUser4Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff"); // azmyahmedbasuony@outlook.com
     public static async Task SeedAsync(AppDbContext context)
     {
         // Check if subscriptions already exist
@@ -106,12 +106,12 @@ public static class UserSubscriptionSeeder
                 }
             ),
 
-            // User 3: ahmed.elgamal.dev22@gmail.com - Premium plan with Card payment
+            // User 4: azmyahmedbasuony@outlook.com - Premium plan with Card payment
             (
                 new UserSubscription
                 {
                     Id = Guid.NewGuid(),
-                    UserId = SubscriberUser3Id,
+                    UserId = SubscriberUser4Id,
                     SubscriptionPlanId = premiumPlan.Id,
                     StartDate = now.AddDays(-7),
                     EndDate = now.AddDays(23),
@@ -122,7 +122,7 @@ public static class UserSubscriptionSeeder
                 new Payment
                 {
                     Id = Guid.NewGuid(),
-                    UserId = SubscriberUser3Id,
+                    UserId = SubscriberUser4Id,
                     PaymentTypeId = cardPaymentType.Id,
                     UserCardId = null, // Will be linked after card seeder runs
                     SubscriptionPlanId = premiumPlan.Id,
@@ -136,7 +136,37 @@ public static class UserSubscriptionSeeder
                     CreatedAt = now.AddDays(-7),
                     CompletedAt = now.AddDays(-7)
                 }
-            )
+            ),
+              (
+                new UserSubscription
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = SubscriberUser4Id,
+                    SubscriptionPlanId = basicPlan.Id,
+                    StartDate = now.AddDays(-30),
+                    EndDate = now.AddDays(30),
+                    IsActive = true,
+                    Status = "Active",
+                    CreatedAt = now.AddDays(-30)
+                },
+                new Payment
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = SubscriberUser4Id,
+                    PaymentTypeId = cashPaymentType.Id,
+                    UserCardId = null,
+                    SubscriptionPlanId = basicPlan.Id,
+                    OfferId = null,
+                    TotalPrice = basicPlan.MonthlyPrice,
+                    Currency = "EGP",
+                    Status = "Completed",
+                    TransactionId = $"CASH-{Guid.NewGuid()}",
+                    PaymentMethod = "Cash",
+                    CreatedAt = now.AddDays(-30),
+                    CompletedAt = now.AddDays(-30)
+                }
+            ),
+
         };
 
         // Add subscriptions
@@ -149,6 +179,7 @@ public static class UserSubscriptionSeeder
         var user1 = await context.Users.FindAsync(SubscriberUser1Id);
         var user2 = await context.Users.FindAsync(SubscriberUser2Id);
         var user3 = await context.Users.FindAsync(SubscriberUser3Id);
+        var user4 = await context.Users.FindAsync(SubscriberUser4Id);
 
         if (user1 != null)
         {
@@ -169,6 +200,12 @@ public static class UserSubscriptionSeeder
             user3.CurrentSubscriptionPlanId = premiumPlan.Id;
             user3.HasCompletedOnboarding = true;
             user3.HasCompletedPayment = true; // Mark payment as completed
+        }
+        if (user4 != null)
+        {
+            user4.CurrentSubscriptionPlanId = premiumPlan.Id;
+            user4.HasCompletedOnboarding = true;
+            user4.HasCompletedPayment = true; // Mark payment as completed
         }
 
         await context.SaveChangesAsync();

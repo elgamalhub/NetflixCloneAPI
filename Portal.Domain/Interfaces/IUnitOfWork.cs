@@ -20,6 +20,7 @@ public interface IUnitOfWork : IDisposable
     
     // NEW: Payment and Plan repositories
     IPaymentRepository PaymentRepository { get; }
+    IPaymentLogRepository PaymentLogRepository { get; }
     IPaymentTypeRepository PaymentTypeRepository { get; }
     IPlanTypeRepository PlanTypeRepository { get; }
     IUserCardRepository UserCardRepository { get; }
@@ -31,7 +32,6 @@ public interface IUnitOfWork : IDisposable
     // Generic repositories (for entities without custom repos)
     IRepository<Todo> TodoRepository { get; }
     IRepository<Episode> EpisodeRepository { get; }
-    IRepository<Product> ProductRepository { get; }
     IRepository<Content> ContentRepository { get; }
     IRepository<UserRole> UserRoleRepository { get; }
     IRepository<Category> CategoryRepository { get; }

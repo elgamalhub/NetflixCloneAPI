@@ -31,6 +31,7 @@ public static class ProfileSeeder
                 DisplayName = "Adult",
                 Description = "Profile for adult users with access to all content",
                 IsActive = true,
+
                 CreatedAt = DateTime.UtcNow
             },
             new ProfileType
@@ -74,14 +75,16 @@ public static class ProfileSeeder
                 userId: subscribedUser.Id,
                 name: "Main Profile",
                 profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-1.png"
+                avatarUrl: "/avatars/adult-1.png",
+                isLocked:true
             ),
             new Profile(
                 id: Guid.NewGuid(),
                 userId: subscribedUser.Id,
                 name: "Kids",
                 profileTypeId: KidProfileTypeId,
-                avatarUrl: "/avatars/kid-1.png"
+                avatarUrl: "/avatars/kid-1.png",
+                isLocked:false
             )
         };
 
