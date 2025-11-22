@@ -69,6 +69,13 @@ public static class SeedData
 
         // Seed Profiles
         modelBuilder.Entity<Profile>().HasData(GetProfiles());
+        // Seed DataUsageLookup
+        modelBuilder.Entity<DataUsageLookup>().HasData(new[] {
+            new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Name = "Auto" },
+            new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000002"), Name = "Low" },
+            new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000003"), Name = "Medium" },
+            new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000004"), Name = "High" }
+        });
     }
 
     private static List<Role> GetRoles()

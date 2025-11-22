@@ -16,6 +16,8 @@ using Portal.Application.UseCases.Profile.UpdateLanguages;
 using Portal.Application.UseCases.Profile.GetProfileById;
 using Portal.Application.UseCases.Profile.DeleteProfile;
 using Portal.Application.UseCases.Profile.TransferProfileToExistingAccount;
+using Portal.Application.UseCases.Profile.LogProfileActivity;
+using Portal.Application.UseCases.Profile.GetProfileActivity;
 
 namespace Portal.WebApi.Controllers;
 
@@ -255,5 +257,42 @@ public class ProfileController : ControllerBase
             DisplayLanguage = profile?.DisplayLanguage,
             AudioLanguage = profile?.AudioLanguage
         });
+    }
+
+    /// <summary>
+    /// Log profile activity (content view)
+    /// </summary>
+    [HttpPost("log-activity")]
+    public async Task<IActionResult> LogActivity([FromBody] LogProfileActivityDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new LogProfileActivityCommand
+        {
+            UserId = userId,
+            ProfileId = dto.ProfileId,
+            ContentId = dto.ContentId
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Get profile activity (content views)
+    /// </summary>
+    [HttpGet("activity/{profileId}")]
+    public async Task<IActionResult> GetProfileActivity(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var query = new GetProfileActivityQuery
+        {
+            UserId = userId,
+            ProfileId = profileId
+        };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
     }
 }

@@ -42,6 +42,9 @@ public interface IUnitOfWork : IDisposable
     IRepository<Emotion> EmotionRepository { get; }
     IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
     IRepository<ProfileSavedContent> ProfileSavedContentRepository { get; }
+    IRepository<ProfileActivity> ProfileActivityRepository { get; }
+    IRepository<SubtitleAppearance> SubtitleAppearanceRepository { get; }
+    IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
 
     // Transaction and save methods
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
