@@ -31,6 +31,10 @@ public static class DependencyInjection
   services.AddScoped<IJwtService, JwtService>();
         services.AddScoped<IPasswordHasher, PasswordHasherService>();
  services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<IStripeService, StripeService>();
+        
+        // Configure Stripe Settings
+        services.Configure<StripeSettings>(configuration.GetSection("Stripe"));
 
         return services;
     }

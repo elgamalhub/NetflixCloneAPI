@@ -35,7 +35,9 @@ namespace Application.Common.Interfaces
             string password,
             string? ipAddress = null,
             string? userAgent = null,
-            CancellationToken cancellationToken = default);
+            CancellationToken cancellationToken = default,
+            bool isAdminLogin = false // new flag for admin login
+        );
 
         Task<ApiResponse<string>> RequestOtpAsync(
             string email,

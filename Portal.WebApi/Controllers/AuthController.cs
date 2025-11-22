@@ -78,6 +78,7 @@ public class AuthController : ControllerBase
     /// </summary>
     [HttpGet("verify-activation")]
     [ProducesResponseType(typeof(ApiResponse<VerifyActivationResponseDto>), 200)]
+
     public async Task<IActionResult> VerifyActivation([FromQuery] string token)
     {
         var result = await _mediator.Send(new VerifyActivationCommand(token));
@@ -546,6 +547,28 @@ SubscriptionPlanId = request.SubscriptionPlanId,
             ZipCode = request.ZipCode,
             Country = request.Country
         };
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Login as admin (no payment or subscription checks)
+    /// </summary>
+    [HttpPost("login/admin")]
+    [ProducesResponseType(typeof(ApiResponse<LoginResponseDto>), 200)]
+    public async Task<IActionResult> AdminLogin(
+        [FromBody] LoginWithPasswordDto request,
+        CancellationToken cancellationToken)
+    {
+        // Capture IP and UserAgent from HTTP context
+        var command = new LoginWithPasswordCommand(
+            request.Email,
+            request.Password,
+            HttpContext.Connection.RemoteIpAddress?.ToString(),
+            Request.Headers["User-Agent"].ToString(),
+            true // isAdminLogin
+        );
 
         var result = await _mediator.Send(command, cancellationToken);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
