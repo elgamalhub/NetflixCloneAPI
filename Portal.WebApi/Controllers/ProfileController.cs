@@ -10,6 +10,11 @@ using Portal.Application.UseCases.Profile.VerifyProfileOtp;
 using Portal.Shared.DTOs;
 using Portal.Application.UseCases.Profile.TransferProfile;
 using Portal.Application.Commands.Profile.TransferProfile;
+using Portal.Application.UseCases.Profile.UpdateProfile;
+using Portal.Application.UseCases.Profile.LockProfile;
+using Portal.Application.UseCases.Profile.UpdateLanguages;
+using Portal.Application.UseCases.Profile.GetProfileById;
+using Portal.Application.UseCases.Profile.DeleteProfile;
 
 namespace Portal.WebApi.Controllers;
 
@@ -123,5 +128,93 @@ public class ProfileController : ControllerBase
 
         // Fallback
         return BadRequest(result);
+    }
+
+    /// <summary>
+    /// Update profile name, email, and game handler
+    /// </summary>
+    [HttpPut("update-profile/{profileId}")]
+    public async Task<IActionResult> UpdateProfile(Guid profileId, [FromBody] UpdateProfileDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new UpdateProfileCommand
+        {
+            UserId = userId,
+            ProfileId = profileId,
+            Name = dto.Name,
+            Email = dto.Email,
+            GameHandler = dto.GameHandler
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Lock or unlock a profile
+    /// </summary>
+    [HttpPut("lock-profile/{profileId}")]
+    public async Task<IActionResult> LockProfile(Guid profileId, [FromBody] LockProfileDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new LockProfileCommand
+        {
+            UserId = userId,
+            ProfileId = profileId,
+            IsLocked = dto.IsLocked
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Update display and audio language for a profile
+    /// </summary>
+    [HttpPut("update-languages/{profileId}")]
+    public async Task<IActionResult> UpdateLanguages(Guid profileId, [FromBody] UpdateLanguagesDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new UpdateLanguagesCommand
+        {
+            UserId = userId,
+            ProfileId = profileId,
+            DisplayLanguage = dto.DisplayLanguage,
+            AudioLanguage = dto.AudioLanguage
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Get all details for a profile by profileId (only if owned by authenticated user)
+    /// </summary>
+    [HttpGet("GetProfileById/{profileId}")]
+    public async Task<IActionResult> GetProfileById(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Delete a profile by profileId (only if owned by authenticated user)
+    /// </summary>
+    [HttpDelete("delete-profile/{profileId}")]
+    public async Task<IActionResult> DeleteProfile(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new DeleteProfileCommand { UserId = userId, ProfileId = profileId };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
     }
 }

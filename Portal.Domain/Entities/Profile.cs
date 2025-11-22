@@ -19,6 +19,11 @@ public class Profile
     public DateTime? ModifiedAt { get; private set; }
     public bool IsLocked { get; private set; } = false; // New column
     public string? Email { get; private set; } // New column for locked profile OTP
+    public string? GameHandler { get; private set; } // NEW: Unique game handler
+
+    // NEW: Display and Audio language columns (comma-separated IDs)
+    public string? DisplayLanguage { get; private set; }
+    public string? AudioLanguage { get; private set; }
 
     // Private constructor for EF Core
     private Profile() { }
@@ -99,6 +104,22 @@ if (string.IsNullOrWhiteSpace(name))
         UserId = newUserId;
         ModifiedAt = DateTime.UtcNow;
     }
+    public void UpdateLanguages(string? displayLanguage, string? audioLanguage)
+ {
+ DisplayLanguage = displayLanguage;
+ AudioLanguage = audioLanguage;
+ ModifiedAt = DateTime.UtcNow;
+ }
+ public void UpdateProfile(string name, string email, string? gameHandler)
+ {
+ if (!string.IsNullOrWhiteSpace(name))
+ Name = name;
+ if (!string.IsNullOrWhiteSpace(email))
+ Email = email;
+ if (!string.IsNullOrWhiteSpace(gameHandler))
+ GameHandler = gameHandler;
+ ModifiedAt = DateTime.UtcNow;
+ }
 }
 
 
