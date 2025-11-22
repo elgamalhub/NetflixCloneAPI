@@ -54,12 +54,12 @@ namespace Portal.WebApi.Controllers
         /// filter content based on profile, content type, and categories with pagination
         [HttpGet("filtered")]
         public async Task<ActionResult<ApiResponse<GetFilteredContentResult>>> GetFilteredContent(
-    [FromQuery] Guid? profileId,
-    [FromQuery] Guid? contentTypeId,
-    [FromQuery] List<Guid>? categoryIds,
-    [FromQuery] int pageNumber = 1,
-    [FromQuery] int pageSize = 20,
-    CancellationToken cancellationToken = default)
+            [FromQuery] Guid? profileId,
+            [FromQuery] Guid? contentTypeId,
+            [FromQuery] List<Guid>? categoryIds,
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20,
+            CancellationToken cancellationToken = default)
         {
             // Validation
             if (pageNumber < 1)
@@ -117,8 +117,28 @@ namespace Portal.WebApi.Controllers
             return Ok(result);
         }
 
+        // -----------------------------------------
+        // GET: api/Content/TrendingByProfile
+        [HttpGet("TrendingByProfile")]
+        public async Task<IActionResult> GetTrendingContentByProfile(
+            [FromQuery] int top = 10,
+            [FromQuery] int? lastDays = 10,
+            [FromQuery] Guid? profileId = null,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new GetTrendingContentByProfileQuery
+            {
+                Top = top,
+                LastDays = lastDays,
+                ProfileId = profileId
+            };
 
-        
+            var result = await _mediator.Send(query, cancellationToken);
+            return Ok(result);
+        }
+
+
+
 
         // -----------------------------------------
         // GET: api/Content/ByCategory/{categoryId}
