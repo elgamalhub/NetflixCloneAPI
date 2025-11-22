@@ -8,4 +8,5 @@ public class ProfileDto
     public Guid ProfileTypeId { get; set; }
     public bool IsActive { get; set; }
     public string? AvatarUrl { get; set; }
+    public bool IsLocked { get; set; }
 }

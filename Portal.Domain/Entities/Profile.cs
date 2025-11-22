@@ -17,11 +17,13 @@ public class Profile
     public string? AvatarUrl { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public DateTime? ModifiedAt { get; private set; }
+    public bool IsLocked { get; private set; } = false; // New column
+    public string? Email { get; private set; } // New column for locked profile OTP
 
     // Private constructor for EF Core
     private Profile() { }
 
-  public Profile(Guid userId, string name, Guid profileTypeId, string? avatarUrl = null)
+  public Profile(Guid userId, string name, Guid profileTypeId, string? avatarUrl = null, bool isLocked = false, string? email = null)
     {
      if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Profile name cannot be empty.", nameof(name));
@@ -33,10 +35,12 @@ public class Profile
         AvatarUrl = avatarUrl;
       IsActive = true;
         CreatedAt = DateTime.UtcNow;
+      IsLocked = isLocked;
+      Email = email;
     }
 
     // For seed data with specific ID
-    public Profile(Guid id, Guid userId, string name, Guid profileTypeId, string? avatarUrl = null)
+    public Profile(Guid id, Guid userId, string name, Guid profileTypeId, string? avatarUrl = null, bool isLocked = false, string? email = null)
     {
         Id = id;
    UserId = userId;
@@ -45,6 +49,8 @@ public class Profile
         AvatarUrl = avatarUrl;
     IsActive = true;
      CreatedAt = DateTime.UtcNow;
+     IsLocked = isLocked; // <-- FIXED: assign isLocked
+     Email = email;
     }
 
   public void UpdateName(string name)
@@ -73,4 +79,27 @@ if (string.IsNullOrWhiteSpace(name))
         IsActive = false;
         ModifiedAt = DateTime.UtcNow;
   }
+
+    public void Lock()
+    {
+        IsLocked = true;
+        ModifiedAt = DateTime.UtcNow;
+    }
+
+    public void Unlock()
+    {
+        IsLocked = false;
+        ModifiedAt = DateTime.UtcNow;
+    }
+    public void TransferTo(Guid newUserId)
+    {
+        if (newUserId == Guid.Empty)
+            throw new ArgumentException("newUserId must be a valid GUID", nameof(newUserId));
+
+        UserId = newUserId;
+        ModifiedAt = DateTime.UtcNow;
+    }
 }
+
+
+

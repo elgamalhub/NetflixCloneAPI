@@ -13,6 +13,7 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
         string Email,
         string Password,
         string? IpAddress,
-        string? UserAgent)
-    : IRequest<ApiResponse<LoginResponseDto>>;
+        string? UserAgent,
+        bool IsAdminLogin = false // default false for normal login
+    ) : IRequest<ApiResponse<LoginResponseDto>>;
 }

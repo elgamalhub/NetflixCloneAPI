@@ -18,7 +18,6 @@ public partial class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfiguration(new ProductConfiguration());
         modelBuilder.ApplyConfiguration(new UserConfiguration());
         modelBuilder.ApplyConfiguration(new RoleConfiguration());
         modelBuilder.ApplyConfiguration(new UserRoleConfiguration());
@@ -37,6 +36,7 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new UserSubscriptionConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileTypeConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileConfiguration());
+        modelBuilder.ApplyConfiguration(new PaymentLogConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
     }
 }
