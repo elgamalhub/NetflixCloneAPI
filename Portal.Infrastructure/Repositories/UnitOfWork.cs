@@ -51,6 +51,7 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<ProfileActivity> ProfileActivityRepository { get; }
     public IRepository<SubtitleAppearance> SubtitleAppearanceRepository { get; }
     public IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
+    public IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
 
     // Logger fields for generic repositories
     private readonly ILogger<Repository<UserRole>> _userRoleLogger;
@@ -113,6 +114,7 @@ public class UnitOfWork : IUnitOfWork
         ILogger<Repository<ProfileActivity>> profileActivityLogger,
         ILogger<Repository<SubtitleAppearance>> subtitleAppearanceLogger,
         ILogger<Repository<PlaybackSetting>> playbackSettingLogger,
+        ILogger<Repository<DataUsageLookup>> dataUsageLookupLogger,
         ILogger<RefreshTokenRepository> customRefreshTokenLogger,
         ILogger<SubscriptionPlanRepository> subscriptionPlanLogger,
         ILogger<UserSubscriptionRepository> userSubscriptionLogger,
@@ -181,6 +183,7 @@ public class UnitOfWork : IUnitOfWork
         ProfileActivityRepository = new Repository<ProfileActivity>(_context, _profileActivityLogger);
         SubtitleAppearanceRepository = new Repository<SubtitleAppearance>(_context, _subtitleAppearanceLogger);
         PlaybackSettingRepository = new Repository<PlaybackSetting>(_context, _playbackSettingLogger);
+        DataUsageLookupRepository = new Repository<DataUsageLookup>(_context, dataUsageLookupLogger);
     }
 
     public IUserRepository UserRepository

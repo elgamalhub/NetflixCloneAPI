@@ -45,6 +45,7 @@ public interface IUnitOfWork : IDisposable
     IRepository<ProfileActivity> ProfileActivityRepository { get; }
     IRepository<SubtitleAppearance> SubtitleAppearanceRepository { get; }
     IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
+    IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
 
     // Transaction and save methods
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
