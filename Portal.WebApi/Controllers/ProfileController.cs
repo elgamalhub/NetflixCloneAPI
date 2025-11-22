@@ -15,6 +15,7 @@ using Portal.Application.UseCases.Profile.LockProfile;
 using Portal.Application.UseCases.Profile.UpdateLanguages;
 using Portal.Application.UseCases.Profile.GetProfileById;
 using Portal.Application.UseCases.Profile.DeleteProfile;
+using Portal.Application.UseCases.Profile.TransferProfileToExistingAccount;
 
 namespace Portal.WebApi.Controllers;
 
@@ -131,6 +132,26 @@ public class ProfileController : ControllerBase
     }
 
     /// <summary>
+    /// Transfer a profile to an existing account by email and password
+    /// </summary>
+    [HttpPost("transfer-profile-existing-account")]
+    public async Task<IActionResult> TransferProfileToExistingAccount([FromBody] TransferProfileToExistingAccountDto dto)
+    {
+        var userId = User.GetUserIdOrThrow(); // The user initiating the transfer
+        var command = new TransferProfileToExistingAccountCommand
+        {
+            SourceUserId = userId,
+            TargetEmail = dto.Email,
+            TargetPassword = dto.Password,
+            ProfileId = dto.ProfileId
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Update profile name, email, and game handler
     /// </summary>
     [HttpPut("update-profile/{profileId}")]
@@ -216,5 +237,23 @@ public class ProfileController : ControllerBase
         if (!result.IsSuccess)
             return BadRequest(result);
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Get display and audio language for a profile by profileId (only if owned by authenticated user)
+    /// </summary>
+    [HttpGet("get-languages/{profileId}")]
+    public async Task<IActionResult> GetLanguages(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        var profile = result.Value;
+        return Ok(new {
+            DisplayLanguage = profile?.DisplayLanguage,
+            AudioLanguage = profile?.AudioLanguage
+        });
     }
 }

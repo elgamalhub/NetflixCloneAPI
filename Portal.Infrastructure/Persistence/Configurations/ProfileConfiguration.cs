@@ -43,6 +43,10 @@ public class ProfileConfiguration : IEntityTypeConfiguration<Profile>
          .IsUnicode(false)
          .IsRequired(false);
 
+        builder.Property(p => p.IsPrimary)
+         .IsRequired()
+         .HasDefaultValue(false);
+
         // Relationship: Profile -> User (Many-to-One)
         builder
   .HasOne(p => p.User)
