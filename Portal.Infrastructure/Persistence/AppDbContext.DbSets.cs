@@ -46,4 +46,5 @@ public partial class AppDbContext : DbContext
     public DbSet<SubtitleAppearance> SubtitleAppearances { get; set; }
     public DbSet<PlaybackSetting> PlaybackSettings { get; set; }
     public DbSet<DataUsageLookup> DataUsageLookups { get; set; }
+    public DbSet<ProfileParentControl> ProfileParentControls { get; set; }
 }

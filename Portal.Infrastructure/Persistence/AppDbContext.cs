@@ -37,6 +37,7 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ProfileTypeConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileConfiguration());
         modelBuilder.ApplyConfiguration(new PaymentLogConfiguration());
+        modelBuilder.ApplyConfiguration(new ProfileParentControlConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
     }
 }

@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Portal.API.Extensions;
 using Portal.Application.Commands.Profile.CopyProfile;
 using Portal.Application.Commands.Profile.TransferProfile;
@@ -21,6 +22,9 @@ using Portal.Application.UseCases.Profile.DeleteProfile;
 using Portal.Application.UseCases.Profile.TransferProfileToExistingAccount;
 using Portal.Application.UseCases.Profile.LogProfileActivity;
 using Portal.Application.UseCases.Profile.GetProfileActivity;
+using Portal.Infrastructure.Data;
+using Portal.Infrastructure.Persistence;
+using Portal.Domain.Entities;
 
 namespace Portal.WebApi.Controllers;
 
@@ -31,11 +35,13 @@ public class ProfileController : ControllerBase
 {
     private readonly IMediator _mediator;
     private readonly ILogger<ProfileController> _logger;
+    private readonly AppDbContext _dbContext;
 
-    public ProfileController(IMediator mediator, ILogger<ProfileController> logger)
+    public ProfileController(IMediator mediator, ILogger<ProfileController> logger, AppDbContext dbContext)
     {
         _mediator = mediator;
         _logger = logger;
+        _dbContext = dbContext;
     }
 
     /// <summary>
@@ -362,9 +368,10 @@ public class ProfileController : ControllerBase
             return StatusCode(500, ApiResponse<CopyProfileResponseDto>.Failure("SERVER_ERROR", "An error occurred while copying the profile."));
         }
 
-    /// <summary>
-    /// Verify PIN code for locked profile
-    /// </summary>
+        /// <summary>
+        /// Verify PIN code for locked profile
+        /// </summary>
+    }
     [HttpPost("verify-pin")]
     public async Task<IActionResult> VerifyProfilePin([FromBody] VerifyProfilePinDto dto)
     {
@@ -377,5 +384,59 @@ public class ProfileController : ControllerBase
         if (!result.IsSuccess)
             return BadRequest(result);
         return Ok(result);
+    }
+
+    [HttpPost("parent-control")]
+    public async Task<IActionResult> CreateParentControl([FromBody] ProfileParentControlDto dto)
+    {
+        var entity = new ProfileParentControl
+        {
+            Id = Guid.NewGuid(),
+            ProfileId = dto.ProfileId,
+            ChosenProfileId = dto.ChosenProfileId,
+            AgeRate = dto.AgeRate,
+            Restriction = dto.Restriction,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+        _dbContext.ProfileParentControls.Add(entity);
+        await _dbContext.SaveChangesAsync();
+        return Ok(entity);
+    }
+
+    [HttpPut("parent-control")]
+    public async Task<IActionResult> UpdateParentControl([FromBody] ProfileParentControlDto dto)
+    {
+        var entity = await _dbContext.ProfileParentControls
+            .FirstOrDefaultAsync(x => x.ProfileId == dto.ProfileId && x.ChosenProfileId == dto.ChosenProfileId);
+        if (entity == null)
+            return NotFound();
+        entity.AgeRate = dto.AgeRate;
+        entity.Restriction = dto.Restriction;
+        entity.UpdatedAt = DateTime.UtcNow;
+        await _dbContext.SaveChangesAsync();
+        return Ok(entity);
+    }
+
+    [HttpDelete("parent-control")]
+    public async Task<IActionResult> DeleteParentControl([FromQuery] Guid profileId, [FromQuery] Guid chosenProfileId)
+    {
+        var entity = await _dbContext.ProfileParentControls
+            .FirstOrDefaultAsync(x => x.ProfileId == profileId && x.ChosenProfileId == chosenProfileId);
+        if (entity == null)
+            return NotFound();
+        _dbContext.ProfileParentControls.Remove(entity);
+        await _dbContext.SaveChangesAsync();
+        return Ok();
+    }
+
+    [HttpGet("parent-control")]
+    public async Task<IActionResult> GetParentControl([FromQuery] Guid profileId, [FromQuery] Guid chosenProfileId)
+    {
+        var entity = await _dbContext.ProfileParentControls
+            .FirstOrDefaultAsync(x => x.ProfileId == profileId && x.ChosenProfileId == chosenProfileId);
+        if (entity == null)
+            return NotFound();
+        return Ok(entity);
     }
 }
