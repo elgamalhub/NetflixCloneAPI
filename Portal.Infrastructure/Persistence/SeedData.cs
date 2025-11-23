@@ -255,104 +255,65 @@ public static class SeedData
     {
         var createdAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
-        // Create profiles for first subscriber user (bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb)
-        return new List<Profile>
+        // List of subscriber user IDs and their profile GUIDs
+        var subscriberProfiles = new[]
         {
-            new Profile(
-                id: Guid.Parse("A1111111-1111-1111-1111-111111111111"),
-                userId: SubscriberUserId,
-                name: "Main Profile",
-                profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-1.png",
-                isLocked: true,
-                email: "ahmedrooshdi@gmail.com"
-            ) { IsPrimary = true, PinCode = "123456" },
-              new Profile(
-                id: Guid.Parse("A1111111-1111-1111-1111-111111111112"),
-                userId: SubscriberUserId,
-                name: "Secondary Profile",
-                profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-1.png",
-                isLocked: false,
-                email: null
-            ),
-            new Profile(
-                id: Guid.Parse("A2222222-2222-2222-2222-222222222222"),
-                userId: SubscriberUserId,
-                name: "Kids",
-                profileTypeId: KidProfileTypeId,
-                avatarUrl: "/avatars/kid-1.png",
-                isLocked: false,
-                email: null
-            ),
-               new Profile(
-                id: Guid.Parse("A2222222-2222-2222-2222-222222222223"),
-                userId: SubscriberUserId,
-                name: "Kids2",
-                profileTypeId: KidProfileTypeId,
-                avatarUrl: "/avatars/kid-1.png",
-                isLocked: true,
-                email: "ahmedrooshdi@gmail.com"
-            ),
-            // Profiles for second subscriber (dddddddd-dddd-dddd-dddd-dddddddddddd)
-            new Profile(
-                id: Guid.Parse("A3333333-3333-3333-3333-333333333333"),
-                userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
-                name: "Ahmed's Profile",
-                profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-2.png",
-                isLocked: true // Adult profile locked
-            ) { IsPrimary = true, PinCode = "123456" },
-            new Profile(
-                id: Guid.Parse("A4444444-4444-4444-4444-444444444444"),
-                userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
-                name: "Kids Corner",
-                profileTypeId: KidProfileTypeId,
-                avatarUrl: "/avatars/kid-2.png",
-                isLocked: false
-            ),
-            ///////////////////////////////azmy
-            new Profile(
-                id: Guid.Parse("A5555555-5555-5555-5555-555555555555"),
-                userId: SubscriberUserId3, // ffffffffffff-ffff-ffff-ffff-ffffffffffff
-                name: "Main Profile",
-                profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-1.png",
-                isLocked: true
-            ) { IsPrimary = true, PinCode = "123456" },
-              new Profile(
-                id: Guid.Parse("A5555555-5555-5555-5555-555555555556"),
-                userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
-                name: "Secondary Profile",
-                profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-1.png",
-                isLocked: false
-            ),
-            new Profile(
-                id: Guid.Parse("A5555555-5555-5555-5555-555555555557"),
-                userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
-                name: "Kids",
-                profileTypeId: KidProfileTypeId,
-                avatarUrl: "/avatars/kid-1.png",
-                isLocked: false
-            ),
-               new Profile(
-                id: Guid.Parse("A2222222-2222-2222-2222-222222222227"),
-                userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
-                name: "Kids2",
-                profileTypeId: KidProfileTypeId,
-                avatarUrl: "/avatars/kid-1.png",
-                isLocked: true
-            ),
-            // Profiles for second subscriber (dddddddd-dddd-dddd-dddd-dddddddddddd)
-            new Profile(
-                id: Guid.Parse("A3333333-3333-3333-3333-333333333339"),
-                userId: SubscriberUserId3, // dddddddd-dddd-dddd-dddd-dddddddddddd
-                name: "Ahmed's Profile",
-                profileTypeId: AdultProfileTypeId,
-                avatarUrl: "/avatars/adult-2.png",
-                isLocked: true
-            ) { IsPrimary = true, PinCode = "123456" },
+            new {
+                UserId = SubscriberUserId,
+                AdultLockedId = Guid.Parse("A1111111-1111-1111-1111-111111111111"),
+                AdultUnlockedId = Guid.Parse("A1111111-1111-1111-1111-111111111112"),
+                KidId = Guid.Parse("A2222222-2222-2222-2222-222222222222")
+            },
+            new {
+                UserId = SubscriberUserId1,
+                AdultLockedId = Guid.Parse("A3333333-3333-3333-3333-333333333333"),
+                AdultUnlockedId = Guid.Parse("A3333333-3333-3333-3333-333333333334"),
+                KidId = Guid.Parse("A4444444-4444-4444-4444-444444444444")
+            },
+            new {
+                UserId = SubscriberUserId3,
+                AdultLockedId = Guid.Parse("A5555555-5555-5555-5555-555555555555"),
+                AdultUnlockedId = Guid.Parse("A5555555-5555-5555-5555-555555555556"),
+                KidId = Guid.Parse("A5555555-5555-5555-5555-555555555557")
+            }
         };
+
+        var profiles = new List<Profile>();
+        foreach (var sp in subscriberProfiles)
+        {
+            // 1. Adult profile, locked, with pincode
+            profiles.Add(new Profile(
+                id: sp.AdultLockedId,
+                userId: sp.UserId,
+                name: "Adult Profile",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-1.png",
+                isLocked: true,
+                email: null
+            ) { IsPrimary = true, PinCode = "123456" });
+
+            // 2. Adult profile, unlocked
+            profiles.Add(new Profile(
+                id: sp.AdultUnlockedId,
+                userId: sp.UserId,
+                name: "Adult Profile 2",
+                profileTypeId: AdultProfileTypeId,
+                avatarUrl: "/avatars/adult-2.png",
+                isLocked: false,
+                email: null
+            ));
+
+            // 3. Kid profile, unlocked
+            profiles.Add(new Profile(
+                id: sp.KidId,
+                userId: sp.UserId,
+                name: "Kid Profile",
+                profileTypeId: KidProfileTypeId,
+                avatarUrl: "/avatars/kid-1.png",
+                isLocked: false,
+                email: null
+            ));
+        }
+        return profiles;
     }
 }
