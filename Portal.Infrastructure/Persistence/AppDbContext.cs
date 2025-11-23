@@ -40,5 +40,17 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new PaymentLogConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileParentControlConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
+
+        // Add precision for decimal properties to avoid EF Core warnings
+        modelBuilder.Entity<Offer>(entity =>
+        {
+            entity.Property(e => e.DiscountAmount).HasPrecision(18,2);
+            entity.Property(e => e.DiscountPercentage).HasPrecision(18,2);
+            entity.Property(e => e.MinimumPurchaseAmount).HasPrecision(18,2);
+        });
+        modelBuilder.Entity<Payment>(entity =>
+        {
+            entity.Property(e => e.TotalPrice).HasPrecision(18,2);
+        });
     }
 }
