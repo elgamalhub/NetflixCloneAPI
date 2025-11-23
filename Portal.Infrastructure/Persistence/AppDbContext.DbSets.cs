@@ -42,4 +42,8 @@ public partial class AppDbContext : DbContext
     // Profile system
     public DbSet<ProfileType> ProfileTypes { get; set; }
     public DbSet<Profile> Profiles { get; set; }
+    public DbSet<ProfileActivity> ProfileActivities { get; set; }
+    public DbSet<SubtitleAppearance> SubtitleAppearances { get; set; }
+    public DbSet<PlaybackSetting> PlaybackSettings { get; set; }
+    public DbSet<DataUsageLookup> DataUsageLookups { get; set; }
 }

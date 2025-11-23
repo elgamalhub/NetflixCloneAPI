@@ -11,6 +11,16 @@ using Portal.Application.UseCases.Profile.SelectProfile;
 using Portal.Application.UseCases.Profile.TransferProfile;
 using Portal.Application.UseCases.Profile.VerifyProfileOtp;
 using Portal.Shared.DTOs;
+using Portal.Application.UseCases.Profile.TransferProfile;
+using Portal.Application.Commands.Profile.TransferProfile;
+using Portal.Application.UseCases.Profile.UpdateProfile;
+using Portal.Application.UseCases.Profile.LockProfile;
+using Portal.Application.UseCases.Profile.UpdateLanguages;
+using Portal.Application.UseCases.Profile.GetProfileById;
+using Portal.Application.UseCases.Profile.DeleteProfile;
+using Portal.Application.UseCases.Profile.TransferProfileToExistingAccount;
+using Portal.Application.UseCases.Profile.LogProfileActivity;
+using Portal.Application.UseCases.Profile.GetProfileActivity;
 
 namespace Portal.WebApi.Controllers;
 
@@ -124,6 +134,169 @@ public class ProfileController : ControllerBase
 
         // Fallback
         return BadRequest(result);
+    }
+
+    /// <summary>
+    /// Transfer a profile to an existing account by email and password
+    /// </summary>
+    [HttpPost("transfer-profile-existing-account")]
+    public async Task<IActionResult> TransferProfileToExistingAccount([FromBody] TransferProfileToExistingAccountDto dto)
+    {
+        var userId = User.GetUserIdOrThrow(); // The user initiating the transfer
+        var command = new TransferProfileToExistingAccountCommand
+        {
+            SourceUserId = userId,
+            TargetEmail = dto.Email,
+            TargetPassword = dto.Password,
+            ProfileId = dto.ProfileId
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Update profile name, email, and game handler
+    /// </summary>
+    [HttpPut("update-profile/{profileId}")]
+    public async Task<IActionResult> UpdateProfile(Guid profileId, [FromBody] UpdateProfileDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new UpdateProfileCommand
+        {
+            UserId = userId,
+            ProfileId = profileId,
+            Name = dto.Name,
+            Email = dto.Email,
+            GameHandler = dto.GameHandler
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Lock or unlock a profile
+    /// </summary>
+    [HttpPut("lock-profile/{profileId}")]
+    public async Task<IActionResult> LockProfile(Guid profileId, [FromBody] LockProfileDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new LockProfileCommand
+        {
+            UserId = userId,
+            ProfileId = profileId,
+            IsLocked = dto.IsLocked
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Update display and audio language for a profile
+    /// </summary>
+    [HttpPut("update-languages/{profileId}")]
+    public async Task<IActionResult> UpdateLanguages(Guid profileId, [FromBody] UpdateLanguagesDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new UpdateLanguagesCommand
+        {
+            UserId = userId,
+            ProfileId = profileId,
+            DisplayLanguage = dto.DisplayLanguage,
+            AudioLanguage = dto.AudioLanguage
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Get all details for a profile by profileId (only if owned by authenticated user)
+    /// </summary>
+    [HttpGet("GetProfileById/{profileId}")]
+    public async Task<IActionResult> GetProfileById(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Delete a profile by profileId (only if owned by authenticated user)
+    /// </summary>
+    [HttpDelete("delete-profile/{profileId}")]
+    public async Task<IActionResult> DeleteProfile(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new DeleteProfileCommand { UserId = userId, ProfileId = profileId };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Get display and audio language for a profile by profileId (only if owned by authenticated user)
+    /// </summary>
+    [HttpGet("get-languages/{profileId}")]
+    public async Task<IActionResult> GetLanguages(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        var profile = result.Value;
+        return Ok(new {
+            DisplayLanguage = profile?.DisplayLanguage,
+            AudioLanguage = profile?.AudioLanguage
+        });
+    }
+
+    /// <summary>
+    /// Log profile activity (content view)
+    /// </summary>
+    [HttpPost("log-activity")]
+    public async Task<IActionResult> LogActivity([FromBody] LogProfileActivityDto dto)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var command = new LogProfileActivityCommand
+        {
+            UserId = userId,
+            ProfileId = dto.ProfileId,
+            ContentId = dto.ContentId
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Get profile activity (content views)
+    /// </summary>
+    [HttpGet("activity/{profileId}")]
+    public async Task<IActionResult> GetProfileActivity(Guid profileId)
+    {
+        var userId = User.GetUserIdOrThrow();
+        var query = new GetProfileActivityQuery
+        {
+            UserId = userId,
+            ProfileId = profileId
+        };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
     }
     [HttpPost("copy")]
     public async Task<IActionResult> CopyProfile([FromBody] CopyProfileRequestDto dto, CancellationToken cancellationToken)

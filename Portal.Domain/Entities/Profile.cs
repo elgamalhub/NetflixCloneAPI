@@ -19,6 +19,13 @@ public class Profile
     public DateTime? ModifiedAt { get; private set; }
     public bool IsLocked { get; private set; } = false; // New column
     public string? Email { get; private set; } // New column for locked profile OTP
+    public string? GameHandler { get; set; } // Make public setter for transfer
+
+    // NEW: Display and Audio language columns (comma-separated IDs)
+    public string? DisplayLanguage { get; set; } // Make public setter for transfer
+    public string? AudioLanguage { get; set; } // Make public setter for transfer
+
+    public bool IsPrimary { get; set; } = false; // Make public setter for seeding
 
     // Private constructor for EF Core
     private Profile() { }
@@ -54,7 +61,7 @@ public class Profile
     }
 
   public void UpdateName(string name)
-    {
+  {
 if (string.IsNullOrWhiteSpace(name))
        throw new ArgumentException("Profile name cannot be empty.", nameof(name));
 
@@ -99,7 +106,29 @@ if (string.IsNullOrWhiteSpace(name))
         UserId = newUserId;
         ModifiedAt = DateTime.UtcNow;
     }
+    public void UpdateLanguages(string? displayLanguage, string? audioLanguage)
+ {
+ DisplayLanguage = displayLanguage;
+ AudioLanguage = audioLanguage;
+ ModifiedAt = DateTime.UtcNow;
+ }
+ public void UpdateProfile(string name, string email, string? gameHandler)
+ {
+ if (!string.IsNullOrWhiteSpace(name))
+ Name = name;
+ if (!string.IsNullOrWhiteSpace(email))
+ Email = email;
+ if (!string.IsNullOrWhiteSpace(gameHandler))
+ GameHandler = gameHandler;
+ ModifiedAt = DateTime.UtcNow;
+ }
+ public void SetPrimary(bool isPrimary)
+ {
+ IsPrimary = isPrimary;
+ ModifiedAt = DateTime.UtcNow;
+ }
 }
+
 
 
 

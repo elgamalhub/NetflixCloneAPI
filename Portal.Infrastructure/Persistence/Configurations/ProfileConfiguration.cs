@@ -24,6 +24,29 @@ public class ProfileConfiguration : IEntityTypeConfiguration<Profile>
         builder.Property(p => p.CreatedAt)
        .IsRequired();
 
+        builder.Property(p => p.IsLocked)
+         .IsRequired()
+         .HasDefaultValue(false);
+
+        builder.Property(p => p.Email)
+         .HasMaxLength(256);
+
+        // NEW: DisplayLanguage and AudioLanguage columns
+        builder.Property(p => p.DisplayLanguage)
+         .HasMaxLength(256);
+
+        builder.Property(p => p.AudioLanguage)
+         .HasMaxLength(256);
+
+        builder.Property(p => p.GameHandler)
+         .HasMaxLength(100)
+         .IsUnicode(false)
+         .IsRequired(false);
+
+        builder.Property(p => p.IsPrimary)
+         .IsRequired()
+         .HasDefaultValue(false);
+
         // Relationship: Profile -> User (Many-to-One)
         builder
   .HasOne(p => p.User)
@@ -42,5 +65,6 @@ public class ProfileConfiguration : IEntityTypeConfiguration<Profile>
         builder.HasIndex(p => p.UserId);
    builder.HasIndex(p => p.ProfileTypeId);
         builder.HasIndex(p => new { p.UserId, p.IsActive });
+        builder.HasIndex(p => p.GameHandler).IsUnique();
     }
 }
