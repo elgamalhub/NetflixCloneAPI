@@ -2,10 +2,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Portal.Shared.DTOs;
-using Portal.Application.DTOs.Account;
-using Portal.Application.Queries.Account;
 using Portal.API.Extensions;
+using Portal.Application.DTOs.Account;
+using Portal.Application.DTOs.Auth;
+using Portal.Application.Features.Auth.Commands.UpdatePassword;
+using Portal.Application.Queries.Account;
+using Portal.Shared.DTOs;
 
 
 namespace Portal.WebApi.Controllers
@@ -34,6 +36,41 @@ namespace Portal.WebApi.Controllers
             var result = await _mediator.Send(new GetAccountOverviewQuery(userId));
 
             return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        /// <summary>
+        /// Update password using a token (token typically comes from header "Authorization: Bearer ...").
+        /// Request body contains NewPassword and optionally Token. Header token takes precedence.
+        /// POST /api/account/update-password
+        /// </summary>
+        [Authorize]
+        [HttpPost("update-password")]
+        public async Task<IActionResult> UpdatePassword([FromBody] UpdatePasswordRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null)
+                return BadRequest(ApiResponse<UpdatePasswordResponseDto>.Failure("INVALID_INPUT", "Request body is required."));
+
+            var userId = User.GetUserIdOrThrow();
+
+            var command = new UpdatePasswordCommand(userId, dto.CurrentPassword, dto.NewPassword);
+            var result = await _mediator.Send(command, cancellationToken);
+
+            if (result.HasValidationErrors)
+                return BadRequest(result);
+
+            if (!result.IsSuccess)
+            {
+                var code = result.Error?.Code ?? string.Empty;
+                if (code == "ACCOUNT_NOT_FOUND")
+                    return NotFound(result);
+
+                if (code == "INVALID_CURRENT_PASSWORD" || code == "SAME_PASSWORD" || code == "INVALID_INPUT")
+                    return BadRequest(result);
+
+                return BadRequest(result);
+            }
+
+            return Ok(result);
         }
     }
 }
