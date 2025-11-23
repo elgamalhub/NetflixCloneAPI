@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Portal.API.Extensions;
+using Portal.Application.Commands.Account.UpdatePlan;
 using Portal.Application.DTOs.Account;
 using Portal.Application.DTOs.Auth;
 using Portal.Application.Features.Auth.Commands.UpdatePassword;
 using Portal.Application.Queries.Account;
+using Portal.Application.UseCases.Auth.Activation.ChoosePlan;
 using Portal.Shared.DTOs;
 
 
@@ -110,5 +112,27 @@ namespace Portal.WebApi.Controllers
                 return StatusCode(500, ApiResponse<UpdateMobileNumberResponseDto>.Failure("SERVER_ERROR", "An error occurred while updating mobile number."));
             }
         }
+
+        [HttpPut("update-plan")]
+        [Authorize] // Add JWT authentication
+        [ProducesResponseType(typeof(ApiResponse<UpdatePlanResponseDto>), 200)]
+        public async Task<IActionResult> ChoosePlan(
+       [FromBody] UpdatePlanRequestDto request,
+       CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserId();
+            if (userId == null)
+                return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+            var command = new UpdatePlanCommand
+            {
+                UserId = userId.Value,
+                SubscriptionPlanId = request.SubscriptionPlanId
+            };
+
+            var result = await _mediator.Send(command, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
     }
 }
