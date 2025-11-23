@@ -8,4 +8,5 @@ public class GetProfileByIdQuery : IRequest<ApiResponse<ProfileDetailsDto>>
 {
  public Guid UserId { get; set; }
  public Guid ProfileId { get; set; }
+
 }

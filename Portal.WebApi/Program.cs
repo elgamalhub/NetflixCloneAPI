@@ -35,6 +35,7 @@ if (app.Environment.IsDevelopment())
     // Seed data in the correct order
     await PlanTypeSeeder.SeedAsync(dbContext);
     await PaymentTypeSeeder.SeedAsync(dbContext);
+    await LookUpseeder.SeedAsync(dbContext);
     await SubscriptionPlanSeeder.SeedAsync(dbContext);
     await UserSubscriptionSeeder.SeedAsync(dbContext); // NEW: Seed user subscriptions
     await UserCardSeeder.SeedAsync(dbContext); // NEW: Seed user cards
