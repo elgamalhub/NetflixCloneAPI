@@ -26,6 +26,7 @@ public class Profile
     public string? AudioLanguage { get; set; } // Make public setter for transfer
 
     public bool IsPrimary { get; set; } = false; // Make public setter for seeding
+    public string? PinCode { get; set; } // New column for profile PIN code
 
     // Private constructor for EF Core
     private Profile() { }
@@ -128,6 +129,9 @@ if (string.IsNullOrWhiteSpace(name))
  ModifiedAt = DateTime.UtcNow;
  }
 }
+
+
+
 
 
 

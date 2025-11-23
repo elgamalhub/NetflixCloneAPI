@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Portal.Application.DTOs;
 using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
 using Portal.Domain.Interfaces;
@@ -6,7 +7,7 @@ using Portal.Domain.Interfaces;
 namespace Portal.Application.Handlers.Content;
 
 public class GetTrendingContentByProfileQueryHandler
-    : IRequestHandler<GetTrendingContentByProfileQuery, IEnumerable<TrendingContentDto>>
+    : IRequestHandler<GetTrendingContentByProfileQuery, IEnumerable<TrendingContentsDto>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private const int KidMaxAgeRating = 13;
@@ -16,7 +17,7 @@ public class GetTrendingContentByProfileQueryHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<IEnumerable<TrendingContentDto>> Handle(
+    public async Task<IEnumerable<TrendingContentsDto>> Handle(
         GetTrendingContentByProfileQuery request,
         CancellationToken cancellationToken)
     {
@@ -47,10 +48,10 @@ public class GetTrendingContentByProfileQueryHandler
             .ToDictionary(x => x.ContentId, x => x.ViewCount);
 
         if (!viewCounts.Any())
-            return Enumerable.Empty<TrendingContentDto>();
+            return Enumerable.Empty<TrendingContentsDto>();
 
         // 4) Load all content for these ids
-        var contentIds = viewCounts.Keys.ToList();
+        var contentIds = viewCounts.Keys.ToList();  
         var contents = (await _unitOfWork.ContentRepository
                 .FindAsync(c => contentIds.Contains(c.Id), cancellationToken))
             .ToList();
@@ -68,7 +69,7 @@ public class GetTrendingContentByProfileQueryHandler
             .ToList();
 
         if (!topContents.Any())
-            return Enumerable.Empty<TrendingContentDto>();
+            return Enumerable.Empty<TrendingContentsDto>();
 
         var topContentIds = topContents.Select(c => c.Id).ToList();
 
@@ -93,15 +94,86 @@ public class GetTrendingContentByProfileQueryHandler
                 .FindAsync(t => allTypeIds.Contains(t.Id), cancellationToken))
             .ToList();
 
-        // 10) Build DTOs
-        var dtos = new List<TrendingContentDto>();
+        // 10) Load emotions data
+        var allEmotions = await _unitOfWork.EmotionRepository.GetAllAsync(cancellationToken);
+        var emotionDict = allEmotions.ToDictionary(e => e.Id, e => e);
+
+        // 11) Load all reactions for these contents
+        var allReactions = await _unitOfWork.ContentUserReactionRepository
+            .FindAsync(r => topContentIds.Contains(r.ContentId), cancellationToken);
+
+        var reactionsByContent = allReactions
+            .GroupBy(r => r.ContentId)
+            .ToDictionary(g => g.Key, g => g.ToList());
+
+        // 12) Load user's reactions if profileId provided
+        Dictionary<Guid, Domain.Entities.ContentUserReaction>? userReactions = null;
+        if (request.ProfileId.HasValue)
+        {
+            var userReactionsList = await _unitOfWork.ContentUserReactionRepository
+                .FindAsync(r => r.ProfileId == request.ProfileId.Value && topContentIds.Contains(r.ContentId), cancellationToken);
+            userReactions = userReactionsList.ToDictionary(r => r.ContentId, r => r);
+        }
+
+        // 13) Load saved content (My List) if profileId provided
+        HashSet<Guid>? savedContentIds = null;
+        if (request.ProfileId.HasValue)
+        {
+            var savedContents = await _unitOfWork.ProfileSavedContentRepository
+                .FindAsync(s => s.ProfileId == request.ProfileId.Value && topContentIds.Contains(s.ContentId), cancellationToken);
+            savedContentIds = savedContents.Select(s => s.ContentId).ToHashSet();
+        }
+
+        // 14) Build DTOs
+        var dtos = new List<TrendingContentsDto>();
         foreach (var content in topContents)
         {
             var catIdsForContent = contentIdToCategoryIds.GetValueOrDefault(content.Id, new List<Guid>());
             var catsForThisContent = categories.Where(cat => catIdsForContent.Contains(cat.Id)).ToList();
             var type = contentTypes.FirstOrDefault(t => t.Id == content.ContentTypeId);
 
-            dtos.Add(new TrendingContentDto
+            // Get emotion summary for this content
+            var emotionSummary = new List<EmotionSummaryDto>();
+            if (reactionsByContent.TryGetValue(content.Id, out var reactions))
+            {
+                emotionSummary = reactions
+                    .GroupBy(r => r.EmotionId)
+                    .Select(g =>
+                    {
+                        var emotion = emotionDict.GetValueOrDefault(g.Key);
+                        return new EmotionSummaryDto
+                        {
+                            EmotionId = g.Key,
+                            NameEn = emotion?.NameEn ?? "",
+                            NameAr = emotion?.NameAr ?? "",
+                            Icon = emotion?.Icon ?? "",
+                            Count = g.Count(),
+                            DisplayOrder = emotion?.DisplayOrder ?? 0
+                        };
+                    })
+                    .OrderBy(e => e.DisplayOrder)
+                    .ToList();
+            }
+
+            // Get user's reaction
+            UserReactionSummaryDto? userReaction = null;
+            if (userReactions != null && userReactions.TryGetValue(content.Id, out var reaction))
+            {
+                var emotion = emotionDict.GetValueOrDefault(reaction.EmotionId);
+                userReaction = new UserReactionSummaryDto
+                {
+                    EmotionId = reaction.EmotionId,
+                    NameEn = emotion?.NameEn ?? "",
+                    NameAr = emotion?.NameAr ?? "",
+                    Icon = emotion?.Icon ?? "",
+                    ReactedAt = reaction.ReactedAt
+                };
+            }
+
+            // Check if in My List
+            bool isInMyList = savedContentIds?.Contains(content.Id) ?? false;
+
+            dtos.Add(new TrendingContentsDto
             {
                 ContentId = content.Id,
                 TitleEn = content.TitleEn,
@@ -114,7 +186,10 @@ public class GetTrendingContentByProfileQueryHandler
                 TypeAr = type?.NameAr ?? string.Empty,
                 AgeRating = content.AgeRating,
                 CategoriesEn = catsForThisContent.Select(x => x.NameEn).ToList(),
-                CategoriesAr = catsForThisContent.Select(x => x.NameAr).ToList()
+                CategoriesAr = catsForThisContent.Select(x => x.NameAr).ToList(),
+                Emotions = emotionSummary,
+                UserReaction = userReaction,
+                IsInMyList = isInMyList
             });
         }
 

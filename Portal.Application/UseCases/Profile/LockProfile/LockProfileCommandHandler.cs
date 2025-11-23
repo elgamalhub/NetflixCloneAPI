@@ -17,6 +17,8 @@ public class LockProfileCommandHandler : IRequestHandler<LockProfileCommand, Api
  if (profile == null || profile.UserId != request.UserId)
  return ApiResponse<object>.Failure("PROFILE_NOT_FOUND", "Profile not found or not owned by user.");
  if (request.IsLocked) profile.Lock(); else profile.Unlock();
+ if (!string.IsNullOrWhiteSpace(request.PinCode))
+ profile.PinCode = request.PinCode;
  await _unitOfWork.ProfileRepository.UpdateAsync(profile, cancellationToken);
  await _unitOfWork.SaveChangesAsync(cancellationToken);
  return ApiResponse<object>.Success(new { Message = "Profile lock status updated." });

@@ -13,9 +13,9 @@ public class Offer
     public string DescriptionAr { get; set; } = string.Empty;
 
     // Discount details
-    public decimal DiscountPercentage { get; set; } // 0-100
-    public decimal? DiscountAmount { get; set; } // Fixed amount discount
-    public decimal? MinimumPurchaseAmount { get; set; }
+    public decimal DiscountPercentage { get; set; } = 0; // 0-100
+    public decimal? DiscountAmount { get; set; } = 0; // Fixed amount discount
+    public decimal? MinimumPurchaseAmount { get; set; } = 0;
 
     // Validity
     public DateTime StartDate { get; set; }

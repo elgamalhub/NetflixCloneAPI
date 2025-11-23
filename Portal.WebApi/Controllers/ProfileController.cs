@@ -178,7 +178,7 @@ public class ProfileController : ControllerBase
     }
 
     /// <summary>
-    /// Lock or unlock a profile
+    /// Lock or unlock a profile and set PIN code
     /// </summary>
     [HttpPut("lock-profile/{profileId}")]
     public async Task<IActionResult> LockProfile(Guid profileId, [FromBody] LockProfileDto dto)
@@ -188,12 +188,22 @@ public class ProfileController : ControllerBase
         {
             UserId = userId,
             ProfileId = profileId,
-            IsLocked = dto.IsLocked
+            IsLocked = dto.IsLocked,
+            PinCode = dto.PinCode
         };
         var result = await _mediator.Send(command);
         if (!result.IsSuccess)
-            return BadRequest(result);
-        return Ok(result);
+            return BadRequest(ApiResponse<object>.Failure(result.Error?.Code ?? "LOCK_FAILED", result.Error?.Message ?? "Failed to lock profile"));
+        // Fetch updated profile to return IsLocked and PinCode
+        var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
+        var profileResult = await _mediator.Send(query);
+        if (!profileResult.IsSuccess)
+            return BadRequest(ApiResponse<object>.Failure(profileResult.Error?.Code ?? "PROFILE_NOT_FOUND", profileResult.Error?.Message ?? "Profile not found"));
+        var profile = profileResult.Value;
+        return Ok(ApiResponse<object>.Success(new {
+            IsLocked = profile?.IsLocked,
+            PinCode = profile?.PinCode
+        }));
     }
 
     /// <summary>
@@ -226,8 +236,24 @@ public class ProfileController : ControllerBase
         var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
         var result = await _mediator.Send(query);
         if (!result.IsSuccess)
-            return BadRequest(result);
-        return Ok(result);
+            return BadRequest(ApiResponse<object>.Failure(result.Error?.Code ?? "PROFILE_NOT_FOUND", result.Error?.Message ?? "Profile not found"));
+        var profile = result.Value;
+        return Ok(ApiResponse<object>.Success(new {
+            profile.Id,
+            profile.Name,
+            profile.ProfileTypeId,
+            profile.AvatarUrl,
+            profile.IsActive,
+            profile.IsLocked,
+            profile.Email,
+            profile.GameHandler,
+            profile.DisplayLanguage,
+            profile.AudioLanguage,
+            profile.IsPrimary,
+            profile.CreatedAt,
+            profile.ModifiedAt,
+            profile.PinCode
+        }));
     }
 
     /// <summary>
@@ -254,12 +280,12 @@ public class ProfileController : ControllerBase
         var query = new GetProfileByIdQuery { UserId = userId, ProfileId = profileId };
         var result = await _mediator.Send(query);
         if (!result.IsSuccess)
-            return BadRequest(result);
+            return BadRequest(ApiResponse<object>.Failure(result.Error?.Code ?? "PROFILE_NOT_FOUND", result.Error?.Message ?? "Profile not found"));
         var profile = result.Value;
-        return Ok(new {
+        return Ok(ApiResponse<object>.Success(new {
             DisplayLanguage = profile?.DisplayLanguage,
             AudioLanguage = profile?.AudioLanguage
-        });
+        }));
     }
 
     /// <summary>
@@ -335,5 +361,21 @@ public class ProfileController : ControllerBase
             _logger.LogError(ex, "Unhandled error copying profile {ProfileId} to {Email}", dto.ProfileId, dto.AccountEmail);
             return StatusCode(500, ApiResponse<CopyProfileResponseDto>.Failure("SERVER_ERROR", "An error occurred while copying the profile."));
         }
+
+    /// <summary>
+    /// Verify PIN code for locked profile
+    /// </summary>
+    [HttpPost("verify-pin")]
+    public async Task<IActionResult> VerifyProfilePin([FromBody] VerifyProfilePinDto dto)
+    {
+        var command = new Portal.Application.UseCases.Profile.VerifyProfilePin.VerifyProfilePinCommand
+        {
+            ProfileId = dto.ProfileId,
+            PinCode = dto.PinCode
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
     }
 }
