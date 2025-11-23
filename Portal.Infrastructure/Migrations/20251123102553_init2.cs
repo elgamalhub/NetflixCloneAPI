@@ -6,881 +6,798 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Portal.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class game : Migration
+    public partial class init2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AlterColumn<bool>(
-                name: "IsLocked",
-                table: "Profiles",
-                type: "bit",
-                nullable: false,
-                defaultValue: false,
-                oldClrType: typeof(bool),
-                oldType: "bit");
-
-            migrationBuilder.AlterColumn<string>(
-                name: "Email",
-                table: "Profiles",
-                type: "nvarchar(256)",
-                maxLength: 256,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(max)",
-                oldNullable: true);
-
-            migrationBuilder.AddColumn<string>(
-                name: "AudioLanguage",
-                table: "Profiles",
-                type: "nvarchar(256)",
-                maxLength: 256,
-                nullable: true);
-
-            migrationBuilder.AddColumn<string>(
-                name: "DisplayLanguage",
-                table: "Profiles",
-                type: "nvarchar(256)",
-                maxLength: 256,
-                nullable: true);
-
-            migrationBuilder.AddColumn<string>(
-                name: "GameHandler",
-                table: "Profiles",
-                type: "varchar(100)",
-                unicode: false,
-                maxLength: 100,
-                nullable: true);
-
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("10000000-0000-0000-0000-000000000001"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(8757), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9115) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(7649), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(7952) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("10000000-0000-0000-0000-000000000020"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9608), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9609) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8392), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8392) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("11000000-0000-0000-0000-000000000011"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9577), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9578) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8360), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8360) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("12000000-0000-0000-0000-000000000012"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9580), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9581) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8363), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8363) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("13000000-0000-0000-0000-000000000013"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9586), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9586) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8368), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8369) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("14000000-0000-0000-0000-000000000014"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9589), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9589) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8371), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8372) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("15000000-0000-0000-0000-000000000015"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9593), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9593) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8374), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8374) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("16000000-0000-0000-0000-000000000016"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9596), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9596) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8377), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8378) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("17000000-0000-0000-0000-000000000017"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9599), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9599) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8380), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8381) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("18000000-0000-0000-0000-000000000018"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9602), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9602) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8383), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8383) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("19000000-0000-0000-0000-000000000019"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9605), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9605) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8387), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8387) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("20000000-0000-0000-0000-000000000002"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9508), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9509) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8267), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8268) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("20000000-0000-0000-0000-000000000021"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9611), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9611) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8395), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8396) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("30000000-0000-0000-0000-000000000003"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9513), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9513) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8271), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8272) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("30000000-0000-0000-0000-000000000022"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9614), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9614) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8398), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8398) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("40000000-0000-0000-0000-000000000004"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9516), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9517) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8274), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8275) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("40000000-0000-0000-0000-000000000023"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9617), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9617) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8401), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8402) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("50000000-0000-0000-0000-000000000005"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9520), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9520) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8278), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8278) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("60000000-0000-0000-0000-000000000006"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9530), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9530) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8289), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8290) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("70000000-0000-0000-0000-000000000007"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9533), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9533) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8292), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8293) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("80000000-0000-0000-0000-000000000008"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9536), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9537) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8295), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8296) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("90000000-0000-0000-0000-000000000009"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9539), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9540) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8298), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8298) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("a0000000-0000-0000-0000-00000000000a"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9544), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9544) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8302), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8303) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("b0000000-0000-0000-0000-00000000000b"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9547), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9547) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8305), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8306) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("c0000000-0000-0000-0000-00000000000c"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9550), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9550) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8308), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8308) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("d0000000-0000-0000-0000-00000000000d"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9553), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9554) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8351), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8351) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-00000000000e"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9557), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9557) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8354), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8354) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("f0000000-0000-0000-0000-00000000000f"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9574), new DateTime(2025, 11, 22, 14, 39, 21, 117, DateTimeKind.Utc).AddTicks(9574) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8357), new DateTime(2025, 11, 23, 10, 25, 48, 911, DateTimeKind.Utc).AddTicks(8358) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("10000000-0000-0000-0000-000000000001"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(1297), new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(1671) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(8), new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(307) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("20000000-0000-0000-0000-000000000002"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(2042), new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(2042) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(604), new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(604) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("30000000-0000-0000-0000-000000000003"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(2044), new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(2045) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(607), new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(607) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("40000000-0000-0000-0000-000000000004"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(2046), new DateTime(2025, 11, 22, 14, 39, 21, 116, DateTimeKind.Utc).AddTicks(2047) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(609), new DateTime(2025, 11, 23, 10, 25, 48, 910, DateTimeKind.Utc).AddTicks(609) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000001"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(4669), new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5001) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(3766), new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4049) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000002"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5337), new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5338) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4338), new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4338) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000003"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5339), new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5340) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4340), new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4340) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000004"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5341), new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5341) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4341), new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4342) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000005"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5342), new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5343) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4343), new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4343) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000006"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5348), new DateTime(2025, 11, 22, 14, 39, 21, 118, DateTimeKind.Utc).AddTicks(5348) });
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4349), new DateTime(2025, 11, 23, 10, 25, 48, 912, DateTimeKind.Utc).AddTicks(4349) });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a1111111-1111-1111-1111-111111111111"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(8020), null, null });
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(1022), "123456" });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a1111111-1111-1111-1111-111111111112"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9110), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2541));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a2222222-2222-2222-2222-222222222222"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9112), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2549));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a2222222-2222-2222-2222-222222222223"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9114), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2554));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a2222222-2222-2222-2222-222222222227"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9132), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2586));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a3333333-3333-3333-3333-333333333333"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9116), null, null });
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2556), "123456" });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a3333333-3333-3333-3333-333333333339"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9133), null, null });
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2587), "123456" });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a4444444-4444-4444-4444-444444444444"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9123), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2576));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a5555555-5555-5555-5555-555555555555"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9125), null, null });
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2579), "123456" });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a5555555-5555-5555-5555-555555555556"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9126), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2581));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a5555555-5555-5555-5555-555555555557"),
-                columns: new[] { "AudioLanguage", "CreatedAt", "DisplayLanguage", "GameHandler" },
-                values: new object[] { null, new DateTime(2025, 11, 22, 14, 39, 21, 119, DateTimeKind.Utc).AddTicks(9128), null, null });
+                column: "CreatedAt",
+                value: new DateTime(2025, 11, 23, 10, 25, 48, 915, DateTimeKind.Utc).AddTicks(2582));
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEPr0wO74kI8UURrCj0bZtFq/bv4foNbuv7ckuuapLom7eNajwj4bFnZ/wHbgetf+Uw==");
+                value: "AQAAAAIAAYagAAAAEBD9qq3dIn7HoJHGLUHPhK4Wdc9kq9mWwNOps/+zwDtb+gKRIXwXXeVd0Bd8DWpGRw==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEBhdtWQV0cMvSvbTI2pjl3Rp1Q5IJIxbx9brnVMf0F0TNHR7uBpZn9DTe2OvKjaYWw==");
+                value: "AQAAAAIAAYagAAAAECdhZQA16GpZaefPWHlQDVumOoX+PEOu2jMTN35Kv/4gezpXqmFg+nxkBXh1mfvvzw==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEPr0wO74kI8UURrCj0bZtFq/bv4foNbuv7ckuuapLom7eNajwj4bFnZ/wHbgetf+Uw==");
+                value: "AQAAAAIAAYagAAAAEBD9qq3dIn7HoJHGLUHPhK4Wdc9kq9mWwNOps/+zwDtb+gKRIXwXXeVd0Bd8DWpGRw==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("cccccccc-cccc-cccc-cccc-ccccccccccce"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEPr0wO74kI8UURrCj0bZtFq/bv4foNbuv7ckuuapLom7eNajwj4bFnZ/wHbgetf+Uw==");
+                value: "AQAAAAIAAYagAAAAEBD9qq3dIn7HoJHGLUHPhK4Wdc9kq9mWwNOps/+zwDtb+gKRIXwXXeVd0Bd8DWpGRw==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEBhdtWQV0cMvSvbTI2pjl3Rp1Q5IJIxbx9brnVMf0F0TNHR7uBpZn9DTe2OvKjaYWw==");
+                value: "AQAAAAIAAYagAAAAECdhZQA16GpZaefPWHlQDVumOoX+PEOu2jMTN35Kv/4gezpXqmFg+nxkBXh1mfvvzw==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEBhdtWQV0cMvSvbTI2pjl3Rp1Q5IJIxbx9brnVMf0F0TNHR7uBpZn9DTe2OvKjaYWw==");
+                value: "AQAAAAIAAYagAAAAECdhZQA16GpZaefPWHlQDVumOoX+PEOu2jMTN35Kv/4gezpXqmFg+nxkBXh1mfvvzw==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEBhdtWQV0cMvSvbTI2pjl3Rp1Q5IJIxbx9brnVMf0F0TNHR7uBpZn9DTe2OvKjaYWw==");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Profiles_GameHandler",
-                table: "Profiles",
-                column: "GameHandler",
-                unique: true,
-                filter: "[GameHandler] IS NOT NULL");
+                value: "AQAAAAIAAYagAAAAECdhZQA16GpZaefPWHlQDVumOoX+PEOu2jMTN35Kv/4gezpXqmFg+nxkBXh1mfvvzw==");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropIndex(
-                name: "IX_Profiles_GameHandler",
-                table: "Profiles");
-
-            migrationBuilder.DropColumn(
-                name: "AudioLanguage",
-                table: "Profiles");
-
-            migrationBuilder.DropColumn(
-                name: "DisplayLanguage",
-                table: "Profiles");
-
-            migrationBuilder.DropColumn(
-                name: "GameHandler",
-                table: "Profiles");
-
-            migrationBuilder.AlterColumn<bool>(
-                name: "IsLocked",
-                table: "Profiles",
-                type: "bit",
-                nullable: false,
-                oldClrType: typeof(bool),
-                oldType: "bit",
-                oldDefaultValue: false);
-
-            migrationBuilder.AlterColumn<string>(
-                name: "Email",
-                table: "Profiles",
-                type: "nvarchar(max)",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(256)",
-                oldMaxLength: 256,
-                oldNullable: true);
-
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("10000000-0000-0000-0000-000000000001"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(480), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(788) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(3760), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4112) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("10000000-0000-0000-0000-000000000020"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1242), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1242) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4692), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4693) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("11000000-0000-0000-0000-000000000011"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1210), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1210) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4636), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4636) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("12000000-0000-0000-0000-000000000012"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1213), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1214) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4638), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4639) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("13000000-0000-0000-0000-000000000013"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1220), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1221) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4643), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4643) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("14000000-0000-0000-0000-000000000014"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1223), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1224) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4645), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4646) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("15000000-0000-0000-0000-000000000015"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1226), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1227) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4648), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4648) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("16000000-0000-0000-0000-000000000016"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1230), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1230) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4650), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4651) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("17000000-0000-0000-0000-000000000017"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1232), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1233) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4684), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4684) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("18000000-0000-0000-0000-000000000018"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1235), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1235) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4686), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4687) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("19000000-0000-0000-0000-000000000019"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1238), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1239) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4689), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4689) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("20000000-0000-0000-0000-000000000002"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1100), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1101) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4548), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4549) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("20000000-0000-0000-0000-000000000021"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1244), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1245) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4695), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4695) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("30000000-0000-0000-0000-000000000003"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1104), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1104) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4553), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4553) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("30000000-0000-0000-0000-000000000022"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1247), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1247) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4697), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4698) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("40000000-0000-0000-0000-000000000004"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1107), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1107) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4555), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4555) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("40000000-0000-0000-0000-000000000023"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1251), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1251) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4700), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4700) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("50000000-0000-0000-0000-000000000005"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1110), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1111) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4558), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4559) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("60000000-0000-0000-0000-000000000006"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1122), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1123) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4571), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4571) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("70000000-0000-0000-0000-000000000007"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1131), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1131) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4573), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4573) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("80000000-0000-0000-0000-000000000008"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1134), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1134) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4576), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4576) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("90000000-0000-0000-0000-000000000009"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1136), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1137) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4580), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4580) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("a0000000-0000-0000-0000-00000000000a"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1150), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1151) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4584), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4585) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("b0000000-0000-0000-0000-00000000000b"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1193), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1193) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4587), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4588) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("c0000000-0000-0000-0000-00000000000c"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1197), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1197) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4590), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4591) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("d0000000-0000-0000-0000-00000000000d"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1201), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1201) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4627), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4627) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-00000000000e"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1204), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1205) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4630), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4630) });
 
             migrationBuilder.UpdateData(
                 table: "Category",
                 keyColumn: "Id",
                 keyValue: new Guid("f0000000-0000-0000-0000-00000000000f"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1207), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(1208) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4633), new DateTime(2025, 11, 23, 9, 21, 10, 98, DateTimeKind.Utc).AddTicks(4633) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("10000000-0000-0000-0000-000000000001"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(2750), new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3049) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(3331), new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(3686) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("20000000-0000-0000-0000-000000000002"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3352), new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3353) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(4094), new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(4095) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("30000000-0000-0000-0000-000000000003"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3355), new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3355) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(4098), new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(4099) });
 
             migrationBuilder.UpdateData(
                 table: "ContentType",
                 keyColumn: "Id",
                 keyValue: new Guid("40000000-0000-0000-0000-000000000004"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3356), new DateTime(2025, 11, 21, 3, 21, 19, 362, DateTimeKind.Utc).AddTicks(3357) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(4100), new DateTime(2025, 11, 23, 9, 21, 10, 95, DateTimeKind.Utc).AddTicks(4100) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000001"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(6781), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7073) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(773), new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1109) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000002"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7365), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7366) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1450), new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1450) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000003"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7367), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7368) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1452), new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1453) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000004"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7370), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7370) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1453), new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1454) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000005"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7371), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7371) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1455), new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1455) });
 
             migrationBuilder.UpdateData(
                 table: "Emotion",
                 keyColumn: "Id",
                 keyValue: new Guid("e0000000-0000-0000-0000-000000000006"),
                 columns: new[] { "CreatedAt", "UpdatedAt" },
-                values: new object[] { new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7395), new DateTime(2025, 11, 21, 3, 21, 19, 364, DateTimeKind.Utc).AddTicks(7396) });
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1460), new DateTime(2025, 11, 23, 9, 21, 10, 99, DateTimeKind.Utc).AddTicks(1460) });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a1111111-1111-1111-1111-111111111111"),
-                column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(972));
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(6409), null });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a1111111-1111-1111-1111-111111111112"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1806));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7682));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a2222222-2222-2222-2222-222222222222"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1809));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7686));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a2222222-2222-2222-2222-222222222223"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1812));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7688));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a2222222-2222-2222-2222-222222222227"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1832));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7707));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a3333333-3333-3333-3333-333333333333"),
-                column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1814));
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7689), null });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a3333333-3333-3333-3333-333333333339"),
-                column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1834));
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7708), null });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a4444444-4444-4444-4444-444444444444"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1824));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7699));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a5555555-5555-5555-5555-555555555555"),
-                column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1826));
+                columns: new[] { "CreatedAt", "PinCode" },
+                values: new object[] { new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7701), null });
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a5555555-5555-5555-5555-555555555556"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1828));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7702));
 
             migrationBuilder.UpdateData(
                 table: "Profiles",
                 keyColumn: "Id",
                 keyValue: new Guid("a5555555-5555-5555-5555-555555555557"),
                 column: "CreatedAt",
-                value: new DateTime(2025, 11, 21, 3, 21, 19, 366, DateTimeKind.Utc).AddTicks(1829));
+                value: new DateTime(2025, 11, 23, 9, 21, 10, 100, DateTimeKind.Utc).AddTicks(7704));
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEGKBIGg57iAqKZnDcj5+192Zl1/3OLQanNWaf43LIG2j6nnKV4aibRfhriM/j7a9qQ==");
+                value: "AQAAAAIAAYagAAAAEN89zadBfSF0NL8nxnEsOU4rXtlovbHR7YcrfNje4JjAxDXcx2kw8b73/QKHQiupAQ==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEF5GpM/A9loZ072nLUi7Gcf8wQ7etx/kqqQAJKtZPM0mA+JjnMeV6J+CMfOP6PIrGg==");
+                value: "AQAAAAIAAYagAAAAEK3HjPS2QPdNTnavh2Q3/I8/q5OUxLAYoL9DHLfU2AY2skDJijfRuusoFadskzNBqg==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEGKBIGg57iAqKZnDcj5+192Zl1/3OLQanNWaf43LIG2j6nnKV4aibRfhriM/j7a9qQ==");
+                value: "AQAAAAIAAYagAAAAEN89zadBfSF0NL8nxnEsOU4rXtlovbHR7YcrfNje4JjAxDXcx2kw8b73/QKHQiupAQ==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("cccccccc-cccc-cccc-cccc-ccccccccccce"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEGKBIGg57iAqKZnDcj5+192Zl1/3OLQanNWaf43LIG2j6nnKV4aibRfhriM/j7a9qQ==");
+                value: "AQAAAAIAAYagAAAAEN89zadBfSF0NL8nxnEsOU4rXtlovbHR7YcrfNje4JjAxDXcx2kw8b73/QKHQiupAQ==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEF5GpM/A9loZ072nLUi7Gcf8wQ7etx/kqqQAJKtZPM0mA+JjnMeV6J+CMfOP6PIrGg==");
+                value: "AQAAAAIAAYagAAAAEK3HjPS2QPdNTnavh2Q3/I8/q5OUxLAYoL9DHLfU2AY2skDJijfRuusoFadskzNBqg==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEF5GpM/A9loZ072nLUi7Gcf8wQ7etx/kqqQAJKtZPM0mA+JjnMeV6J+CMfOP6PIrGg==");
+                value: "AQAAAAIAAYagAAAAEK3HjPS2QPdNTnavh2Q3/I8/q5OUxLAYoL9DHLfU2AY2skDJijfRuusoFadskzNBqg==");
 
             migrationBuilder.UpdateData(
                 table: "Users",
                 keyColumn: "Id",
                 keyValue: new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff"),
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAEF5GpM/A9loZ072nLUi7Gcf8wQ7etx/kqqQAJKtZPM0mA+JjnMeV6J+CMfOP6PIrGg==");
+                value: "AQAAAAIAAYagAAAAEK3HjPS2QPdNTnavh2Q3/I8/q5OUxLAYoL9DHLfU2AY2skDJijfRuusoFadskzNBqg==");
         }
     }
 }

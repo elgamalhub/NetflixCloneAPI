@@ -66,5 +66,9 @@ public class ProfileConfiguration : IEntityTypeConfiguration<Profile>
    builder.HasIndex(p => p.ProfileTypeId);
         builder.HasIndex(p => new { p.UserId, p.IsActive });
         builder.HasIndex(p => p.GameHandler).IsUnique();
+
+        builder.Property(p => p.PinCode)
+            .HasMaxLength(20)
+            .IsRequired(false);
     }
 }

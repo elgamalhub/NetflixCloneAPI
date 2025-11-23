@@ -265,8 +265,8 @@ public static class SeedData
                 profileTypeId: AdultProfileTypeId,
                 avatarUrl: "/avatars/adult-1.png",
                 isLocked: true,
-                email: "ahmedrooshdi@gmail.com" // Email for locked profile
-            ) { IsPrimary = true },
+                email: "ahmedrooshdi@gmail.com"
+            ) { IsPrimary = true, PinCode = "123456" },
               new Profile(
                 id: Guid.Parse("A1111111-1111-1111-1111-111111111112"),
                 userId: SubscriberUserId,
@@ -302,7 +302,7 @@ public static class SeedData
                 profileTypeId: AdultProfileTypeId,
                 avatarUrl: "/avatars/adult-2.png",
                 isLocked: true // Adult profile locked
-            ) { IsPrimary = true },
+            ) { IsPrimary = true, PinCode = "123456" },
             new Profile(
                 id: Guid.Parse("A4444444-4444-4444-4444-444444444444"),
                 userId: SubscriberUserId1, // dddddddd-dddd-dddd-dddd-dddddddddddd
@@ -319,7 +319,7 @@ public static class SeedData
                 profileTypeId: AdultProfileTypeId,
                 avatarUrl: "/avatars/adult-1.png",
                 isLocked: true
-            ) { IsPrimary = true },
+            ) { IsPrimary = true, PinCode = "123456" },
               new Profile(
                 id: Guid.Parse("A5555555-5555-5555-5555-555555555556"),
                 userId: SubscriberUserId3, // bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
@@ -352,7 +352,7 @@ public static class SeedData
                 profileTypeId: AdultProfileTypeId,
                 avatarUrl: "/avatars/adult-2.png",
                 isLocked: true
-            ) { IsPrimary = true },
+            ) { IsPrimary = true, PinCode = "123456" },
         };
     }
 }

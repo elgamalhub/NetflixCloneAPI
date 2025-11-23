@@ -31,7 +31,8 @@ public class GetProfileByIdQueryHandler : IRequestHandler<GetProfileByIdQuery, A
  AudioLanguage = profile.AudioLanguage,
  ProfileTypeId = profile.ProfileTypeId,
  CreatedAt = profile.CreatedAt,
- ModifiedAt = profile.ModifiedAt
+ ModifiedAt = profile.ModifiedAt,
+ PinCode = profile.PinCode,
  };
  return ApiResponse<ProfileDetailsDto>.Success(dto);
  }
