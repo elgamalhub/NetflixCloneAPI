@@ -26,7 +26,7 @@ public class TransferProfileToExistingAccountCommandHandler : IRequestHandler<Tr
  return ApiResponse<object>.Failure("ACCOUNT_NOT_FOUND", "Target account not found.");
 
  // Prevent transfer to admin account
- if (targetUser.Role == null || string.Equals(targetUser.Role.Name, "Admin", StringComparison.OrdinalIgnoreCase))
+ if (targetUser.Role != null && string.Equals(targetUser.Role.Name, "Admin", StringComparison.OrdinalIgnoreCase))
  return ApiResponse<object>.Failure("ADMIN_PROFILE_FORBIDDEN", "Admin accounts cannot have profiles.");
 
  // Prevent transfer to same user
