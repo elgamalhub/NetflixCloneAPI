@@ -184,6 +184,15 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
                 AgeRating = content.AgeRating,
                 Categories = categories,
                 EpisodeCount = content.Episodes?.Count ?? 0,
+                Episodes = content.Episodes?.Select(e => new EpisodeDto
+                {
+                    Id = e.Id,
+                    TitleEn = e.TitleEn,
+                    TitleAr = e.TitleAr,
+                    VideoUrl = e.VideoUrl,
+                    EpisodeNumber = e.EpisodeNumber,
+                    SeasonNumber = e.Season
+                }).ToList() ?? new List<EpisodeDto>(),
                 Emotions = emotionSummary,
                 UserReaction = userReaction,
                 IsInMyList = isInMyList

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Portal.Domain.Entities;
 using Portal.Infrastructure.Persistence.Configurations;
+using System.Linq;
 
 namespace Portal.Infrastructure.Persistence;
 

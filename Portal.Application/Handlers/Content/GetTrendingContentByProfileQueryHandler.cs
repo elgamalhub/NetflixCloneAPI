@@ -53,7 +53,7 @@ public class GetTrendingContentByProfileQueryHandler
         // 4) Load all content for these ids
         var contentIds = viewCounts.Keys.ToList();  
         var contents = (await _unitOfWork.ContentRepository
-                .FindAsync(c => contentIds.Contains(c.Id), cancellationToken))
+                .FindAsync(c => contentIds.Contains(c.Id), cancellationToken, c=>c.Episodes))
             .ToList();
 
         // 5) Apply Kid profile filter if needed
@@ -189,7 +189,17 @@ public class GetTrendingContentByProfileQueryHandler
                 CategoriesAr = catsForThisContent.Select(x => x.NameAr).ToList(),
                 Emotions = emotionSummary,
                 UserReaction = userReaction,
-                IsInMyList = isInMyList
+                IsInMyList = isInMyList,
+                EpisodeCount = content.Episodes?.Count ?? 0,
+                Episodes = content.Episodes?.Select(e => new EpisodeDto
+                {
+                    Id = e.Id,
+                    TitleEn = e.TitleEn,
+                    TitleAr = e.TitleAr,
+                    VideoUrl = e.VideoUrl,
+                    EpisodeNumber = e.EpisodeNumber,
+                    SeasonNumber = e.Season
+                }).ToList() ?? new List<EpisodeDto>()
             });
         }
 

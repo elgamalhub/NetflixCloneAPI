@@ -42,6 +42,19 @@ public partial class AppDbContext : DbContext
     // Profile system
     public DbSet<ProfileType> ProfileTypes { get; set; }
     public DbSet<Profile> Profiles { get; set; }
+    //Language & Currncy
+
+ 
+  
+    public DbSet<Curruncy> Curruncies { get; set; }
+    public DbSet<Language> Languages { get; set; }
+
+
+    //Payment Way
+   public DbSet<PaymentWay> paymentWays { get; set; }
+
+    //AdminSettings
+     public DbSet<AdminSettings>  AdminSettings { get; set; }   
     public DbSet<ProfileActivity> ProfileActivities { get; set; }
     public DbSet<SubtitleAppearance> SubtitleAppearances { get; set; }
     public DbSet<PlaybackSetting> PlaybackSettings { get; set; }

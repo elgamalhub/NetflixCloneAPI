@@ -26,5 +26,10 @@ namespace Portal.Application.DTOs
         public List<EmotionSummaryDto> Emotions { get; set; } = new();
         public UserReactionSummaryDto? UserReaction { get; set; }
         public bool IsInMyList { get; set; }
+
+        //episode count for series content
+        public int EpisodeCount { get; set; }
+        public List<EpisodeDto> Episodes { get; set; } = new();
+
     }
 }
