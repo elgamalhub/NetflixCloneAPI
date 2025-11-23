@@ -19,7 +19,7 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
     public async Task<GetFilteredContentResult> Handle(GetFilteredContentQuery request, CancellationToken cancellationToken)
     {
         // Get all content
-        var contents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken);
+        var contents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken, c=>c.Episodes);
         var contentQuery = contents.AsQueryable();
 
         // Filter by ContentTypeId
@@ -66,12 +66,46 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
         var allCategories = await _unitOfWork.CategoryRepository.GetAllAsync(cancellationToken);
         var categoryDict = allCategories.ToDictionary(c => c.Id, c => c);
 
-        // Paginate and map to DTOs
+        // Paginate
         var pagedContents = filteredContents
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
             .ToList();
 
+        var pagedContentIds = pagedContents.Select(c => c.Id).ToList();
+
+        // Load emotions data
+        var allEmotions = await _unitOfWork.EmotionRepository.GetAllAsync(cancellationToken);
+        var emotionDict = allEmotions.ToDictionary(e => e.Id, e => e);
+
+        // Load all reactions for these contents
+        var allReactions = await _unitOfWork.ContentUserReactionRepository
+            .FindAsync(r => pagedContentIds.Contains(r.ContentId), cancellationToken);
+
+        // Group reactions by content
+        var reactionsByContent = allReactions
+            .GroupBy(r => r.ContentId)
+            .ToDictionary(g => g.Key, g => g.ToList());
+
+        // Load user's reactions if profileId provided
+        Dictionary<Guid, Domain.Entities.ContentUserReaction>? userReactions = null;
+        if (request.ProfileId.HasValue)
+        {
+            var userReactionsList = await _unitOfWork.ContentUserReactionRepository
+                .FindAsync(r => r.ProfileId == request.ProfileId.Value && pagedContentIds.Contains(r.ContentId), cancellationToken);
+            userReactions = userReactionsList.ToDictionary(r => r.ContentId, r => r);
+        }
+
+        // Load saved content (My List) if profileId provided
+        HashSet<Guid>? savedContentIds = null;
+        if (request.ProfileId.HasValue)
+        {
+            var savedContents = await _unitOfWork.ProfileSavedContentRepository
+                .FindAsync(s => s.ProfileId == request.ProfileId.Value && pagedContentIds.Contains(s.ContentId), cancellationToken);
+            savedContentIds = savedContents.Select(s => s.ContentId).ToHashSet();
+        }
+
+        // Build DTOs
         var contentDtos = new List<ContentBasedProfileDto>();
 
         foreach (var content in pagedContents)
@@ -91,6 +125,47 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
 
             var contentType = contentTypeDict.GetValueOrDefault(content.ContentTypeId);
 
+            // Get emotion summary for this content
+            var emotionSummary = new List<EmotionSummaryDto>();
+            if (reactionsByContent.TryGetValue(content.Id, out var reactions))
+            {
+                emotionSummary = reactions
+                    .GroupBy(r => r.EmotionId)
+                    .Select(g =>
+                    {
+                        var emotion = emotionDict.GetValueOrDefault(g.Key);
+                        return new EmotionSummaryDto
+                        {
+                            EmotionId = g.Key,
+                            NameEn = emotion?.NameEn ?? "",
+                            NameAr = emotion?.NameAr ?? "",
+                            Icon = emotion?.Icon ?? "",
+                            Count = g.Count(),
+                            DisplayOrder = emotion?.DisplayOrder ?? 0
+                        };
+                    })
+                    .OrderBy(e => e.DisplayOrder)
+                    .ToList();
+            }
+
+            // Get user's reaction
+            UserReactionSummaryDto? userReaction = null;
+            if (userReactions != null && userReactions.TryGetValue(content.Id, out var reaction))
+            {
+                var emotion = emotionDict.GetValueOrDefault(reaction.EmotionId);
+                userReaction = new UserReactionSummaryDto
+                {
+                    EmotionId = reaction.EmotionId,
+                    NameEn = emotion?.NameEn ?? "",
+                    NameAr = emotion?.NameAr ?? "",
+                    Icon = emotion?.Icon ?? "",
+                    ReactedAt = reaction.ReactedAt
+                };
+            }
+
+            // Check if in My List
+            bool isInMyList = savedContentIds?.Contains(content.Id) ?? false;
+
             contentDtos.Add(new ContentBasedProfileDto
             {
                 Id = content.Id,
@@ -108,7 +183,10 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
                 ReleaseDate = content.ReleaseDate,
                 AgeRating = content.AgeRating,
                 Categories = categories,
-                EpisodeCount = content.Episodes?.Count ?? 0
+                EpisodeCount = content.Episodes?.Count ?? 0,
+                Emotions = emotionSummary,
+                UserReaction = userReaction,
+                IsInMyList = isInMyList
             });
         }
 
