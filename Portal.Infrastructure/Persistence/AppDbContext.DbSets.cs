@@ -55,4 +55,8 @@ public partial class AppDbContext : DbContext
 
     //AdminSettings
      public DbSet<AdminSettings>  AdminSettings { get; set; }   
+    public DbSet<ProfileActivity> ProfileActivities { get; set; }
+    public DbSet<SubtitleAppearance> SubtitleAppearances { get; set; }
+    public DbSet<PlaybackSetting> PlaybackSettings { get; set; }
+    public DbSet<DataUsageLookup> DataUsageLookups { get; set; }
 }

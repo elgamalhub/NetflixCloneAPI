@@ -4,6 +4,7 @@ using Portal.Application.Commands.Content;
 using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
 using Portal.Shared.Dtos;
+using Portal.Shared.DTOs;
 
 namespace Portal.WebApi.Controllers
 {
@@ -28,6 +29,67 @@ namespace Portal.WebApi.Controllers
             return Ok(result);
         }
 
+        /// <summary>
+        /// Get all content with optional filtering by content type
+        /// </summary>
+        [HttpGet("byProfileId")]
+        public async Task<ActionResult<GetAllContentByBrofileIDResult>> GetAllContentByBrofileID(
+            [FromQuery] Guid? contentTypeId,
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new GetAllContentByBrofileIDQuery
+            {
+                ContentTypeId = contentTypeId,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+
+            var result = await _mediator.Send(query, cancellationToken);
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// filter content based on profile, content type, and categories with pagination
+        [HttpGet("filtered")]
+        public async Task<ActionResult<ApiResponse<GetFilteredContentResult>>> GetFilteredContent(
+            [FromQuery] Guid? profileId,
+            [FromQuery] Guid? contentTypeId,
+            [FromQuery] List<Guid>? categoryIds,
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20,
+            CancellationToken cancellationToken = default)
+        {
+            // Validation
+            if (pageNumber < 1)
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_PAGE_NUMBER",
+                    "Page number must be greater than 0"));
+            }
+
+            if (pageSize < 1 || pageSize > 100)
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_PAGE_SIZE",
+                    "Page size must be between 1 and 100"));
+            }
+
+            var query = new GetFilteredContentQuery
+            {
+                ProfileId = profileId,
+                ContentTypeId = contentTypeId,
+                CategoryIds = categoryIds,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+
+            var result = await _mediator.Send(query, cancellationToken);
+
+            return Ok(ApiResponse<GetFilteredContentResult>.Success(result));
+        }
+
         // -----------------------------------------
         // GET: api/Content/{id}
         // Get content by Id
@@ -44,16 +106,39 @@ namespace Portal.WebApi.Controllers
         // GET: api/Content/Trending
         // Top N trending
         [HttpGet("TrendingContent")]
-        public async Task<IActionResult> GetTrendingContent()
+        public async Task<IActionResult> GetTrendingContent(int top=10,int lastdays = 10)
         {
             var query = new GetMostWatchedContentQuery
             {
-                Top = 10,
-                LastDays = 10
+                Top = top,
+                LastDays = lastdays
             };
             var result = await _mediator.Send(query);
             return Ok(result);
         }
+
+        // -----------------------------------------
+        // GET: api/Content/TrendingByProfile
+        [HttpGet("TrendingByProfile")]
+        public async Task<IActionResult> GetTrendingContentByProfile(
+            [FromQuery] int top = 10,
+            [FromQuery] int? lastDays = 10,
+            [FromQuery] Guid? profileId = null,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new GetTrendingContentByProfileQuery
+            {
+                Top = top,
+                LastDays = lastDays,
+                ProfileId = profileId
+            };
+
+            var result = await _mediator.Send(query, cancellationToken);
+            return Ok(result);
+        }
+
+
+
 
         // -----------------------------------------
         // GET: api/Content/ByCategory/{categoryId}
@@ -68,6 +153,7 @@ namespace Portal.WebApi.Controllers
             });
             return Ok(result);
         }
+
 
         // -----------------------------------------
         // GET: api/Content/ByType/{typeId}

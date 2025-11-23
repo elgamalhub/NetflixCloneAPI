@@ -21,23 +21,33 @@ public class CreateProfileCommandHandler : IRequestHandler<CreateProfileCommand,
 
     public async Task<ApiResponse<CreateProfileResponseDto>> Handle(CreateProfileCommand request, CancellationToken cancellationToken)
     {
-        if (request.ProfileTypeId == Guid.Empty || string.IsNullOrWhiteSpace(request.Name))
+        // Check if user is admin
+        var user = await _unitOfWork.UserRepository.GetByIdAsync(request.UserId, cancellationToken);
+        if (user != null && user.Role.Name == "Admin")
+            return ApiResponse<CreateProfileResponseDto>.Failure("ADMIN_PROFILE_FORBIDDEN", "Admin accounts cannot have profiles.");
+
+        // Check max profiles
+        var profiles = await _unitOfWork.ProfileRepository.FindAsync(p => p.UserId == request.UserId, cancellationToken);
+        if (profiles.Count() >= 5)
+            return ApiResponse<CreateProfileResponseDto>.Failure("MAX_PROFILES_EXCEEDED", "Maximum number of profiles per user is 5.");
+
+        // Check email uniqueness
+        if (!string.IsNullOrWhiteSpace(request.Email))
         {
-            return ApiResponse<CreateProfileResponseDto>.Failure("INVALID_INPUT", "Profile name and type are required.");
+            var existingEmailProfile = (await _unitOfWork.ProfileRepository.FindAsync(p => p.Email == request.Email, cancellationToken)).FirstOrDefault();
+            if (existingEmailProfile != null)
+                return ApiResponse<CreateProfileResponseDto>.Failure("EMAIL_ALREADY_USED", "This email is already used by another profile.");
         }
-        var profile = new Domain.Entities.Profile(
-            id: Guid.NewGuid(),
-            userId: request.UserId,
-            name: request.Name,
-            profileTypeId: request.ProfileTypeId,
-            avatarUrl: request.AvatarUrl,
-            isLocked: request.IsLocked,
-            email: request.Email
-        );
+
+        // Set IsPrimary for first profile
+        bool isPrimary = !profiles.Any();
+        var profile = new Portal.Domain.Entities.Profile(request.UserId, request.Name, request.ProfileTypeId, request.AvatarUrl, request.IsLocked, request.Email);
+        if (isPrimary) profile.SetPrimary(true);
+
         await _unitOfWork.ProfileRepository.AddAsync(profile, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
-        _logger.LogInformation("Profile {ProfileId} created for user {UserId}", profile.Id, profile.UserId);
-        return ApiResponse<CreateProfileResponseDto>.Success(new CreateProfileResponseDto
+
+        var response = new CreateProfileResponseDto
         {
             ProfileId = profile.Id,
             Name = profile.Name,
@@ -46,6 +56,7 @@ public class CreateProfileCommandHandler : IRequestHandler<CreateProfileCommand,
             IsActive = profile.IsActive,
             IsLocked = profile.IsLocked,
             Email = profile.Email
-        });
+        };
+        return ApiResponse<CreateProfileResponseDto>.Success(response);
     }
 }

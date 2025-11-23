@@ -2,10 +2,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Portal.Shared.DTOs;
-using Portal.Application.DTOs.Account;
-using Portal.Application.Queries.Account;
 using Portal.API.Extensions;
+using Portal.Application.Commands.Account.UpdatePlan;
+using Portal.Application.DTOs.Account;
+using Portal.Application.DTOs.Auth;
+using Portal.Application.Features.Auth.Commands.UpdatePassword;
+using Portal.Application.Queries.Account;
+using Portal.Application.UseCases.Auth.Activation.ChoosePlan;
+using Portal.Shared.DTOs;
 
 
 namespace Portal.WebApi.Controllers
@@ -35,5 +39,100 @@ namespace Portal.WebApi.Controllers
 
             return result.IsSuccess ? Ok(result) : BadRequest(result);
         }
+
+        /// <summary>
+        /// Update password using a token (token typically comes from header "Authorization: Bearer ...").
+        /// Request body contains NewPassword and optionally Token. Header token takes precedence.
+        /// POST /api/account/update-password
+        /// </summary>
+        [Authorize]
+        [HttpPost("update-password")]
+        public async Task<IActionResult> UpdatePassword([FromBody] UpdatePasswordRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null)
+                return BadRequest(ApiResponse<UpdatePasswordResponseDto>.Failure("INVALID_INPUT", "Request body is required."));
+
+            var userId = User.GetUserIdOrThrow();
+
+            var command = new UpdatePasswordCommand(userId, dto.CurrentPassword, dto.NewPassword);
+            var result = await _mediator.Send(command, cancellationToken);
+
+            if (result.HasValidationErrors)
+                return BadRequest(result);
+
+            if (!result.IsSuccess)
+            {
+                var code = result.Error?.Code ?? string.Empty;
+                if (code == "ACCOUNT_NOT_FOUND")
+                    return NotFound(result);
+
+                if (code == "INVALID_CURRENT_PASSWORD" || code == "SAME_PASSWORD" || code == "INVALID_INPUT")
+                    return BadRequest(result);
+
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        [Authorize]
+        [HttpPut("mobile")]
+        public async Task<IActionResult> UpdateMobile([FromBody] UpdateMobileNumberRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.MobileNumber))
+                return BadRequest(ApiResponse<UpdateMobileNumberResponseDto>.Failure("INVALID_INPUT", "MobileNumber is required."));
+            var userId = User.GetUserIdOrThrow();
+            try
+            {
+                var command = new UpdateMobileNumberCommand(userId,dto.MobileNumber.Trim());
+                var result = await _mediator.Send(command, cancellationToken);
+
+                if (result.HasValidationErrors)
+                    return BadRequest(result);
+
+                if (!result.IsSuccess)
+                {
+                    var code = result.Error?.Code ?? string.Empty;
+                    if (code == "ACCOUNT_NOT_FOUND")
+                        return NotFound(result);
+                    if (code == "MOBILE_ALREADY_IN_USE" || code == "INVALID_MOBILE_FORMAT" || code == "INVALID_INPUT")
+                        return BadRequest(result);
+                    if (code == "UNAUTHORIZED")
+                        return Unauthorized(result);
+
+                    return BadRequest(result);
+                }
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                // Local controller logging (AuthController has _logger)
+                _logger.LogError(ex, "Unhandled error in UpdateMobile");
+                return StatusCode(500, ApiResponse<UpdateMobileNumberResponseDto>.Failure("SERVER_ERROR", "An error occurred while updating mobile number."));
+            }
+        }
+
+        [HttpPut("update-plan")]
+        [Authorize] // Add JWT authentication
+        [ProducesResponseType(typeof(ApiResponse<UpdatePlanResponseDto>), 200)]
+        public async Task<IActionResult> ChoosePlan(
+       [FromBody] UpdatePlanRequestDto request,
+       CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserId();
+            if (userId == null)
+                return Unauthorized(ApiResponse<object>.Failure("UNAUTHORIZED", "Invalid token"));
+
+            var command = new UpdatePlanCommand
+            {
+                UserId = userId.Value,
+                SubscriptionPlanId = request.SubscriptionPlanId
+            };
+
+            var result = await _mediator.Send(command, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
     }
 }
