@@ -53,6 +53,14 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
     public IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
 
+    public IRepository<Curruncy> CurruncyRepository { get; }
+    public IRepository<Language> LanguageRepository { get; }
+    public IRepository<PaymentWay> PaymentWayRepository { get; }
+
+    public IRepository<AdminSettings> AdminSettingsRepository { get; }
+
+
+
     // Logger fields for generic repositories
     private readonly ILogger<Repository<UserRole>> _userRoleLogger;
     private readonly ILogger<Repository<RefreshToken>> _refreshTokenLogger;
@@ -91,6 +99,13 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<OfferRepository> _offerLogger;
     private readonly ILogger<WalletPaymentRepository> _walletPaymentLogger;
     private readonly ILogger<UserRegistrationProgressRepository> _userRegistrationProgressLogger;
+    private readonly ILogger<Repository<Curruncy>> _currncyLogger;
+    private readonly ILogger<Repository<Language>> _languagLogger;
+    private readonly ILogger<Repository<PaymentWay>> _PaymentWayLogger;
+    
+    private readonly ILogger<Repository<AdminSettings>> _adminSettingsLogger;
+
+
 
     public UnitOfWork(
         AppDbContext context,
@@ -129,7 +144,16 @@ public class UnitOfWork : IUnitOfWork
         ILogger<OfferRepository> offerLogger,
         ILogger<WalletPaymentRepository> walletPaymentLogger,
         ILogger<UserRegistrationProgressRepository> userRegistrationProgressLogger,
-        ILogger<RoleRepository> roleLogger)
+        ILogger<RoleRepository> roleLogger,
+          ILogger<Repository<Curruncy>> currncyLogger,
+         ILogger<Repository<Language>> languagLogger,
+        
+         ILogger<Repository<PaymentWay>> PaymentWayLogger,
+         
+          ILogger<Repository<AdminSettings>> adminSettingsLogger
+
+
+        )
     {
         _context = context;
         _logger = logger;
@@ -158,6 +182,9 @@ public class UnitOfWork : IUnitOfWork
         _profileLogger = profileLogger;
         _profileTypeLogger = profileTypeLogger;
         _roleLogger = roleLogger;
+        _currncyLogger = currncyLogger;
+        _languagLogger = languagLogger;
+       
         
         // NEW: Initialize payment loggers
         _paymentLogger = paymentLogger;
@@ -168,6 +195,8 @@ public class UnitOfWork : IUnitOfWork
         _offerLogger = offerLogger;
         _walletPaymentLogger = walletPaymentLogger;
         _userRegistrationProgressLogger = userRegistrationProgressLogger;
+        _PaymentWayLogger=PaymentWayLogger;
+        _adminSettingsLogger= adminSettingsLogger;
 
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
@@ -180,6 +209,18 @@ public class UnitOfWork : IUnitOfWork
         EmotionRepository = new Repository<Emotion>(_context, _emotionLogger);
         ContentUserReactionRepository = new Repository<ContentUserReaction>(_context, _contentUserReactionLogger);
         ProfileSavedContentRepository = new Repository<ProfileSavedContent>(_context, _profileSavedContentLogger);
+        
+
+
+        ///////////
+        CurruncyRepository = new Repository<Curruncy>(_context, _currncyLogger);
+        LanguageRepository = new Repository<Language>(_context, _languagLogger);
+        PaymentWayRepository = new Repository<PaymentWay>(_context, _PaymentWayLogger);
+        ///
+        AdminSettingsRepository = new Repository<AdminSettings>(_context,_adminSettingsLogger);
+
+
+
         ProfileActivityRepository = new Repository<ProfileActivity>(_context, _profileActivityLogger);
         SubtitleAppearanceRepository = new Repository<SubtitleAppearance>(_context, _subtitleAppearanceLogger);
         PlaybackSettingRepository = new Repository<PlaybackSetting>(_context, _playbackSettingLogger);
