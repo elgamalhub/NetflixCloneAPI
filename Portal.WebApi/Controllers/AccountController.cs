@@ -72,5 +72,43 @@ namespace Portal.WebApi.Controllers
 
             return Ok(result);
         }
+
+        [Authorize]
+        [HttpPut("mobile")]
+        public async Task<IActionResult> UpdateMobile([FromBody] UpdateMobileNumberRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.MobileNumber))
+                return BadRequest(ApiResponse<UpdateMobileNumberResponseDto>.Failure("INVALID_INPUT", "MobileNumber is required."));
+            var userId = User.GetUserIdOrThrow();
+            try
+            {
+                var command = new UpdateMobileNumberCommand(userId,dto.MobileNumber.Trim());
+                var result = await _mediator.Send(command, cancellationToken);
+
+                if (result.HasValidationErrors)
+                    return BadRequest(result);
+
+                if (!result.IsSuccess)
+                {
+                    var code = result.Error?.Code ?? string.Empty;
+                    if (code == "ACCOUNT_NOT_FOUND")
+                        return NotFound(result);
+                    if (code == "MOBILE_ALREADY_IN_USE" || code == "INVALID_MOBILE_FORMAT" || code == "INVALID_INPUT")
+                        return BadRequest(result);
+                    if (code == "UNAUTHORIZED")
+                        return Unauthorized(result);
+
+                    return BadRequest(result);
+                }
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                // Local controller logging (AuthController has _logger)
+                _logger.LogError(ex, "Unhandled error in UpdateMobile");
+                return StatusCode(500, ApiResponse<UpdateMobileNumberResponseDto>.Failure("SERVER_ERROR", "An error occurred while updating mobile number."));
+            }
+        }
     }
 }

@@ -7,6 +7,7 @@ public class User
     public Guid Id { get; private set; }
     public string Email { get; private set; } = null!;
     public string PasswordHash { get; private set; } = null!;
+    public string? phoneNumber { get; set; }
     public DateTime CreatedAt { get; set; } // <-- public setter for seeding
     public DateTime? ModifiedAt { get; private set; }
     public bool IsEmailVerified { get; private set; }
@@ -96,4 +97,5 @@ public class User
         HasCompletedPayment = true;
         ModifiedAt = DateTime.UtcNow;
     }
+    public void UpdatePhoneNumber(string phone) => phoneNumber = phone;
 }
