@@ -20,6 +20,7 @@ public class ContentBasedProfileDto
     public int AgeRating { get; set; }
     public List<CategoryDto> Categories { get; set; } = new();
     public int EpisodeCount { get; set; }
+    public List<EpisodeDto> Episodes { get; set; } = new();
 
     // New properties
     public List<EmotionSummaryDto> Emotions { get; set; } = new();
