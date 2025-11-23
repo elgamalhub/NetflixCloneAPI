@@ -39,6 +39,8 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ProfileConfiguration());
         modelBuilder.ApplyConfiguration(new PaymentLogConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileParentControlConfiguration());
+        modelBuilder.ApplyConfiguration(new PromoCodeConfiguration());
+        modelBuilder.ApplyConfiguration(new UserPromoCodeConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
 
         // Add precision for decimal properties to avoid EF Core warnings

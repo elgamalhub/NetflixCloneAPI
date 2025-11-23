@@ -35,6 +35,8 @@ public class UnitOfWork : IUnitOfWork
     private IOfferRepository? _offerRepository;
     private IWalletPaymentRepository? _walletPaymentRepository;
     private IUserRegistrationProgressRepository? _userRegistrationProgressRepository;
+    private IPromoCodeRepository? _promoCodeRepository;
+    private IUserPromoCodeRepository? _userPromoCodeRepository;
 
   // Generic repositories
     public IRepository<UserRole> UserRoleRepository { get; }
@@ -105,6 +107,8 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<Repository<PaymentWay>> _PaymentWayLogger;
     private readonly ILogger<Repository<AdminSettings>> _adminSettingsLogger;
     private readonly ILogger<Repository<ProfileParentControl>> _profileParentControlLogger;
+    private readonly ILogger<PromoCodeRepository> _promoCodeLogger;
+    private readonly ILogger<UserPromoCodeRepository> _userPromoCodeLogger;
 
 
 
@@ -152,8 +156,9 @@ public class UnitOfWork : IUnitOfWork
          ILogger<Repository<PaymentWay>> PaymentWayLogger,
          
           ILogger<Repository<AdminSettings>> adminSettingsLogger,
-          ILogger<Repository<ProfileParentControl>> profileParentControlLogger
-
+          ILogger<Repository<ProfileParentControl>> profileParentControlLogger,
+          ILogger<PromoCodeRepository> promoCodeLogger,
+ILogger<UserPromoCodeRepository> userPromoCodeLogger
         )
     {
         _context = context;
@@ -199,6 +204,8 @@ public class UnitOfWork : IUnitOfWork
         _PaymentWayLogger=PaymentWayLogger;
         _adminSettingsLogger= adminSettingsLogger;
         _profileParentControlLogger = profileParentControlLogger;
+        _promoCodeLogger = promoCodeLogger;
+        _userPromoCodeLogger = userPromoCodeLogger;
 
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
@@ -283,6 +290,12 @@ public class UnitOfWork : IUnitOfWork
 
     public IAccountRepository AccountRepository =>
      _accountRepository ??= new AccountRepository(_context, _accountLogger);
+
+    public IPromoCodeRepository PromoCodeRepository =>
+        _promoCodeRepository ??= new PromoCodeRepository(_context, _promoCodeLogger);
+
+    public IUserPromoCodeRepository UserPromoCodeRepository =>
+        _userPromoCodeRepository ??= new UserPromoCodeRepository(_context, _userPromoCodeLogger);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

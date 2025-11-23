@@ -29,6 +29,8 @@ public interface IUnitOfWork : IDisposable
     IRoleRepository RoleRepository { get; }
     IWalletPaymentRepository WalletPaymentRepository { get; }
     IUserRegistrationProgressRepository UserRegistrationProgressRepository { get; }
+    IPromoCodeRepository PromoCodeRepository { get; }
+    IUserPromoCodeRepository UserPromoCodeRepository { get; }
 
     // Generic repositories (for entities without custom repos)
     IRepository<Todo> TodoRepository { get; }

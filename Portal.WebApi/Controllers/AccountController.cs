@@ -159,5 +159,17 @@ namespace Portal.WebApi.Controllers
             return Ok(ApiResponse<List<PaymentHistorySimpleDto>>.Success(mapped));
         }
 
+        [Authorize]
+        [HttpPost("redeem-promocode")]
+        public async Task<IActionResult> RedeemPromoCode([FromBody] RedeemPromoCodeRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.PromoCode))
+                return BadRequest(ApiResponse<object>.Failure("INVALID_INPUT", "Promo code is required."));
+            var userId = User.GetUserIdOrThrow();
+            var command = new RedeemPromoCodeCommand { UserId = userId, PromoCode = dto.PromoCode.Trim() };
+            var result = await _mediator.Send(command, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
     }
 }
