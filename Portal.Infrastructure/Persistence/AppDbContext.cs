@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Portal.Domain.Entities;
 using Portal.Infrastructure.Persistence.Configurations;
+using System.Linq;
 
 namespace Portal.Infrastructure.Persistence;
 
@@ -37,6 +38,7 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ProfileTypeConfiguration());
         modelBuilder.ApplyConfiguration(new ProfileConfiguration());
         modelBuilder.ApplyConfiguration(new PaymentLogConfiguration());
+      
         SeedData.ConfigureSeedData(modelBuilder);
     }
 }

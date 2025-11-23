@@ -43,6 +43,16 @@ public interface IUnitOfWork : IDisposable
     IRepository<ContentUserReaction> ContentUserReactionRepository { get; }
     IRepository<ProfileSavedContent> ProfileSavedContentRepository { get; }
 
+    IRepository<Curruncy> CurruncyRepository { get; }
+     IRepository<Language> LanguageRepository { get; }
+     IRepository<PaymentWay> PaymentWayRepository { get; }
+     
+    IRepository<AdminSettings> AdminSettingsRepository { get; }   
+
+  
+
+    
+
     // Transaction and save methods
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     Task BeginTransactionAsync(CancellationToken cancellationToken = default);
