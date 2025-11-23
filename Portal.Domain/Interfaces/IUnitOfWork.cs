@@ -46,16 +46,11 @@ public interface IUnitOfWork : IDisposable
     IRepository<SubtitleAppearance> SubtitleAppearanceRepository { get; }
     IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
     IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
-
     IRepository<Curruncy> CurruncyRepository { get; }
-     IRepository<Language> LanguageRepository { get; }
-     IRepository<PaymentWay> PaymentWayRepository { get; }
-     
+    IRepository<Language> LanguageRepository { get; }
+    IRepository<PaymentWay> PaymentWayRepository { get; }
     IRepository<AdminSettings> AdminSettingsRepository { get; }   
-
-  
-
-    
+    IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
 
     // Transaction and save methods
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

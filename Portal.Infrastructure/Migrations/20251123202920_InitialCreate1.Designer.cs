@@ -12,8 +12,13 @@ using Portal.Infrastructure.Persistence;
 namespace Portal.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
     [Migration("20251123202920_InitialCreate1")]
     partial class InitialCreate1
+========
+    [Migration("20251123133229_init")]
+    partial class init
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -117,309 +122,533 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3007),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(8521),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أفلام ومسلسلات حركة",
                             DescriptionEn = "Action movies & shows",
                             NameAr = "حركة",
                             NameEn = "Action",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3399)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(8811)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000002"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3797),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9094),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال درامية",
                             DescriptionEn = "Drama content",
                             NameAr = "دراما",
                             NameEn = "Dramas",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3798)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9095)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("30000000-0000-0000-0000-000000000003"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3802),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9098),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال كوميدية",
                             DescriptionEn = "Comedic movies & shows",
                             NameAr = "كوميديا",
                             NameEn = "Comedies",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3803)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9098)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("40000000-0000-0000-0000-000000000004"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3806),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9101),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال إثارة",
                             DescriptionEn = "Thriller titles",
                             NameAr = "إثارة",
                             NameEn = "Thriller",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3806)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9101)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("50000000-0000-0000-0000-000000000005"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3809),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9103),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال رومانسية",
                             DescriptionEn = "Romantic content",
                             NameAr = "رومانسي",
                             NameEn = "Romance",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3809)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9104)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("60000000-0000-0000-0000-000000000006"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3818),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9113),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "خيال علمي",
                             DescriptionEn = "Science fiction content",
                             NameAr = "خيال علمي",
                             NameEn = "Sci-Fi",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3818)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9113)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("70000000-0000-0000-0000-000000000007"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3821),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9193),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال رعب",
                             DescriptionEn = "Horror content",
                             NameAr = "رعب",
                             NameEn = "Horror",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3822)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9194)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("80000000-0000-0000-0000-000000000008"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3825),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9196),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أنيمي",
                             DescriptionEn = "Anime shows and movies",
                             NameAr = "أنيمي",
                             NameEn = "Anime",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3825)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9197)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("90000000-0000-0000-0000-000000000009"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3828),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9199),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال حائزة على جوائز",
                             DescriptionEn = "Award-winning content",
                             NameAr = "حائز على جوائز",
                             NameEn = "Award-Winning",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3829)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9200)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("a0000000-0000-0000-0000-00000000000a"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3833),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9204),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال كلاسيكية",
                             DescriptionEn = "Classic movies and shows",
                             NameAr = "كلاسيكيات",
                             NameEn = "Classics",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3834)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9204)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("b0000000-0000-0000-0000-00000000000b"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3837),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9207),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال جريمة",
                             DescriptionEn = "Crime movies and shows",
                             NameAr = "جريمة",
                             NameEn = "Crime",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3837)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9207)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("c0000000-0000-0000-0000-00000000000c"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3840),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9209),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أفلام ومسلسلات وثائقية",
                             DescriptionEn = "Documentary films and series",
                             NameAr = "وثائقيات",
                             NameEn = "Documentaries",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3840)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9210)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("d0000000-0000-0000-0000-00000000000d"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3885),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9237),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أفلام ومسلسلات مصرية",
                             DescriptionEn = "Egyptian movies and shows",
                             NameAr = "أفلام مصرية",
                             NameEn = "Egyptian Movies",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3885)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9238)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-00000000000e"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3888),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9241),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال خيال",
                             DescriptionEn = "Fantasy movies and shows",
                             NameAr = "خيال",
                             NameEn = "Fantasy",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3889)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9241)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("f0000000-0000-0000-0000-00000000000f"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3892),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9243),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال خاصة بالعطلات",
                             DescriptionEn = "Holiday themed content",
                             NameAr = "سحر العطلات",
                             NameEn = "Holiday Magic",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3892)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9244)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("11000000-0000-0000-0000-000000000011"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3895),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9246),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال هوليوود",
                             DescriptionEn = "Hollywood movies and shows",
                             NameAr = "هوليوود",
                             NameEn = "Hollywood",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3896)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9247)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("12000000-0000-0000-0000-000000000012"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3899),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9249),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أفلام مستقلة",
                             DescriptionEn = "Independent films",
                             NameAr = "مستقل",
                             NameEn = "Independent",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3899)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9249)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("13000000-0000-0000-0000-000000000013"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3904),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9254),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال للأطفال والعائلة",
                             DescriptionEn = "Content for kids and families",
                             NameAr = "أطفال وعائلة",
                             NameEn = "Kids & Family",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3904)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9254)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("14000000-0000-0000-0000-000000000014"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3907),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9257),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أفلام ومسلسلات موسيقية",
                             DescriptionEn = "Musical movies and shows",
                             NameAr = "موسيقى واستعراضات",
                             NameEn = "Music & Musicals",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3908)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9257)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("15000000-0000-0000-0000-000000000015"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3911),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9260),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال قصيرة",
                             DescriptionEn = "Short films and episodes",
                             NameAr = "أفلام قصيرة",
                             NameEn = "Shorts",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3911)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9260)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("16000000-0000-0000-0000-000000000016"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3914),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9262),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال رياضية",
                             DescriptionEn = "Sports related content",
                             NameAr = "رياضة",
                             NameEn = "Sports",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3915)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9262)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("17000000-0000-0000-0000-000000000017"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3917),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9264),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "عروض كوميديا ارتجالية",
                             DescriptionEn = "Stand-up comedy specials",
                             NameAr = "كوميديا ارتجالية",
                             NameEn = "Stand-Up Comedy",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3918)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9265)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("18000000-0000-0000-0000-000000000018"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3921),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9268),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال غموض وإثارة",
                             DescriptionEn = "Mystery and suspense content",
                             NameAr = "من هو الوحش الحقيقي؟",
                             NameEn = "Who's the Real Monster?",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3921)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9268)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("19000000-0000-0000-0000-000000000019"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3924),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9271),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال مخصصة حسب الأبراج",
                             DescriptionEn = "Content curated by zodiac sign",
                             NameAr = "قائمة مراقبتك حسب برجك",
                             NameEn = "Your Zodiac Watchlist",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3924)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9271)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000020"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3927),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9274),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أفلام ومسلسلات حركة",
                             DescriptionEn = "Action movies & shows",
                             NameAr = "حركة",
                             NameEn = "Tv Action",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3928)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9274)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000021"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3930),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9277),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال درامية",
                             DescriptionEn = "Drama content",
                             NameAr = "دراما",
                             NameEn = "Tv Dramas",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3931)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9277)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("30000000-0000-0000-0000-000000000022"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3933),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9279),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال كوميدية",
                             DescriptionEn = "Comedic movies & shows",
                             NameAr = "كوميديا",
                             NameEn = "Tv Comedies",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3934)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9280)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("40000000-0000-0000-0000-000000000023"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3937),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9282),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DescriptionAr = "أعمال إثارة",
                             DescriptionEn = "Thriller titles",
                             NameAr = "إثارة",
                             NameEn = "Tv Thriller",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(3937)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 16, DateTimeKind.Utc).AddTicks(9282)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         });
                 });
 
@@ -540,34 +769,62 @@ namespace Portal.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(1309),
                             NameAr = "افلام",
                             NameEn = "Movies",
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(1703)
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2028),
+                            NameAr = "افلام",
+                            NameEn = "Movies",
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2309)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000002"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(2100),
                             NameAr = "مسلسلات",
                             NameEn = "Shows",
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(2101)
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2584),
+                            NameAr = "مسلسلات",
+                            NameEn = "Shows",
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2585)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("30000000-0000-0000-0000-000000000003"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(2103),
                             NameAr = "ألعاب",
                             NameEn = "Games",
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(2103)
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2586),
+                            NameAr = "ألعاب",
+                            NameEn = "Games",
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2587)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("40000000-0000-0000-0000-000000000004"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(2105),
                             NameAr = "الجديد والشائع",
                             NameEn = "New & Popular",
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 869, DateTimeKind.Utc).AddTicks(2105)
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2588),
+                            NameAr = "الجديد والشائع",
+                            NameEn = "New & Popular",
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 15, DateTimeKind.Utc).AddTicks(2588)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         });
                 });
 
@@ -729,62 +986,110 @@ namespace Portal.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000001"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 871, DateTimeKind.Utc).AddTicks(9881),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(3986),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DisplayOrder = 1,
                             Icon = "❤️",
                             NameAr = "حب",
                             NameEn = "Love",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(301)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4257)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000002"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(704),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4531),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DisplayOrder = 2,
                             Icon = "👍",
                             NameAr = "إعجاب",
                             NameEn = "Like",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(705)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4532)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000003"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(706),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4533),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DisplayOrder = 3,
                             Icon = "😂",
                             NameAr = "ضحك",
                             NameEn = "Haha",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(707)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4533)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000004"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(708),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4534),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DisplayOrder = 4,
                             Icon = "😮",
                             NameAr = "واو",
                             NameEn = "Wow",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(708)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4535)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000005"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(709),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4536),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DisplayOrder = 5,
                             Icon = "😢",
                             NameAr = "حزين",
                             NameEn = "Sad",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(710)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4537)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000006"),
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(716),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4540),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             DisplayOrder = 6,
                             Icon = "😠",
                             NameAr = "غاضب",
                             NameEn = "Angry",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             UpdatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 872, DateTimeKind.Utc).AddTicks(716)
+========
+                            UpdatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 17, DateTimeKind.Utc).AddTicks(4541)
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                         });
                 });
 
@@ -1354,7 +1659,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a1111111-1111-1111-1111-111111111111"),
                             AvatarUrl = "/avatars/adult-1.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 873, DateTimeKind.Utc).AddTicks(8160),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(3723),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = true,
                             IsPrimary = true,
@@ -1367,7 +1676,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a1111111-1111-1111-1111-111111111112"),
                             AvatarUrl = "/avatars/adult-2.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(416),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(7290),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1379,7 +1692,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a2222222-2222-2222-2222-222222222222"),
                             AvatarUrl = "/avatars/kid-1.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(865),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8008),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1391,7 +1708,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a3333333-3333-3333-3333-333333333333"),
                             AvatarUrl = "/avatars/adult-1.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(868),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8022),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = true,
                             IsPrimary = true,
@@ -1404,7 +1725,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a3333333-3333-3333-3333-333333333334"),
                             AvatarUrl = "/avatars/adult-2.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(871),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8027),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1416,7 +1741,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a4444444-4444-4444-4444-444444444444"),
                             AvatarUrl = "/avatars/kid-1.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(882),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8065),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1428,7 +1757,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a5555555-5555-5555-5555-555555555555"),
                             AvatarUrl = "/avatars/adult-1.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(883),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8067),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = true,
                             IsPrimary = true,
@@ -1441,7 +1774,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a5555555-5555-5555-5555-555555555556"),
                             AvatarUrl = "/avatars/adult-2.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(884),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8067),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1453,7 +1790,11 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a5555555-5555-5555-5555-555555555557"),
                             AvatarUrl = "/avatars/kid-1.png",
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             CreatedAt = new DateTime(2025, 11, 23, 20, 29, 18, 874, DateTimeKind.Utc).AddTicks(885),
+========
+                            CreatedAt = new DateTime(2025, 11, 23, 13, 32, 24, 21, DateTimeKind.Utc).AddTicks(8068),
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1931,7 +2272,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEFy84XqssK7vdfAeh8vAylqEaoSnaQmvott3Y/7H3LwmoHPEf3XxfBVz+qgtlrzuUg==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEODJHkEdgHRT/6+LoshgSymjSI97UyvpKQI/fqRzNwKWymaWLk4jGy/0vKGhGedbBw==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
                         },
                         new
@@ -1943,7 +2288,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEEVbCz363pRvw7FW9SIy98JpOgeFJpphS5t2w0xF/JQ6YavXCev2SdwG0iUOl4SE/w==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEItf6tNp74T3I+CujQTD/GXFpctEwYfcVS8iQZUoyXGxTFs+ZKxvn5t7YA1ZWil/bg==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         },
                         new
@@ -1955,7 +2304,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEFy84XqssK7vdfAeh8vAylqEaoSnaQmvott3Y/7H3LwmoHPEf3XxfBVz+qgtlrzuUg==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEODJHkEdgHRT/6+LoshgSymjSI97UyvpKQI/fqRzNwKWymaWLk4jGy/0vKGhGedbBw==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
                         },
                         new
@@ -1967,7 +2320,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEEVbCz363pRvw7FW9SIy98JpOgeFJpphS5t2w0xF/JQ6YavXCev2SdwG0iUOl4SE/w==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEItf6tNp74T3I+CujQTD/GXFpctEwYfcVS8iQZUoyXGxTFs+ZKxvn5t7YA1ZWil/bg==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         },
                         new
@@ -1979,7 +2336,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEFy84XqssK7vdfAeh8vAylqEaoSnaQmvott3Y/7H3LwmoHPEf3XxfBVz+qgtlrzuUg==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEODJHkEdgHRT/6+LoshgSymjSI97UyvpKQI/fqRzNwKWymaWLk4jGy/0vKGhGedbBw==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
                         },
                         new
@@ -1991,7 +2352,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEEVbCz363pRvw7FW9SIy98JpOgeFJpphS5t2w0xF/JQ6YavXCev2SdwG0iUOl4SE/w==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEItf6tNp74T3I+CujQTD/GXFpctEwYfcVS8iQZUoyXGxTFs+ZKxvn5t7YA1ZWil/bg==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         },
                         new
@@ -2003,7 +2368,11 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
+<<<<<<<< HEAD:Portal.Infrastructure/Migrations/20251123202920_InitialCreate1.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEEVbCz363pRvw7FW9SIy98JpOgeFJpphS5t2w0xF/JQ6YavXCev2SdwG0iUOl4SE/w==",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEItf6tNp74T3I+CujQTD/GXFpctEwYfcVS8iQZUoyXGxTFs+ZKxvn5t7YA1ZWil/bg==",
+>>>>>>>> 07738233a94f253cf063f9b01bf5f8c0390a01b9:Portal.Infrastructure/Migrations/20251123133229_init.Designer.cs
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         });
                 });

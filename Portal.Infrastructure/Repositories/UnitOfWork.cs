@@ -58,6 +58,7 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<PaymentWay> PaymentWayRepository { get; }
 
     public IRepository<AdminSettings> AdminSettingsRepository { get; }
+    public IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
 
 
 
@@ -102,8 +103,8 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<Repository<Curruncy>> _currncyLogger;
     private readonly ILogger<Repository<Language>> _languagLogger;
     private readonly ILogger<Repository<PaymentWay>> _PaymentWayLogger;
-    
     private readonly ILogger<Repository<AdminSettings>> _adminSettingsLogger;
+    private readonly ILogger<Repository<ProfileParentControl>> _profileParentControlLogger;
 
 
 
@@ -150,8 +151,8 @@ public class UnitOfWork : IUnitOfWork
         
          ILogger<Repository<PaymentWay>> PaymentWayLogger,
          
-          ILogger<Repository<AdminSettings>> adminSettingsLogger
-
+          ILogger<Repository<AdminSettings>> adminSettingsLogger,
+          ILogger<Repository<ProfileParentControl>> profileParentControlLogger
 
         )
     {
@@ -197,6 +198,7 @@ public class UnitOfWork : IUnitOfWork
         _userRegistrationProgressLogger = userRegistrationProgressLogger;
         _PaymentWayLogger=PaymentWayLogger;
         _adminSettingsLogger= adminSettingsLogger;
+        _profileParentControlLogger = profileParentControlLogger;
 
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
@@ -218,7 +220,7 @@ public class UnitOfWork : IUnitOfWork
         PaymentWayRepository = new Repository<PaymentWay>(_context, _PaymentWayLogger);
         ///
         AdminSettingsRepository = new Repository<AdminSettings>(_context,_adminSettingsLogger);
-
+        ProfileParentControlRepository = new Repository<ProfileParentControl>(_context, _profileParentControlLogger);
 
 
         ProfileActivityRepository = new Repository<ProfileActivity>(_context, _profileActivityLogger);

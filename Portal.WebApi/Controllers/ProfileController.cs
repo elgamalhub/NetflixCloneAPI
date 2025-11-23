@@ -25,6 +25,10 @@ using Portal.Application.UseCases.Profile.GetProfileActivity;
 using Portal.Infrastructure.Data;
 using Portal.Infrastructure.Persistence;
 using Portal.Domain.Entities;
+using Portal.Application.UseCases.Profile.ParentControl.CreateParentControl;
+using Portal.Application.UseCases.Profile.ParentControl.GetParentControl;
+using Portal.Application.UseCases.Profile.ParentControl.UpdateParentControl;
+using Portal.Application.UseCases.Profile.ParentControl.DeleteParentControl;
 
 namespace Portal.WebApi.Controllers;
 
@@ -389,54 +393,59 @@ public class ProfileController : ControllerBase
     [HttpPost("parent-control")]
     public async Task<IActionResult> CreateParentControl([FromBody] ProfileParentControlDto dto)
     {
-        var entity = new ProfileParentControl
+        var command = new CreateParentControlCommand
         {
-            Id = Guid.NewGuid(),
             ProfileId = dto.ProfileId,
             ChosenProfileId = dto.ChosenProfileId,
             AgeRate = dto.AgeRate,
-            Restriction = dto.Restriction,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
+            Restriction = dto.Restriction
         };
-        _dbContext.ProfileParentControls.Add(entity);
-        await _dbContext.SaveChangesAsync();
-        return Ok(entity);
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
     }
 
     [HttpPut("parent-control")]
     public async Task<IActionResult> UpdateParentControl([FromBody] ProfileParentControlDto dto)
     {
-        var entity = await _dbContext.ProfileParentControls
-            .FirstOrDefaultAsync(x => x.ProfileId == dto.ProfileId && x.ChosenProfileId == dto.ChosenProfileId);
-        if (entity == null)
-            return NotFound();
-        entity.AgeRate = dto.AgeRate;
-        entity.Restriction = dto.Restriction;
-        entity.UpdatedAt = DateTime.UtcNow;
-        await _dbContext.SaveChangesAsync();
-        return Ok(entity);
+        var command = new UpdateParentControlCommand
+        {
+            ProfileId = dto.ProfileId,
+            ChosenProfileId = dto.ChosenProfileId,
+            AgeRate = dto.AgeRate,
+            Restriction = dto.Restriction
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return BadRequest(result);
+        return Ok(result);
     }
 
-    [HttpDelete("parent-control")]
-    public async Task<IActionResult> DeleteParentControl([FromQuery] Guid profileId, [FromQuery] Guid chosenProfileId)
+    [HttpDelete("parent-control/{chosenProfileId}")]
+    public async Task<IActionResult> DeleteParentControl(Guid chosenProfileId)
     {
-        var entity = await _dbContext.ProfileParentControls
-            .FirstOrDefaultAsync(x => x.ProfileId == profileId && x.ChosenProfileId == chosenProfileId);
-        if (entity == null)
-            return NotFound();
-        _dbContext.ProfileParentControls.Remove(entity);
-        await _dbContext.SaveChangesAsync();
-        return Ok();
+        var command = new DeleteParentControlCommand
+        {
+            ChosenProfileId = chosenProfileId
+        };
+        var result = await _mediator.Send(command);
+        if (!result.IsSuccess)
+            return NotFound(result);
+        return Ok(result);
     }
 
-    [HttpGet("parent-control")]
-    public async Task<IActionResult> GetParentControl([FromQuery] Guid profileId, [FromQuery] Guid chosenProfileId)
+    [HttpGet("parent-control/{chosenProfileId}")]
+    public async Task<IActionResult> GetParentControl(Guid chosenProfileId)
     {
-        var entity = await _dbContext.ProfileParentControls
-            .FirstOrDefaultAsync(x => x.ProfileId == profileId && x.ChosenProfileId == chosenProfileId);
-        if (entity == null)
-            return NotFound();
-        return Ok(entity);
+        
+        var query = new GetParentControlQuery
+        {
+            ChosenProfileId = chosenProfileId
+        };
+        var result = await _mediator.Send(query);
+        if (!result.IsSuccess)
+            return NotFound(result);
+        return Ok(result);
     }
 }
