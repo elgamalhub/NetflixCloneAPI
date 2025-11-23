@@ -10,6 +10,7 @@ using Portal.Application.Features.Auth.Commands.UpdatePassword;
 using Portal.Application.Queries.Account;
 using Portal.Application.UseCases.Auth.Activation.ChoosePlan;
 using Portal.Shared.DTOs;
+using Portal.Application.UseCases.Payment;
 
 
 namespace Portal.WebApi.Controllers
@@ -132,6 +133,30 @@ namespace Portal.WebApi.Controllers
 
             var result = await _mediator.Send(command, cancellationToken);
             return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpGet("payment-history")]
+        [ProducesResponseType(typeof(ApiResponse<List<PaymentHistorySimpleDto>>),200)]
+        public async Task<IActionResult> GetPaymentHistory(CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var result = await _mediator.Send(new Portal.Application.UseCases.Payment.GetPaymentHistory.GetPaymentHistoryQuery { UserId = userId }, cancellationToken);
+            if (!result.IsSuccess || result.Value == null)
+                return BadRequest(result);
+
+            // Map to simplified DTO
+            var mapped = result.Value.Select(p => new PaymentHistorySimpleDto
+            {
+                Date = p.CreatedAt,
+                Description = p.PlanName ?? p.PaymentType,
+                PaymentMethod = p.PaymentType == "Card" && !string.IsNullOrEmpty(p.TransactionId)
+                    ? p.TransactionId
+                    : p.PaymentType,
+                TotalPaid = p.TotalPrice
+            }).ToList();
+
+            return Ok(ApiResponse<List<PaymentHistorySimpleDto>>.Success(mapped));
         }
 
     }
