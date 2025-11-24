@@ -10,7 +10,7 @@ public class UserRole
     public User User { get; set; } = null!;
     public Role Role { get; set; } = null!;
 
-    private UserRole() { }
+    public UserRole() { }
 
     public UserRole(Guid userId, Guid roleId)
     {

@@ -1,0 +1,17 @@
+using System;
+
+namespace Portal.Application.DTOs.Admin;
+
+public class UserDetailsDto
+{
+    public Guid Id { get; set; }
+    public string Email { get; set; } = string.Empty;
+    public string PhoneNumber { get; set; } = string.Empty;
+    public bool IsActive { get; set; }
+    public bool IsEmailVerified { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? LastLoginAt { get; set; }
+    public int PaymentCount { get; set; }
+    public SubscriptionInfoDto? SubscriptionPlan { get; set; }
+    public List<ProfileInfoDto> Profiles { get; set; } = new();
+}
