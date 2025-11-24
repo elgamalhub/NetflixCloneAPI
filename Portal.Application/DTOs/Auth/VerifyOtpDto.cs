@@ -16,4 +16,6 @@ public class VerifyOtpResponseDto
     public string TokenType { get; set; } = "Bearer";
     public string SessionState { get; set; } = null!;
     public string Scope { get; set; } = "openid profile email";
+    public string Email { get; set; } = string.Empty;
+    public string PhoneNumber { get; set; } = string.Empty;
 }

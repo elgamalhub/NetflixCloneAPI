@@ -12,6 +12,8 @@ using Portal.Application.UseCases.Auth.Activation.ChoosePlan;
 using Portal.Shared.DTOs;
 using Portal.Application.UseCases.Payment;
 using Portal.Application.UseCases.Payment.GetPaymentTypes;
+using Portal.Application.UseCases.Auth.Subscriptions.GetAvailablePlans;
+using Portal.Application.DTOs.Profile;
 
 
 namespace Portal.WebApi.Controllers
@@ -224,6 +226,66 @@ namespace Portal.WebApi.Controllers
             if (plan == null)
                 return NotFound(ApiResponse<object>.Failure("NOT_FOUND", "Plan not found."));
             return Ok(ApiResponse<object>.Success(plan));
+        }
+
+        [Authorize]
+        [HttpGet("all-user-info")]
+        [ProducesResponseType(typeof(ApiResponse<AllUserInfoResponseDto>),200)]
+        public async Task<IActionResult> GetAllUserInfo(CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            // Get user entity
+            var user = await _mediator.Send(new Portal.Application.Queries.Account.GetUserByIdQuery(userId));
+            if (user == null)
+                return NotFound(ApiResponse<object>.Failure("USER_NOT_FOUND", "User not found."));
+
+            // Get current plan
+            SubscriptionPlanDto? currentPlan = null;
+            if (user.CurrentSubscriptionPlanId != null)
+            {
+                var planEntity = await _mediator.Send(new Portal.Application.Queries.Account.GetSubscriptionPlanByIdQuery(user.CurrentSubscriptionPlanId.Value));
+                if (planEntity != null)
+                {
+                    currentPlan = new SubscriptionPlanDto
+                    {
+                        Id = planEntity.Id,
+                        Name = planEntity.Name,
+                        DisplayName = planEntity.DisplayName,
+                        Description = planEntity.DescriptionEn,
+                        MonthlyPrice = planEntity.MonthlyPrice,
+                        Currency = planEntity.Currency,
+                        Resolution = planEntity.Resolution,
+                        VideoQuality = planEntity.VideoQuality,
+                        HasHDR = planEntity.HasHDR,
+                        HasSpatialAudio = planEntity.HasSpatialAudio,
+                        MaxConcurrentStreams = planEntity.MaxConcurrentStreams,
+                        MaxDownloadDevices = planEntity.MaxDownloadDevices,
+                        IsPopular = false // Not available in entity
+                    };
+                }
+            }
+
+            // Get current payment method
+            PaymentTypeDto? currentPaymentMethod = null;
+            if (user.PaymentTypeId != null)
+            {
+                var paymentTypesResult = await _mediator.Send(new Portal.Application.UseCases.Payment.GetPaymentTypes.GetPaymentTypesQuery(), cancellationToken);
+                currentPaymentMethod = paymentTypesResult.Value?.FirstOrDefault(pt => pt.Id == user.PaymentTypeId);
+            }
+
+            // Get profiles list
+            var profilesResult = await _mediator.Send(new Portal.Application.UseCases.Profile.GetUserProfiles.GetUserProfilesQuery { UserId = userId }, cancellationToken);
+            var profiles = profilesResult?.Value?.Profiles ?? new List<ProfileDto>();
+
+            var response = new AllUserInfoResponseDto
+            {
+                Email = user.Email,
+                PhoneNumber = user.phoneNumber,
+                CurrentPlan = currentPlan,
+                CurrentPaymentMethod = currentPaymentMethod,
+                Profiles = profiles
+            };
+            return Ok(ApiResponse<AllUserInfoResponseDto>.Success(response));
         }
 
     }
