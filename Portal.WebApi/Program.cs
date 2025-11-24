@@ -1,3 +1,4 @@
+using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
 using Portal.Application;
 using Portal.Infrastructure;
@@ -6,6 +7,9 @@ using Portal.Infrastructure.Persistence;
 using Portal.Infrastructure.Persistence.Seeders;
 using Portal.WebApi;
 using Scalar.AspNetCore;
+
+// Load environment variables from .env file
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 

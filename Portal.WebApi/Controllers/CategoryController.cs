@@ -32,6 +32,15 @@ namespace Portal.WebApi.Controllers
                 return NotFound();
             return Ok(category);
         }
+
+        [HttpGet("filter")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCategoriesByContentType(Guid contentTypeId)
+        {
+            var categories = await _mediatr.Send(new GetCategoriesByContentTypeQuery(contentTypeId));
+            return Ok(categories);
+        }
+
         [HttpPut("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

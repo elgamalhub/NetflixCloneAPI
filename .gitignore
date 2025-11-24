@@ -401,3 +401,6 @@ FodyWeavers.xsd
 # User secrets (Development only)
 appsettings.*.user.json
 secrets.json
+
+# Ignore .env file for environment variables
+.env

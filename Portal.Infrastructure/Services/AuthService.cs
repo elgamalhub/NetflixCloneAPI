@@ -196,7 +196,9 @@ CreatedAt = DateTime.UtcNow,
                 new VerifyActivationResponseDto
                 {
 
-                    Message = "Token is valid. Please set your password."
+                    Message = "Token is valid. Please set your password.",
+                    Email = user.Email,
+                    PhoneNumber = user.phoneNumber ?? string.Empty
                 });
         }
         catch (Exception ex)
@@ -504,6 +506,7 @@ CreatedAt = DateTime.UtcNow,
                     Token = accessToken,
                     RefreshToken = refreshTokenString,
                     Email = user.Email,
+                    PhoneNumber = user.phoneNumber ?? string.Empty,
                     ExpiresAt = DateTime.UtcNow.AddHours(1) // Access token expiry
                 });
         }
@@ -632,6 +635,7 @@ CreatedAt = DateTime.UtcNow,
                     Token = accessToken,
                     RefreshToken = refreshTokenString,
                     Email = user.Email,
+                    PhoneNumber = user.phoneNumber ?? string.Empty,
                     ExpiresAt = DateTime.UtcNow.AddHours(8)
                 });
         }

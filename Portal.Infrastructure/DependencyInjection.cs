@@ -33,9 +33,16 @@ public static class DependencyInjection
  services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<IStripeService, StripeService>();
         
-        // Configure Stripe Settings
-        services.Configure<StripeSettings>(configuration.GetSection("Stripe"));
+     // Configure Stripe Settings from environment variables
+        services.Configure<StripeSettings>(options =>
+        {
+      var stripeSettings = new StripeSettings(configuration);
+            options.PublishableKey = stripeSettings.PublishableKey;
+            options.SecretKey = stripeSettings.SecretKey;
+            options.WebhookSecret = stripeSettings.WebhookSecret;
+  options.IsTestMode = stripeSettings.IsTestMode;
+      });
 
-        return services;
+     return services;
     }
 }

@@ -29,6 +29,11 @@ public interface IUnitOfWork : IDisposable
     IRoleRepository RoleRepository { get; }
     IWalletPaymentRepository WalletPaymentRepository { get; }
     IUserRegistrationProgressRepository UserRegistrationProgressRepository { get; }
+    IPromoCodeRepository PromoCodeRepository { get; }
+    IUserPromoCodeRepository UserPromoCodeRepository { get; }
+    IAccessDeviceRepository AccessDeviceRepository { get; }
+    IMobileDownloadDeviceRepository MobileDownloadDeviceRepository { get; }
+    IMobileDownloadRepository MobileDownloadRepository { get; }
 
     // Generic repositories (for entities without custom repos)
     IRepository<Todo> TodoRepository { get; }
@@ -46,16 +51,11 @@ public interface IUnitOfWork : IDisposable
     IRepository<SubtitleAppearance> SubtitleAppearanceRepository { get; }
     IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
     IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
-
     IRepository<Curruncy> CurruncyRepository { get; }
-     IRepository<Language> LanguageRepository { get; }
-     IRepository<PaymentWay> PaymentWayRepository { get; }
-     
+    IRepository<Language> LanguageRepository { get; }
+    IRepository<PaymentWay> PaymentWayRepository { get; }
     IRepository<AdminSettings> AdminSettingsRepository { get; }   
-
-  
-
-    
+    IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
 
     // Transaction and save methods
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

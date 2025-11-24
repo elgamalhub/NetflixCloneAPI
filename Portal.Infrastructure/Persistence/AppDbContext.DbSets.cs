@@ -60,4 +60,6 @@ public partial class AppDbContext : DbContext
     public DbSet<PlaybackSetting> PlaybackSettings { get; set; }
     public DbSet<DataUsageLookup> DataUsageLookups { get; set; }
     public DbSet<ProfileParentControl> ProfileParentControls { get; set; }
+    public DbSet<PromoCode> PromoCodes { get; set; }
+    public DbSet<UserPromoCode> UserPromoCodes { get; set; }
 }

@@ -13,6 +13,12 @@ public class ProcessCardPaymentCommandHandler
     private readonly IUnitOfWork _unitOfWork;
     private readonly ILogger<ProcessCardPaymentCommandHandler> _logger;
 
+    // Stripe keys from environment variables
+    private readonly string _stripePublishableKey = Environment.GetEnvironmentVariable("STRIPE_PUBLISHABLE_KEY") ?? string.Empty;
+    private readonly string _stripeSecretKey = Environment.GetEnvironmentVariable("STRIPE_SECRET_KEY") ?? string.Empty;
+    private readonly string _stripeWebhookSecret = Environment.GetEnvironmentVariable("STRIPE_WEBHOOK_SECRET") ?? string.Empty;
+    private readonly bool _stripeIsTestMode = Environment.GetEnvironmentVariable("STRIPE_IS_TEST_MODE") == "true";
+
     // Use the correct ProfileTypeId from SeedData
     private static readonly Guid AdultProfileTypeId = Guid.Parse("A1111111-1111-1111-1111-111111111111");
 

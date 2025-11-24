@@ -39,7 +39,8 @@ public class GetUserProfilesQueryHandler
           ProfileTypeId = p.ProfileTypeId,
                 IsActive = p.IsActive,
           AvatarUrl = p.AvatarUrl,
-          IsLocked = p.IsLocked
+          IsLocked = p.IsLocked,
+          IsPrimary = p.IsPrimary // Ensure IsPrimary is mapped
   }).ToList();
 
             _logger.LogInformation(

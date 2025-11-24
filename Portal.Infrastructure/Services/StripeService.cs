@@ -23,8 +23,10 @@ public class StripeService : IStripeService
         _unitOfWork = unitOfWork;
         _logger = logger;
 
-        // Set Stripe API key
+        // Set Stripe API key from settings
         StripeConfiguration.ApiKey = _stripeSettings.SecretKey;
+        
+        _logger.LogInformation("Stripe configured with test mode: {IsTestMode}", _stripeSettings.IsTestMode);
     }
 
     public async Task<(string CheckoutUrl, decimal Amount, string Currency)> CreateCheckoutSessionAsync(

@@ -35,6 +35,11 @@ public class UnitOfWork : IUnitOfWork
     private IOfferRepository? _offerRepository;
     private IWalletPaymentRepository? _walletPaymentRepository;
     private IUserRegistrationProgressRepository? _userRegistrationProgressRepository;
+    private IPromoCodeRepository? _promoCodeRepository;
+    private IUserPromoCodeRepository? _userPromoCodeRepository;
+    private IAccessDeviceRepository? _accessDeviceRepository;
+    private IMobileDownloadDeviceRepository? _mobileDownloadDeviceRepository;
+    private IMobileDownloadRepository? _mobileDownloadRepository;
 
   // Generic repositories
     public IRepository<UserRole> UserRoleRepository { get; }
@@ -58,6 +63,7 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<PaymentWay> PaymentWayRepository { get; }
 
     public IRepository<AdminSettings> AdminSettingsRepository { get; }
+    public IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
 
 
 
@@ -102,8 +108,10 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<Repository<Curruncy>> _currncyLogger;
     private readonly ILogger<Repository<Language>> _languagLogger;
     private readonly ILogger<Repository<PaymentWay>> _PaymentWayLogger;
-    
     private readonly ILogger<Repository<AdminSettings>> _adminSettingsLogger;
+    private readonly ILogger<Repository<ProfileParentControl>> _profileParentControlLogger;
+    private readonly ILogger<PromoCodeRepository> _promoCodeLogger;
+    private readonly ILogger<UserPromoCodeRepository> _userPromoCodeLogger;
 
 
 
@@ -150,9 +158,10 @@ public class UnitOfWork : IUnitOfWork
         
          ILogger<Repository<PaymentWay>> PaymentWayLogger,
          
-          ILogger<Repository<AdminSettings>> adminSettingsLogger
-
-
+          ILogger<Repository<AdminSettings>> adminSettingsLogger,
+          ILogger<Repository<ProfileParentControl>> profileParentControlLogger,
+          ILogger<PromoCodeRepository> promoCodeLogger,
+ILogger<UserPromoCodeRepository> userPromoCodeLogger
         )
     {
         _context = context;
@@ -197,6 +206,9 @@ public class UnitOfWork : IUnitOfWork
         _userRegistrationProgressLogger = userRegistrationProgressLogger;
         _PaymentWayLogger=PaymentWayLogger;
         _adminSettingsLogger= adminSettingsLogger;
+        _profileParentControlLogger = profileParentControlLogger;
+        _promoCodeLogger = promoCodeLogger;
+        _userPromoCodeLogger = userPromoCodeLogger;
 
         UserRoleRepository = new Repository<UserRole>(_context, _userRoleLogger);
         TodoRepository = new Repository<Todo>(_context, _todoLogger);
@@ -218,7 +230,7 @@ public class UnitOfWork : IUnitOfWork
         PaymentWayRepository = new Repository<PaymentWay>(_context, _PaymentWayLogger);
         ///
         AdminSettingsRepository = new Repository<AdminSettings>(_context,_adminSettingsLogger);
-
+        ProfileParentControlRepository = new Repository<ProfileParentControl>(_context, _profileParentControlLogger);
 
 
         ProfileActivityRepository = new Repository<ProfileActivity>(_context, _profileActivityLogger);
@@ -281,6 +293,16 @@ public class UnitOfWork : IUnitOfWork
 
     public IAccountRepository AccountRepository =>
      _accountRepository ??= new AccountRepository(_context, _accountLogger);
+
+    public IPromoCodeRepository PromoCodeRepository =>
+        _promoCodeRepository ??= new PromoCodeRepository(_context, _promoCodeLogger);
+
+    public IUserPromoCodeRepository UserPromoCodeRepository =>
+        _userPromoCodeRepository ??= new UserPromoCodeRepository(_context, _userPromoCodeLogger);
+
+    public IAccessDeviceRepository AccessDeviceRepository => _accessDeviceRepository ??= new Portal.Infrastructure.Persistence.Repositories.AccessDeviceRepository(_context);
+public IMobileDownloadDeviceRepository MobileDownloadDeviceRepository => _mobileDownloadDeviceRepository ??= new Portal.Infrastructure.Persistence.Repositories.MobileDownloadDeviceRepository(_context);
+public IMobileDownloadRepository MobileDownloadRepository => _mobileDownloadRepository ??= new Portal.Infrastructure.Persistence.Repositories.MobileDownloadRepository(_context);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
