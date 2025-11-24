@@ -288,5 +288,31 @@ namespace Portal.WebApi.Controllers
             return Ok(ApiResponse<AllUserInfoResponseDto>.Success(response));
         }
 
+        [Authorize]
+        [HttpPut("update-email")]
+        public async Task<IActionResult> UpdateEmail([FromBody] UpdateEmailRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.Email))
+                return BadRequest(ApiResponse<object>.Failure("INVALID_INPUT", "Email is required."));
+
+            var newEmail = dto.Email.Trim().ToLowerInvariant();
+            var userId = User.GetUserIdOrThrow();
+
+            // Check if email already exists
+            var existingUser = await _mediator.Send(new Portal.Application.Queries.Account.GetUserByEmailQuery(newEmail));
+            if (existingUser != null)
+                return BadRequest(ApiResponse<object>.Failure("EMAIL_EXISTS", "Email is already registered."));
+
+            // Get current user
+            var user = await _mediator.Send(new Portal.Application.Queries.Account.GetUserByIdQuery(userId));
+            if (user == null)
+                return NotFound(ApiResponse<object>.Failure("USER_NOT_FOUND", "User not found."));
+
+            user.UpdateEmail(newEmail);
+            await _mediator.Send(new Portal.Application.Commands.Account.UpdateUserCommand(user));
+
+            return Ok(ApiResponse<object>.Success(new { Message = "Email updated successfully." }));
+        }
+
     }
 }

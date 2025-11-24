@@ -99,4 +99,12 @@ public class User
     }
     public void UpdatePhoneNumber(string phone) => phoneNumber = phone;
     public Guid? PaymentTypeId { get; set; }
+
+    public void UpdateEmail(string email)
+    {
+     if (string.IsNullOrWhiteSpace(email))
+ throw new EmailRequiredException();
+ Email = email.Trim().ToLowerInvariant();
+ ModifiedAt = DateTime.UtcNow;
+}
 }
