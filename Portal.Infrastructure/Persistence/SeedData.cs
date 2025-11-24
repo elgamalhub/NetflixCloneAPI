@@ -71,7 +71,8 @@ public static class SeedData
         modelBuilder.Entity<Profile>().HasData(GetProfiles());
         // Seed MobileDownloadDevices
         modelBuilder.Entity<MobileDownloadDevice>().HasData(GetMobileDownloadDevices());
-   
+        // Seed Lookups
+        modelBuilder.Entity<Lookup>().HasData(GetLookups());
         // Seed DataUsageLookup
         modelBuilder.Entity<DataUsageLookup>().HasData(new[] {
             new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Name = "Auto" },
@@ -359,5 +360,24 @@ public static class SeedData
   }
 
     return devices;
+    }
+
+    // ----------------------------
+    // Seed Lookups (languages, currencies, payment ways, etc.)
+    // ----------------------------
+    private static List<Lookup> GetLookups()
+    {
+        return new List<Lookup>
+     {
+            // Languages
+new Lookup { Id = Guid.Parse("A0000000-1111-0000-0000-000000000001"), NameAr = "العربية", NameEn = "Arabic", Type = "Lang" },
+            new Lookup { Id = Guid.Parse("A0000000-1111-0000-0000-000000000002"), NameAr = "الإنجليزية", NameEn = "English", Type = "Lang" },
+ // Currencies
+            new Lookup { Id = Guid.Parse("C0000000-0000-0000-0000-000000000001"), NameAr = "دولار", NameEn = "US Dollar", Type = "Currency" },
+            new Lookup { Id = Guid.Parse("C0000000-0000-0000-0000-000000000002"), NameAr = "جنيه", NameEn = "Egyptian Pound", Type = "Currency" },
+      // Payment Ways
+            new Lookup { Id = Guid.Parse("B0000000-2222-0000-0000-000000000001"), NameAr = "Paybal", NameEn = "Paybal", Type = "PaymentWay" },
+            new Lookup { Id = Guid.Parse("B0000000-2222-0000-0000-000000000002"), NameAr = "Paymob", NameEn = "Paymob", Type = "PaymentWay" }
+        };
     }
 }
