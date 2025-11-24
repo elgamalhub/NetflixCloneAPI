@@ -40,6 +40,7 @@ public class UnitOfWork : IUnitOfWork
     private IAccessDeviceRepository? _accessDeviceRepository;
     private IMobileDownloadDeviceRepository? _mobileDownloadDeviceRepository;
     private IMobileDownloadRepository? _mobileDownloadRepository;
+    private ILookupRepository? _lookupRepository;
 
   // Generic repositories
     public IRepository<UserRole> UserRoleRepository { get; }
@@ -303,6 +304,7 @@ ILogger<UserPromoCodeRepository> userPromoCodeLogger
     public IAccessDeviceRepository AccessDeviceRepository => _accessDeviceRepository ??= new Portal.Infrastructure.Persistence.Repositories.AccessDeviceRepository(_context);
 public IMobileDownloadDeviceRepository MobileDownloadDeviceRepository => _mobileDownloadDeviceRepository ??= new Portal.Infrastructure.Persistence.Repositories.MobileDownloadDeviceRepository(_context);
 public IMobileDownloadRepository MobileDownloadRepository => _mobileDownloadRepository ??= new Portal.Infrastructure.Persistence.Repositories.MobileDownloadRepository(_context);
+public ILookupRepository LookupRepository => _lookupRepository ??= new Portal.Infrastructure.Persistence.Repositories.LookupRepository(_context);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
