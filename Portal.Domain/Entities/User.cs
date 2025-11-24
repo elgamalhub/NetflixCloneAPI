@@ -98,4 +98,5 @@ public class User
         ModifiedAt = DateTime.UtcNow;
     }
     public void UpdatePhoneNumber(string phone) => phoneNumber = phone;
+    public Guid? PaymentTypeId { get; set; }
 }

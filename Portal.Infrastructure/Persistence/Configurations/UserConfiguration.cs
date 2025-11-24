@@ -36,6 +36,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         
         // Index on CurrentSubscriptionPlanId for performance
         builder.HasIndex(u => u.CurrentSubscriptionPlanId);
+
+        // Payment settings
+        builder.Property(u => u.PaymentTypeId).IsRequired(false);
     }
 }
 

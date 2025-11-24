@@ -11,6 +11,7 @@ using Portal.Application.Queries.Account;
 using Portal.Application.UseCases.Auth.Activation.ChoosePlan;
 using Portal.Shared.DTOs;
 using Portal.Application.UseCases.Payment;
+using Portal.Application.UseCases.Payment.GetPaymentTypes;
 
 
 namespace Portal.WebApi.Controllers
@@ -169,6 +170,60 @@ namespace Portal.WebApi.Controllers
             var command = new RedeemPromoCodeCommand { UserId = userId, PromoCode = dto.PromoCode.Trim() };
             var result = await _mediator.Send(command, cancellationToken);
             return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpGet("payment-types")]
+        [ProducesResponseType(typeof(ApiResponse<List<PaymentTypeDto>>),200)]
+        public async Task<IActionResult> GetPaymentTypes(CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(new Portal.Application.UseCases.Payment.GetPaymentTypes.GetPaymentTypesQuery(), cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpPost("change-payment-method")]
+        public async Task<IActionResult> ChangePaymentMethod([FromBody] ChangePaymentMethodRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null || dto.PaymentTypeId == Guid.Empty)
+                return BadRequest(ApiResponse<object>.Failure("INVALID_INPUT", "PaymentTypeId is required."));
+            var userId = User.GetUserIdOrThrow();
+            var user = await _mediator.Send(new Portal.Application.Queries.Account.GetUserByIdQuery(userId));
+            if (user == null)
+                return NotFound(ApiResponse<object>.Failure("USER_NOT_FOUND", "User not found."));
+            user.PaymentTypeId = dto.PaymentTypeId;
+            await _mediator.Send(new Portal.Application.Commands.Account.UpdateUserCommand(user));
+            return Ok(ApiResponse<object>.Success(new { Message = "Payment method updated successfully." }));
+        }
+
+        [Authorize]
+        [HttpGet("user-payment-type")]
+        [ProducesResponseType(typeof(ApiResponse<PaymentTypeDto>),200)]
+        public async Task<IActionResult> GetUserPaymentType(CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var user = await _mediator.Send(new Portal.Application.Queries.Account.GetUserByIdQuery(userId));
+            if (user == null || user.PaymentTypeId == null)
+                return NotFound(ApiResponse<object>.Failure("NOT_FOUND", "User or payment type not found."));
+            var paymentType = await _mediator.Send(new Portal.Application.UseCases.Payment.GetPaymentTypes.GetPaymentTypesQuery());
+            var type = paymentType.Value?.FirstOrDefault(pt => pt.Id == user.PaymentTypeId);
+            if (type == null)
+                return NotFound(ApiResponse<object>.Failure("NOT_FOUND", "Payment type not found."));
+            return Ok(ApiResponse<PaymentTypeDto>.Success(type));
+        }
+
+        [Authorize]
+        [HttpGet("user-plan-type")]
+        public async Task<IActionResult> GetUserPlanType(CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var user = await _mediator.Send(new Portal.Application.Queries.Account.GetUserByIdQuery(userId));
+            if (user == null || user.CurrentSubscriptionPlanId == null)
+                return NotFound(ApiResponse<object>.Failure("NOT_FOUND", "User or plan not found."));
+            var plan = await _mediator.Send(new Portal.Application.Queries.Account.GetSubscriptionPlanByIdQuery(user.CurrentSubscriptionPlanId.Value));
+            if (plan == null)
+                return NotFound(ApiResponse<object>.Failure("NOT_FOUND", "Plan not found."));
+            return Ok(ApiResponse<object>.Success(plan));
         }
 
     }
