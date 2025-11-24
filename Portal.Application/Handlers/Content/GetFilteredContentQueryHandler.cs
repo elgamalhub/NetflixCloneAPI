@@ -19,7 +19,7 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
     public async Task<GetFilteredContentResult> Handle(GetFilteredContentQuery request, CancellationToken cancellationToken)
     {
         // Get all content
-        var contents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken, c=>c.Episodes);
+        var contents = await _unitOfWork.ContentRepository.GetAllAsync(cancellationToken, c => c.Episodes);
         var contentQuery = contents.AsQueryable();
 
         // Filter by ContentTypeId
@@ -53,6 +53,26 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
                 .ToHashSet();
 
             contentQuery = contentQuery.Where(c => contentIdsWithCategories.Contains(c.Id));
+        }
+
+        // Filter by Release Year
+        if (request.ReleaseYear.HasValue)
+        {
+            contentQuery = contentQuery.Where(c => c.ReleaseDate.Year == request.ReleaseYear.Value);
+            // Auto sort by ReleaseDate descending when year filter is applied
+            contentQuery = contentQuery.OrderByDescending(c => c.ReleaseDate);
+        }
+        else
+        {
+            // Apply Sorting only if no ReleaseYear filter
+            contentQuery = request.SortBy?.ToLower() switch
+            {
+                "title_asc" or "a-z" => contentQuery.OrderBy(c => c.TitleEn),
+                "title_desc" or "z-a" => contentQuery.OrderByDescending(c => c.TitleEn),
+                "release_date_asc" or "oldest" => contentQuery.OrderBy(c => c.ReleaseDate),
+                "release_date_desc" or "newest" => contentQuery.OrderByDescending(c => c.ReleaseDate),
+                _ => contentQuery.OrderByDescending(c => c.ReleaseDate) // Default: newest first
+            };
         }
 
         var filteredContents = contentQuery.ToList();
