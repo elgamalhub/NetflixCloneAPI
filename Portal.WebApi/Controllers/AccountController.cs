@@ -14,6 +14,7 @@ using Portal.Application.UseCases.Payment;
 using Portal.Application.UseCases.Payment.GetPaymentTypes;
 using Portal.Application.UseCases.Auth.Subscriptions.GetAvailablePlans;
 using Portal.Application.DTOs.Profile;
+using Portal.Application.UseCases.AccessDevice;
 
 
 namespace Portal.WebApi.Controllers
@@ -314,5 +315,40 @@ namespace Portal.WebApi.Controllers
             return Ok(ApiResponse<object>.Success(new { Message = "Email updated successfully." }));
         }
 
+        [Authorize]
+        [HttpGet("access-devices")]
+        public async Task<IActionResult> GetAccessDevices(CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var devices = await _mediator.Send(new GetAccessDevicesQuery { UserId = userId }, cancellationToken);
+            return Ok(ApiResponse<List<AccessDeviceDto>>.Success(devices));
+        }
+
+        [Authorize]
+        [HttpPost("access-devices")]
+        public async Task<IActionResult> SaveAccessDevice([FromBody] SaveAccessDeviceRequestDto dto, CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var result = await _mediator.Send(new SaveAccessDeviceCommand { UserId = userId, Dto = dto }, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpPost("signout-all-device")]
+        public async Task<IActionResult> SignOutAllDevice(CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var result = await _mediator.Send(new SignOutAllDeviceCommand { UserId = userId }, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpPost("sign-out-device")]
+        public async Task<IActionResult> SignOutDevice([FromBody] SignOutDeviceRequestDto dto, CancellationToken cancellationToken)
+        {
+            var userId = User.GetUserIdOrThrow();
+            var result = await _mediator.Send(new SignOutDeviceCommand { UserId = userId, DeviceId = dto.DeviceId }, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
     }
 }

@@ -41,6 +41,7 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ProfileParentControlConfiguration());
         modelBuilder.ApplyConfiguration(new PromoCodeConfiguration());
         modelBuilder.ApplyConfiguration(new UserPromoCodeConfiguration());
+        modelBuilder.ApplyConfiguration(new AccessDeviceConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
 
         // Add precision for decimal properties to avoid EF Core warnings
@@ -55,4 +56,6 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.TotalPrice).HasPrecision(18,2);
         });
     }
+
+    public DbSet<AccessDevice> AccessDevices { get; set; }
 }

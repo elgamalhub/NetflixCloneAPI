@@ -31,6 +31,7 @@ public interface IUnitOfWork : IDisposable
     IUserRegistrationProgressRepository UserRegistrationProgressRepository { get; }
     IPromoCodeRepository PromoCodeRepository { get; }
     IUserPromoCodeRepository UserPromoCodeRepository { get; }
+    IAccessDeviceRepository AccessDeviceRepository { get; }
 
     // Generic repositories (for entities without custom repos)
     IRepository<Todo> TodoRepository { get; }

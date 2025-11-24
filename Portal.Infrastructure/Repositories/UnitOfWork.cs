@@ -37,6 +37,7 @@ public class UnitOfWork : IUnitOfWork
     private IUserRegistrationProgressRepository? _userRegistrationProgressRepository;
     private IPromoCodeRepository? _promoCodeRepository;
     private IUserPromoCodeRepository? _userPromoCodeRepository;
+    private IAccessDeviceRepository? _accessDeviceRepository;
 
   // Generic repositories
     public IRepository<UserRole> UserRoleRepository { get; }
@@ -296,6 +297,8 @@ ILogger<UserPromoCodeRepository> userPromoCodeLogger
 
     public IUserPromoCodeRepository UserPromoCodeRepository =>
         _userPromoCodeRepository ??= new UserPromoCodeRepository(_context, _userPromoCodeLogger);
+
+    public IAccessDeviceRepository AccessDeviceRepository => _accessDeviceRepository ??= new Portal.Infrastructure.Persistence.Repositories.AccessDeviceRepository(_context);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
