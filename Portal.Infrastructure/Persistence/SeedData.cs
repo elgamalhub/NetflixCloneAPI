@@ -69,6 +69,9 @@ public static class SeedData
 
         // Seed Profiles
         modelBuilder.Entity<Profile>().HasData(GetProfiles());
+        // Seed MobileDownloadDevices
+        modelBuilder.Entity<MobileDownloadDevice>().HasData(GetMobileDownloadDevices());
+   
         // Seed DataUsageLookup
         modelBuilder.Entity<DataUsageLookup>().HasData(new[] {
             new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Name = "Auto" },
@@ -315,5 +318,46 @@ public static class SeedData
             ));
         }
         return profiles;
+    }
+
+    // ----------------------------
+    // Seed MobileDownloadDevices (2 devices per user)
+    // ----------------------------
+    private static List<MobileDownloadDevice> GetMobileDownloadDevices()
+    {
+      var devices = new List<MobileDownloadDevice>();
+    
+        // All user IDs from seed data with device assignments
+  var userDevices = new[]
+ {
+   new { UserId = AdminUserId, Device1 = "iPhone 14 Pro", Device2 = "iPad Pro" },
+            new { UserId = AdminUserId2, Device1 = "Samsung Galaxy S23", Device2 = "Xiaomi 13" },
+        new { UserId = Guid.Parse("cccccccc-cccc-cccc-cccc-ccccccccccce"), Device1 = "Google Pixel 8", Device2 = "OnePlus 11" },
+            new { UserId = SubscriberUserId, Device1 = "iPhone 14 Pro", Device2 = "Samsung Galaxy S23" },
+       new { UserId = SubscriberUserId1, Device1 = "iPad Pro", Device2 = "Google Pixel 8" },
+   new { UserId = SubscriberUserId2, Device1 = "OnePlus 11", Device2 = "Xiaomi 13" },
+   new { UserId = SubscriberUserId3, Device1 = "iPhone 14 Pro", Device2 = "iPad Pro" }
+        };
+
+        foreach (var user in userDevices)
+        {
+            // Device 1 for this user
+        devices.Add(new MobileDownloadDevice
+       {
+                Id = Guid.NewGuid(),
+      UserId = user.UserId,
+  Name = user.Device1
+  });
+
+   // Device 2 for this user
+ devices.Add(new MobileDownloadDevice
+   {
+            Id = Guid.NewGuid(),
+     UserId = user.UserId,
+  Name = user.Device2
+            });
+  }
+
+    return devices;
     }
 }

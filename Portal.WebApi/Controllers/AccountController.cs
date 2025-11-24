@@ -358,7 +358,8 @@ namespace Portal.WebApi.Controllers
         {
             if (dto == null || string.IsNullOrWhiteSpace(dto.Name))
                 return BadRequest(ApiResponse<object>.Failure("INVALID_INPUT", "Device name is required."));
-            var deviceId = await _mediator.Send(new AddMobileDeviceCommand { Name = dto.Name }, cancellationToken);
+            var userId = User.GetUserIdOrThrow();
+            var deviceId = await _mediator.Send(new AddMobileDeviceCommand { UserId = userId, Name = dto.Name }, cancellationToken);
             return Ok(ApiResponse<object>.Success(new { DeviceId = deviceId }));
         }
 
@@ -366,7 +367,8 @@ namespace Portal.WebApi.Controllers
         [HttpGet("mobile-devices")]
         public async Task<IActionResult> GetMobileDevices(CancellationToken cancellationToken)
         {
-            var devices = await _mediator.Send(new GetMobileDevicesQuery(), cancellationToken);
+            var userId = User.GetUserIdOrThrow();
+            var devices = await _mediator.Send(new GetMobileDevicesQuery { UserId = userId }, cancellationToken);
             return Ok(ApiResponse<List<MobileDownloadDeviceDto>>.Success(devices));
         }
 
@@ -374,7 +376,8 @@ namespace Portal.WebApi.Controllers
         [HttpDelete("remove-mobile-device/{deviceId}")]
         public async Task<IActionResult> RemoveMobileDevice(Guid deviceId, CancellationToken cancellationToken)
         {
-            var result = await _mediator.Send(new RemoveMobileDeviceCommand { DeviceId = deviceId }, cancellationToken);
+            var userId = User.GetUserIdOrThrow();
+            var result = await _mediator.Send(new RemoveMobileDeviceCommand { UserId = userId, DeviceId = deviceId }, cancellationToken);
             return result.IsSuccess ? Ok(result) : BadRequest(result);
         }
     }

@@ -18,7 +18,7 @@ namespace Portal.Application.UseCases.MobileDownloadDevice
  public AddMobileDeviceCommandHandler(IUnitOfWork unitOfWork) { _unitOfWork = unitOfWork; }
  public async Task<Guid> Handle(AddMobileDeviceCommand request, CancellationToken cancellationToken)
  {
- var device = new Portal.Domain.Entities.MobileDownloadDevice { Id = Guid.NewGuid(), Name = request.Name };
+ var device = new Portal.Domain.Entities.MobileDownloadDevice { Id = Guid.NewGuid(), UserId = request.UserId, Name = request.Name };
  await _unitOfWork.MobileDownloadDeviceRepository.AddAsync(device, cancellationToken);
  await _unitOfWork.SaveChangesAsync(cancellationToken);
  return device.Id;
@@ -31,7 +31,7 @@ namespace Portal.Application.UseCases.MobileDownloadDevice
  public GetMobileDevicesQueryHandler(IUnitOfWork unitOfWork) { _unitOfWork = unitOfWork; }
  public async Task<List<MobileDownloadDeviceDto>> Handle(GetMobileDevicesQuery request, CancellationToken cancellationToken)
  {
- var devices = await _unitOfWork.MobileDownloadDeviceRepository.GetAllWithDownloadsAsync(cancellationToken);
+ var devices = await _unitOfWork.MobileDownloadDeviceRepository.GetByUserIdAsync(request.UserId, cancellationToken);
  // Get all content IDs used in downloads
  var contentIds = devices.SelectMany(d => d.Downloads.Select(dl => dl.ContentId)).Distinct().ToList();
  // Query content names from ContentRepository
