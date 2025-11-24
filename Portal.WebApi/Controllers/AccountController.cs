@@ -15,6 +15,7 @@ using Portal.Application.UseCases.Payment.GetPaymentTypes;
 using Portal.Application.UseCases.Auth.Subscriptions.GetAvailablePlans;
 using Portal.Application.DTOs.Profile;
 using Portal.Application.UseCases.AccessDevice;
+using Portal.Application.UseCases.MobileDownloadDevice;
 
 
 namespace Portal.WebApi.Controllers
@@ -348,6 +349,32 @@ namespace Portal.WebApi.Controllers
         {
             var userId = User.GetUserIdOrThrow();
             var result = await _mediator.Send(new SignOutDeviceCommand { UserId = userId, DeviceId = dto.DeviceId }, cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpPost("add-mobile-device")]
+        public async Task<IActionResult> AddMobileDevice([FromBody] AddMobileDeviceRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.Name))
+                return BadRequest(ApiResponse<object>.Failure("INVALID_INPUT", "Device name is required."));
+            var deviceId = await _mediator.Send(new AddMobileDeviceCommand { Name = dto.Name }, cancellationToken);
+            return Ok(ApiResponse<object>.Success(new { DeviceId = deviceId }));
+        }
+
+        [Authorize]
+        [HttpGet("mobile-devices")]
+        public async Task<IActionResult> GetMobileDevices(CancellationToken cancellationToken)
+        {
+            var devices = await _mediator.Send(new GetMobileDevicesQuery(), cancellationToken);
+            return Ok(ApiResponse<List<MobileDownloadDeviceDto>>.Success(devices));
+        }
+
+        [Authorize]
+        [HttpDelete("remove-mobile-device/{deviceId}")]
+        public async Task<IActionResult> RemoveMobileDevice(Guid deviceId, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(new RemoveMobileDeviceCommand { DeviceId = deviceId }, cancellationToken);
             return result.IsSuccess ? Ok(result) : BadRequest(result);
         }
     }

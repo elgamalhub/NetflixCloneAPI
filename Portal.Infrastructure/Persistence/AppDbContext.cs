@@ -42,6 +42,8 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new PromoCodeConfiguration());
         modelBuilder.ApplyConfiguration(new UserPromoCodeConfiguration());
         modelBuilder.ApplyConfiguration(new AccessDeviceConfiguration());
+        modelBuilder.ApplyConfiguration(new MobileDownloadDeviceConfiguration());
+        modelBuilder.ApplyConfiguration(new MobileDownloadConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
 
         // Add precision for decimal properties to avoid EF Core warnings
@@ -58,4 +60,6 @@ public partial class AppDbContext : DbContext
     }
 
     public DbSet<AccessDevice> AccessDevices { get; set; }
+    public DbSet<MobileDownloadDevice> MobileDownloadDevices { get; set; }
+    public DbSet<MobileDownload> MobileDownloads { get; set; }
 }
