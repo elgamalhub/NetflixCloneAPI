@@ -73,6 +73,10 @@ public static class SeedData
         modelBuilder.Entity<MobileDownloadDevice>().HasData(GetMobileDownloadDevices());
         // Seed Lookups
         modelBuilder.Entity<Lookup>().HasData(GetLookups());
+        
+        // Seed AdminSettings
+        modelBuilder.Entity<AdminSettings>().HasData(GetAdminSettings());
+        
         // Seed DataUsageLookup
         modelBuilder.Entity<DataUsageLookup>().HasData(new[] {
             new DataUsageLookup { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Name = "Auto" },
@@ -378,6 +382,31 @@ new Lookup { Id = Guid.Parse("A0000000-1111-0000-0000-000000000001"), NameAr = "
       // Payment Ways
             new Lookup { Id = Guid.Parse("B0000000-2222-0000-0000-000000000001"), NameAr = "Paybal", NameEn = "Paybal", Type = "PaymentWay" },
             new Lookup { Id = Guid.Parse("B0000000-2222-0000-0000-000000000002"), NameAr = "Paymob", NameEn = "Paymob", Type = "PaymentWay" }
+        };
+    }
+
+    // ----------------------------
+    // Seed AdminSettings
+    // ----------------------------
+    private static List<AdminSettings> GetAdminSettings()
+    {
+        return new List<AdminSettings>
+        {
+            new AdminSettings
+{
+            LangId = Guid.Parse("A0000000-1111-0000-0000-000000000002"), // English
+    CurrId = Guid.Parse("C0000000-0000-0000-0000-000000000002"), // Egyptian Pound
+              PaymentwayId = Guid.Parse("B0000000-2222-0000-0000-000000000002"), // Paymob
+         PlatFormNAme = "Netflix Clone",
+          SupporEmail = "support@netflixclone.com",
+         HomePageVedioUrl = "https://example.com/videos/home.mp4",
+       TVShowUrl = "https://example.com/videos/tvshows.mp4",
+     MoviesDefualtPreviewUrl = "https://example.com/videos/movies.mp4",
+  GamsDefualtPreviewUrl = "https://example.com/videos/games.mp4",
+    EmailNotifications = true,
+   PushNotifications = true,
+       SmsNotifications = false
+      }
         };
     }
 }
