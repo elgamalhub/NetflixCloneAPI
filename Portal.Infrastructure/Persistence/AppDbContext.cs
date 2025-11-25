@@ -46,6 +46,8 @@ public partial class AppDbContext : DbContext
         modelBuilder.ApplyConfiguration(new MobileDownloadConfiguration());
         modelBuilder.ApplyConfiguration(new LookupConfiguration());
         SeedData.ConfigureSeedData(modelBuilder);
+        modelBuilder.ApplyConfiguration(new ContentLanguageConfiguration());
+
 
         // Add precision for decimal properties to avoid EF Core warnings
         modelBuilder.Entity<Offer>(entity =>

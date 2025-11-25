@@ -8,7 +8,7 @@ namespace Portal.Infrastructure.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<ContentLanguage> builder)
         {
-            builder.ToTable("ContentLanguage");
+            builder.ToTable("ContentLanguages");
 
             builder.HasKey(x => x.Id);
 
@@ -22,9 +22,12 @@ namespace Portal.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(x => x.Language)
-                   .WithMany()
-                   .HasForeignKey(x => x.LanguageId)
-                   .OnDelete(DeleteBehavior.Restrict);
+       .WithMany()
+       .HasForeignKey(x => x.LanguageId)
+       .OnDelete(DeleteBehavior.Restrict)
+       .HasConstraintName("FK_ContentLanguages_Lookups_LanguageId");
+
+
         }
     }
 }

@@ -37,6 +37,15 @@ namespace Portal.Application.Handlers.Content
                 content.AddCategory(catId);
             }
 
+            if (request.Languages != null && request.Languages.Any())
+            {
+                foreach (var lang in request.Languages)
+                {
+                    var contentLang = new ContentLanguage(content.Id, lang.LanguageId, lang.Type);
+                    await _uow.ContentLanguageRepository.AddAsync(contentLang);
+                }
+            }
+
             // Only Movie has SetMovieInfo
             if (request.Duration.HasValue && !string.IsNullOrEmpty(request.VideoUrl))
             {
