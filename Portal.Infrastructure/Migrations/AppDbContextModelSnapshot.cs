@@ -119,7 +119,7 @@ namespace Portal.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("14369de8-e0ed-4548-865a-ebe7b6264420"),
+                            Id = new Guid("9aeed9ab-b539-4be0-a37a-015a7bb17944"),
                             CurrId = new Guid("c0000000-0000-0000-0000-000000000002"),
                             EmailNotifications = true,
                             GamsDefualtPreviewUrl = "https://example.com/videos/games.mp4",
@@ -179,309 +179,309 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 80, DateTimeKind.Utc).AddTicks(9246),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(6414),
                             DescriptionAr = "أفلام ومسلسلات حركة",
                             DescriptionEn = "Action movies & shows",
                             NameAr = "حركة",
                             NameEn = "Action",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 80, DateTimeKind.Utc).AddTicks(9700)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(6701)
                         },
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000002"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(163),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7043),
                             DescriptionAr = "أعمال درامية",
                             DescriptionEn = "Drama content",
                             NameAr = "دراما",
                             NameEn = "Dramas",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(164)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7044)
                         },
                         new
                         {
                             Id = new Guid("30000000-0000-0000-0000-000000000003"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(168),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7047),
                             DescriptionAr = "أعمال كوميدية",
                             DescriptionEn = "Comedic movies & shows",
                             NameAr = "كوميديا",
                             NameEn = "Comedies",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(169)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7048)
                         },
                         new
                         {
                             Id = new Guid("40000000-0000-0000-0000-000000000004"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(173),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7050),
                             DescriptionAr = "أعمال إثارة",
                             DescriptionEn = "Thriller titles",
                             NameAr = "إثارة",
                             NameEn = "Thriller",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(173)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7050)
                         },
                         new
                         {
                             Id = new Guid("50000000-0000-0000-0000-000000000005"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(177),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7052),
                             DescriptionAr = "أعمال رومانسية",
                             DescriptionEn = "Romantic content",
                             NameAr = "رومانسي",
                             NameEn = "Romance",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(177)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7052)
                         },
                         new
                         {
                             Id = new Guid("60000000-0000-0000-0000-000000000006"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(195),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7070),
                             DescriptionAr = "خيال علمي",
                             DescriptionEn = "Science fiction content",
                             NameAr = "خيال علمي",
                             NameEn = "Sci-Fi",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(195)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7070)
                         },
                         new
                         {
                             Id = new Guid("70000000-0000-0000-0000-000000000007"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(199),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7072),
                             DescriptionAr = "أعمال رعب",
                             DescriptionEn = "Horror content",
                             NameAr = "رعب",
                             NameEn = "Horror",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(200)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7072)
                         },
                         new
                         {
                             Id = new Guid("80000000-0000-0000-0000-000000000008"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(203),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7075),
                             DescriptionAr = "أنيمي",
                             DescriptionEn = "Anime shows and movies",
                             NameAr = "أنيمي",
                             NameEn = "Anime",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(203)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7075)
                         },
                         new
                         {
                             Id = new Guid("90000000-0000-0000-0000-000000000009"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(207),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7107),
                             DescriptionAr = "أعمال حائزة على جوائز",
                             DescriptionEn = "Award-winning content",
                             NameAr = "حائز على جوائز",
                             NameEn = "Award-Winning",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(207)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7108)
                         },
                         new
                         {
                             Id = new Guid("a0000000-0000-0000-0000-00000000000a"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(213),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7112),
                             DescriptionAr = "أعمال كلاسيكية",
                             DescriptionEn = "Classic movies and shows",
                             NameAr = "كلاسيكيات",
                             NameEn = "Classics",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(213)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7112)
                         },
                         new
                         {
                             Id = new Guid("b0000000-0000-0000-0000-00000000000b"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(216),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7114),
                             DescriptionAr = "أعمال جريمة",
                             DescriptionEn = "Crime movies and shows",
                             NameAr = "جريمة",
                             NameEn = "Crime",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(217)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7115)
                         },
                         new
                         {
                             Id = new Guid("c0000000-0000-0000-0000-00000000000c"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(220),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7117),
                             DescriptionAr = "أفلام ومسلسلات وثائقية",
                             DescriptionEn = "Documentary films and series",
                             NameAr = "وثائقيات",
                             NameEn = "Documentaries",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(220)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7117)
                         },
                         new
                         {
                             Id = new Guid("d0000000-0000-0000-0000-00000000000d"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(270),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7120),
                             DescriptionAr = "أفلام ومسلسلات مصرية",
                             DescriptionEn = "Egyptian movies and shows",
                             NameAr = "أفلام مصرية",
                             NameEn = "Egyptian Movies",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(270)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7120)
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-00000000000e"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(275),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7123),
                             DescriptionAr = "أعمال خيال",
                             DescriptionEn = "Fantasy movies and shows",
                             NameAr = "خيال",
                             NameEn = "Fantasy",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(275)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7123)
                         },
                         new
                         {
                             Id = new Guid("f0000000-0000-0000-0000-00000000000f"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(279),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7126),
                             DescriptionAr = "أعمال خاصة بالعطلات",
                             DescriptionEn = "Holiday themed content",
                             NameAr = "سحر العطلات",
                             NameEn = "Holiday Magic",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(279)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7126)
                         },
                         new
                         {
                             Id = new Guid("11000000-0000-0000-0000-000000000011"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(283),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7130),
                             DescriptionAr = "أعمال هوليوود",
                             DescriptionEn = "Hollywood movies and shows",
                             NameAr = "هوليوود",
                             NameEn = "Hollywood",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(283)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7130)
                         },
                         new
                         {
                             Id = new Guid("12000000-0000-0000-0000-000000000012"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(287),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7132),
                             DescriptionAr = "أفلام مستقلة",
                             DescriptionEn = "Independent films",
                             NameAr = "مستقل",
                             NameEn = "Independent",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(287)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7133)
                         },
                         new
                         {
                             Id = new Guid("13000000-0000-0000-0000-000000000013"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(294),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7136),
                             DescriptionAr = "أعمال للأطفال والعائلة",
                             DescriptionEn = "Content for kids and families",
                             NameAr = "أطفال وعائلة",
                             NameEn = "Kids & Family",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(294)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7136)
                         },
                         new
                         {
                             Id = new Guid("14000000-0000-0000-0000-000000000014"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(298),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7138),
                             DescriptionAr = "أفلام ومسلسلات موسيقية",
                             DescriptionEn = "Musical movies and shows",
                             NameAr = "موسيقى واستعراضات",
                             NameEn = "Music & Musicals",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(298)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7138)
                         },
                         new
                         {
                             Id = new Guid("15000000-0000-0000-0000-000000000015"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(302),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7140),
                             DescriptionAr = "أعمال قصيرة",
                             DescriptionEn = "Short films and episodes",
                             NameAr = "أفلام قصيرة",
                             NameEn = "Shorts",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(303)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7141)
                         },
                         new
                         {
                             Id = new Guid("16000000-0000-0000-0000-000000000016"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(306),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7144),
                             DescriptionAr = "أعمال رياضية",
                             DescriptionEn = "Sports related content",
                             NameAr = "رياضة",
                             NameEn = "Sports",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(306)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7144)
                         },
                         new
                         {
                             Id = new Guid("17000000-0000-0000-0000-000000000017"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(310),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7146),
                             DescriptionAr = "عروض كوميديا ارتجالية",
                             DescriptionEn = "Stand-up comedy specials",
                             NameAr = "كوميديا ارتجالية",
                             NameEn = "Stand-Up Comedy",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(311)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7146)
                         },
                         new
                         {
                             Id = new Guid("18000000-0000-0000-0000-000000000018"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(315),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7148),
                             DescriptionAr = "أعمال غموض وإثارة",
                             DescriptionEn = "Mystery and suspense content",
                             NameAr = "من هو الوحش الحقيقي؟",
                             NameEn = "Who's the Real Monster?",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(315)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7148)
                         },
                         new
                         {
                             Id = new Guid("19000000-0000-0000-0000-000000000019"),
                             ContentTypeId = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(319),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7150),
                             DescriptionAr = "أعمال مخصصة حسب الأبراج",
                             DescriptionEn = "Content curated by zodiac sign",
                             NameAr = "قائمة مراقبتك حسب برجك",
                             NameEn = "Your Zodiac Watchlist",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(319)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7151)
                         },
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000020"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(324),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7153),
                             DescriptionAr = "أفلام ومسلسلات حركة",
                             DescriptionEn = "Action movies & shows",
                             NameAr = "حركة",
                             NameEn = "Tv Action",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(324)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7154)
                         },
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000021"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(327),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7175),
                             DescriptionAr = "أعمال درامية",
                             DescriptionEn = "Drama content",
                             NameAr = "دراما",
                             NameEn = "Tv Dramas",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(328)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7175)
                         },
                         new
                         {
                             Id = new Guid("30000000-0000-0000-0000-000000000022"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(331),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7177),
                             DescriptionAr = "أعمال كوميدية",
                             DescriptionEn = "Comedic movies & shows",
                             NameAr = "كوميديا",
                             NameEn = "Tv Comedies",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(331)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7177)
                         },
                         new
                         {
                             Id = new Guid("40000000-0000-0000-0000-000000000023"),
                             ContentTypeId = new Guid("20000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(335),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7179),
                             DescriptionAr = "أعمال إثارة",
                             DescriptionEn = "Thriller titles",
                             NameAr = "إثارة",
                             NameEn = "Tv Thriller",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(335)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 779, DateTimeKind.Utc).AddTicks(7180)
                         });
                 });
 
@@ -570,6 +570,31 @@ namespace Portal.Infrastructure.Migrations
                     b.ToTable("ContentCategory", (string)null);
                 });
 
+            modelBuilder.Entity("Portal.Domain.Entities.ContentLanguage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LanguageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentId");
+
+                    b.HasIndex("LanguageId");
+
+                    b.ToTable("ContentLanguages");
+                });
+
             modelBuilder.Entity("Portal.Domain.Entities.ContentType", b =>
                 {
                     b.Property<Guid>("Id")
@@ -602,34 +627,34 @@ namespace Portal.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(187),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(6954),
                             NameAr = "افلام",
                             NameEn = "Movies",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(636)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7237)
                         },
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(1139),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7517),
                             NameAr = "مسلسلات",
                             NameEn = "Shows",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(1141)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7518)
                         },
                         new
                         {
                             Id = new Guid("30000000-0000-0000-0000-000000000003"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(1144),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7521),
                             NameAr = "ألعاب",
                             NameEn = "Games",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(1144)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7521)
                         },
                         new
                         {
                             Id = new Guid("40000000-0000-0000-0000-000000000004"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(1147),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7523),
                             NameAr = "الجديد والشائع",
                             NameEn = "New & Popular",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 78, DateTimeKind.Utc).AddTicks(1147)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 777, DateTimeKind.Utc).AddTicks(7523)
                         });
                 });
 
@@ -772,62 +797,62 @@ namespace Portal.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(8246),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2331),
                             DisplayOrder = 1,
                             Icon = "❤️",
                             NameAr = "حب",
                             NameEn = "Love",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(8672)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2606)
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9308),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2875),
                             DisplayOrder = 2,
                             Icon = "👍",
                             NameAr = "إعجاب",
                             NameEn = "Like",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9309)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2876)
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000003"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9389),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2878),
                             DisplayOrder = 3,
                             Icon = "😂",
                             NameAr = "ضحك",
                             NameEn = "Haha",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9390)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2878)
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000004"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9394),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2879),
                             DisplayOrder = 4,
                             Icon = "😮",
                             NameAr = "واو",
                             NameEn = "Wow",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9395)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2879)
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000005"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9399),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2880),
                             DisplayOrder = 5,
                             Icon = "😢",
                             NameAr = "حزين",
                             NameEn = "Sad",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9401)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2880)
                         },
                         new
                         {
                             Id = new Guid("e0000000-0000-0000-0000-000000000006"),
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9409),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2885),
                             DisplayOrder = 6,
                             Icon = "😠",
                             NameAr = "غاضب",
                             NameEn = "Angry",
-                            UpdatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 81, DateTimeKind.Utc).AddTicks(9410)
+                            UpdatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 780, DateTimeKind.Utc).AddTicks(2886)
                         });
                 });
 
@@ -880,6 +905,25 @@ namespace Portal.Infrastructure.Migrations
                     b.HasIndex("ContentId");
 
                     b.ToTable("Episode", (string)null);
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.Language", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("NameArr")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Language");
                 });
 
             modelBuilder.Entity("Portal.Domain.Entities.Lookup", b =>
@@ -955,85 +999,85 @@ namespace Portal.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("121109a6-ac77-4d0a-8468-51a397200659"),
+                            Id = new Guid("45c53511-2ff9-44f9-acfd-e43859820d9d"),
                             Name = "iPhone 14 Pro",
                             UserId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
                         },
                         new
                         {
-                            Id = new Guid("05f508c4-53ea-4688-824b-a72e6a3178dd"),
+                            Id = new Guid("95bc148c-6849-4ae2-b431-a72e71442c45"),
                             Name = "iPad Pro",
                             UserId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
                         },
                         new
                         {
-                            Id = new Guid("fe70d0ae-02eb-499a-90f7-f804f2128084"),
+                            Id = new Guid("c853b391-f21f-49b3-8ebb-47930466bc20"),
                             Name = "Samsung Galaxy S23",
                             UserId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc")
                         },
                         new
                         {
-                            Id = new Guid("d1297ecf-ff82-4d4f-8396-73c87f550d92"),
+                            Id = new Guid("092d1323-0957-46f3-9904-040b69e82933"),
                             Name = "Xiaomi 13",
                             UserId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc")
                         },
                         new
                         {
-                            Id = new Guid("69585607-0225-4a3f-89c7-e24fd9cefc63"),
+                            Id = new Guid("f5e39e17-1850-4ed8-b7c1-ec57286f4800"),
                             Name = "Google Pixel 8",
                             UserId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccce")
                         },
                         new
                         {
-                            Id = new Guid("f7a0d2f6-73f6-4bf5-8f72-6d568f25d7b3"),
+                            Id = new Guid("4fa8d13e-4b51-49dc-9c83-c69cf3728a5a"),
                             Name = "OnePlus 11",
                             UserId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccce")
                         },
                         new
                         {
-                            Id = new Guid("de2e76a5-373c-4281-9649-96cf57d8f7d7"),
+                            Id = new Guid("45293ff6-f9f3-40b1-84d1-9b17f28d0ede"),
                             Name = "iPhone 14 Pro",
                             UserId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")
                         },
                         new
                         {
-                            Id = new Guid("00e09b14-8c0f-420a-bd93-f37df96652c9"),
+                            Id = new Guid("7568e44d-40b2-489c-a791-011304f1354e"),
                             Name = "Samsung Galaxy S23",
                             UserId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")
                         },
                         new
                         {
-                            Id = new Guid("7c888c4f-7ca2-4bd3-bbea-eeffdf105026"),
+                            Id = new Guid("bc4ce72a-b8a0-4e1d-bb82-a78a32f25ceb"),
                             Name = "iPad Pro",
                             UserId = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd")
                         },
                         new
                         {
-                            Id = new Guid("304ad7b6-0476-48d3-8560-45fd9d1eb565"),
+                            Id = new Guid("530e0214-2c09-4ed9-847e-2a2ec6844b6f"),
                             Name = "Google Pixel 8",
                             UserId = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd")
                         },
                         new
                         {
-                            Id = new Guid("82da589a-e4bd-4d08-8f92-773c0b4ec973"),
+                            Id = new Guid("1bce4539-02c4-44c8-83bb-9fa07c3ee25b"),
                             Name = "OnePlus 11",
                             UserId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee")
                         },
                         new
                         {
-                            Id = new Guid("e333dcb3-4fc8-4667-b794-e1b59c2ac7f6"),
+                            Id = new Guid("995b303c-f9c2-442d-b50f-52ff5f55e1f8"),
                             Name = "Xiaomi 13",
                             UserId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee")
                         },
                         new
                         {
-                            Id = new Guid("a786d976-db23-4155-9ddf-172105dfaf4c"),
+                            Id = new Guid("9dd138f3-4c06-4793-8b23-f1439911d37c"),
                             Name = "iPhone 14 Pro",
                             UserId = new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff")
                         },
                         new
                         {
-                            Id = new Guid("9e2e0c3b-12b8-4d32-8ae8-58b9839ab921"),
+                            Id = new Guid("49c998a0-1de3-4465-90e7-91da7b333b6e"),
                             Name = "iPad Pro",
                             UserId = new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff")
                         });
@@ -1516,7 +1560,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a1111111-1111-1111-1111-111111111111"),
                             AvatarUrl = "/avatars/adult-1.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 83, DateTimeKind.Utc).AddTicks(9682),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(6586),
                             IsActive = true,
                             IsLocked = true,
                             IsPrimary = true,
@@ -1529,7 +1573,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a1111111-1111-1111-1111-111111111112"),
                             AvatarUrl = "/avatars/adult-2.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2193),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(8422),
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1541,7 +1585,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a2222222-2222-2222-2222-222222222222"),
                             AvatarUrl = "/avatars/kid-1.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2686),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9590),
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1553,7 +1597,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a3333333-3333-3333-3333-333333333333"),
                             AvatarUrl = "/avatars/adult-1.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2693),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9597),
                             IsActive = true,
                             IsLocked = true,
                             IsPrimary = true,
@@ -1566,7 +1610,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a3333333-3333-3333-3333-333333333334"),
                             AvatarUrl = "/avatars/adult-2.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2696),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9599),
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1578,7 +1622,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a4444444-4444-4444-4444-444444444444"),
                             AvatarUrl = "/avatars/kid-1.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2708),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9618),
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1590,7 +1634,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a5555555-5555-5555-5555-555555555555"),
                             AvatarUrl = "/avatars/adult-1.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2710),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9620),
                             IsActive = true,
                             IsLocked = true,
                             IsPrimary = true,
@@ -1603,7 +1647,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a5555555-5555-5555-5555-555555555556"),
                             AvatarUrl = "/avatars/adult-2.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2711),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9621),
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1615,7 +1659,7 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("a5555555-5555-5555-5555-555555555557"),
                             AvatarUrl = "/avatars/kid-1.png",
-                            CreatedAt = new DateTime(2025, 11, 25, 13, 32, 35, 84, DateTimeKind.Utc).AddTicks(2713),
+                            CreatedAt = new DateTime(2025, 11, 25, 19, 43, 29, 781, DateTimeKind.Utc).AddTicks(9622),
                             IsActive = true,
                             IsLocked = false,
                             IsPrimary = false,
@@ -1798,19 +1842,19 @@ namespace Portal.Infrastructure.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             Code = "WELCOME10",
-                            ExpirationDate = new DateTime(2025, 12, 25, 13, 32, 34, 821, DateTimeKind.Utc).AddTicks(7020)
+                            ExpirationDate = new DateTime(2025, 12, 25, 19, 43, 29, 597, DateTimeKind.Utc).AddTicks(8873)
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
                             Code = "SUMMER25",
-                            ExpirationDate = new DateTime(2026, 1, 25, 13, 32, 34, 821, DateTimeKind.Utc).AddTicks(7745)
+                            ExpirationDate = new DateTime(2026, 1, 25, 19, 43, 29, 597, DateTimeKind.Utc).AddTicks(9352)
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333333"),
                             Code = "VIP50",
-                            ExpirationDate = new DateTime(2025, 12, 5, 13, 32, 34, 821, DateTimeKind.Utc).AddTicks(7754)
+                            ExpirationDate = new DateTime(2025, 12, 5, 19, 43, 29, 597, DateTimeKind.Utc).AddTicks(9359)
                         });
                 });
 
@@ -2135,7 +2179,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFejRKbF4n56mxgyxEb9shW4HpoXEW8mGxUgBuMvcxXX6+G8T8knG2INtK1GTFIo4g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECfwEBrzQPcCqRaRUMr5NubdXFebq+tSVG2CSl3QJAtjRFo+mTqNSPuaIltxCLH86Q==",
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
                         },
                         new
@@ -2147,7 +2191,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPChqql6U0viqpIdwQC7EoWMR3gRcjy4xr3+YGvX8lmo7AuhunU7cYXdt8LjNimYxw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMSIEU5JhP5CPTkZUb5j7UsJ+omqsK3N1yoIRsQhwh77+tq8f+9R/x8vTjiRoYFwvQ==",
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         },
                         new
@@ -2159,7 +2203,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFejRKbF4n56mxgyxEb9shW4HpoXEW8mGxUgBuMvcxXX6+G8T8knG2INtK1GTFIo4g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECfwEBrzQPcCqRaRUMr5NubdXFebq+tSVG2CSl3QJAtjRFo+mTqNSPuaIltxCLH86Q==",
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
                         },
                         new
@@ -2171,7 +2215,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPChqql6U0viqpIdwQC7EoWMR3gRcjy4xr3+YGvX8lmo7AuhunU7cYXdt8LjNimYxw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMSIEU5JhP5CPTkZUb5j7UsJ+omqsK3N1yoIRsQhwh77+tq8f+9R/x8vTjiRoYFwvQ==",
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         },
                         new
@@ -2183,7 +2227,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFejRKbF4n56mxgyxEb9shW4HpoXEW8mGxUgBuMvcxXX6+G8T8knG2INtK1GTFIo4g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECfwEBrzQPcCqRaRUMr5NubdXFebq+tSVG2CSl3QJAtjRFo+mTqNSPuaIltxCLH86Q==",
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
                         },
                         new
@@ -2195,7 +2239,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPChqql6U0viqpIdwQC7EoWMR3gRcjy4xr3+YGvX8lmo7AuhunU7cYXdt8LjNimYxw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMSIEU5JhP5CPTkZUb5j7UsJ+omqsK3N1yoIRsQhwh77+tq8f+9R/x8vTjiRoYFwvQ==",
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         },
                         new
@@ -2207,7 +2251,7 @@ namespace Portal.Infrastructure.Migrations
                             HasCompletedPayment = false,
                             IsActive = true,
                             IsEmailVerified = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPChqql6U0viqpIdwQC7EoWMR3gRcjy4xr3+YGvX8lmo7AuhunU7cYXdt8LjNimYxw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMSIEU5JhP5CPTkZUb5j7UsJ+omqsK3N1yoIRsQhwh77+tq8f+9R/x8vTjiRoYFwvQ==",
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
                         });
                 });
@@ -2561,6 +2605,25 @@ namespace Portal.Infrastructure.Migrations
                         .HasForeignKey("ContentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Portal.Domain.Entities.ContentLanguage", b =>
+                {
+                    b.HasOne("Portal.Domain.Entities.Content", "Content")
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Portal.Domain.Entities.Language", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Content");
+
+                    b.Navigation("Language");
                 });
 
             modelBuilder.Entity("Portal.Domain.Entities.ContentUserReaction", b =>
