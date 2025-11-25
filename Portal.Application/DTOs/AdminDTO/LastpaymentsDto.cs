@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Portal.Application.Handlers.AdminHandlar
+namespace Portal.Application.DTOs.AdminDTO
 {
     public class LastpaymentsDto
     {

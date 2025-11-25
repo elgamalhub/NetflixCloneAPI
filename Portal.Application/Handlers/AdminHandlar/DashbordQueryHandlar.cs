@@ -7,7 +7,7 @@ using Portal.Shared.DTOs;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Collections.Generic; 
+using System.Collections.Generic;
 
 namespace Portal.Application.Handlers.AdminHandlar
 {
@@ -23,27 +23,19 @@ namespace Portal.Application.Handlers.AdminHandlar
         public async Task<ApiResponse<DashboredDTO>> Handle(DashbordQueryRequst request, CancellationToken cancellationToken)
         {
             var DashBoredDtoResponse = new DashboredDTO();
-
-
+            
+          
             var AllContentFromDB = await unitOfWork.ContentRepository.GetAllAsync(cancellationToken);
             var ContentViewFromDB = await unitOfWork.ContentViewRepository.GetAllAsync(cancellationToken);
             var AllReactionsFromDB = await unitOfWork.ContentUserReactionRepository.GetAllAsync(cancellationToken);
-
+            var AllPaymentsFromDB = await unitOfWork.PaymentRepository.GetAllAsync(cancellationToken);
        
             var TotalUserFromDb = await unitOfWork.UserRepository.GetAllAsync(cancellationToken);
-            if (TotalUserFromDb != null)
-            {
-                DashBoredDtoResponse.TotalUsers = TotalUserFromDb.Count();
-            }
-
-          
+            if (TotalUserFromDb != null) DashBoredDtoResponse.TotalUsers = TotalUserFromDb.Count();
+            
             var TotalProfilesFromDb = await unitOfWork.ProfileRepository.GetAllAsync(cancellationToken);
-            if (TotalProfilesFromDb != null)
-            {
-                DashBoredDtoResponse.TotalProfiles = TotalProfilesFromDb.Count();
-            }
-
-       
+            if (TotalProfilesFromDb != null) DashBoredDtoResponse.TotalProfiles = TotalProfilesFromDb.Count();
+            
             var TotalAdultsAndKidds = await unitOfWork.ProfileTypeRepository.GetAllAsync(cancellationToken);
             if (TotalAdultsAndKidds != null)
             {
@@ -51,53 +43,61 @@ namespace Portal.Application.Handlers.AdminHandlar
                 DashBoredDtoResponse.TotalslKids = TotalAdultsAndKidds.Where(e => e.Name.ToLower() == "kid").Count();
             }
 
+          
             if (ContentViewFromDB != null && AllContentFromDB != null)
             {
                 var topTenContentStats = ContentViewFromDB
                     .GroupBy(view => view.ContentId)
-                    .Select(group => new
-                    {
-                        ContentId = group.Key,
-                        TotalViews = group.Count()
-                    })
+                    .Select(group => new { ContentId = group.Key, TotalViews = group.Count() })
                     .OrderByDescending(stat => stat.TotalViews)
                     .Take(10)
                     .ToList();
 
                 DashBoredDtoResponse.TotalTenContentViews = topTenContentStats.Sum(stat => stat.TotalViews);
 
-                
                 var top10ContentIds = topTenContentStats.Select(stat => stat.ContentId).ToList();
+                
+               
                 DashBoredDtoResponse.TopTenContent = AllContentFromDB
                     .Where(c => top10ContentIds.Contains(c.Id))
+                    .Select(c => new ContentSummaryDTO 
+                    {
+                        Id = c.Id,
+                        TitleEn = c.TitleEn,
+                        TitleAr = c.TitleAr,
+                        ThumbnailUrl = c.ThumbnailUrl
+                    })
                     .ToList();
             }
 
-            
+           
             if (AllReactionsFromDB != null && AllContentFromDB != null)
             {
                 var top10ReactionStats = AllReactionsFromDB
                     .GroupBy(reaction => reaction.ContentId)
-                    .Select(group => new
-                    {
-                        ContentId = group.Key,
-                        TotalReactions = group.Count() 
-                    })
+                    .Select(group => new { ContentId = group.Key, TotalReactions = group.Count() })
                     .OrderByDescending(stat => stat.TotalReactions)
                     .Take(10)
                     .ToList();
 
-               
                 DashBoredDtoResponse.TotalTencontentUserReactions = top10ReactionStats.Sum(stat => stat.TotalReactions);
 
-                
                 var top10ContentIds = top10ReactionStats.Select(stat => stat.ContentId).ToList();
-                DashBoredDtoResponse.ContentUserReactions = AllContentFromDB
+                
+                
+                DashBoredDtoResponse.TopTenContentUserReactions = AllContentFromDB 
                     .Where(c => top10ContentIds.Contains(c.Id))
+                    .Select(c => new ContentSummaryDTO 
+                    {
+                        Id = c.Id,
+                        TitleEn = c.TitleEn,
+                        TitleAr = c.TitleAr,
+                        ThumbnailUrl = c.ThumbnailUrl
+                    })
                     .ToList();
             }
-            var AllPaymentsFromDB = await unitOfWork.PaymentRepository.GetAllAsync(cancellationToken);
 
+           
             if (AllPaymentsFromDB != null)
             {
                 var last10Payments = AllPaymentsFromDB
@@ -105,7 +105,6 @@ namespace Portal.Application.Handlers.AdminHandlar
                     .Take(10)
                     .ToList();
 
-                
                 DashBoredDtoResponse.LastTenpayments = last10Payments
                     .Select(p => new LastpaymentsDto
                     {
@@ -115,10 +114,10 @@ namespace Portal.Application.Handlers.AdminHandlar
                         Currency = p.Currency,
                         Status = p.Status,
                         CreatedAt = p.CreatedAt
-                       
                     })
                     .ToList();
             }
+
             return ApiResponse<DashboredDTO>.Success(DashBoredDtoResponse);
         }
     }

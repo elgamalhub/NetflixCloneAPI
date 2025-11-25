@@ -1,5 +1,4 @@
-﻿using Portal.Application.Handlers.AdminHandlar;
-using Portal.Domain.Entities;
+﻿using Portal.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,16 +17,23 @@ namespace Portal.Application.DTOs.AdminDTO
          
         public int TotalslKids { get; set; }
 
-        public List<Domain.Entities.Content> TopTenContent { get; set; } = new List<Domain.Entities.Content>();
+        
 
         public int TotalTenContentViews { get; set; }
 
-        public List<Domain.Entities.Content> ContentUserReactions { get; set; }= new List<Domain.Entities.Content>();
+  
 
         public int TotalTencontentUserReactions { get; set; }
 
 
-        public List <LastpaymentsDto> LastTenpayments { get; set; } = new List <LastpaymentsDto>(); 
+        public List <LastpaymentsDto> LastTenpayments { get; set; } = new List <LastpaymentsDto>();
+
+
+
+        public List<ContentSummaryDTO> TopTenContent { get; set; } = new();
+
+
+        public List<ContentSummaryDTO> TopTenContentUserReactions { get; set; } = new();
 
 
 
