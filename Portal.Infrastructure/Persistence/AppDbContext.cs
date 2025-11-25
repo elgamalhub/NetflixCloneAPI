@@ -64,4 +64,6 @@ public partial class AppDbContext : DbContext
     public DbSet<MobileDownloadDevice> MobileDownloadDevices { get; set; }
     public DbSet<MobileDownload> MobileDownloads { get; set; }
     public DbSet<Lookup> Lookups { get; set; }
+    public DbSet<ContentLanguage> ContentLanguages { get; set; }
+
 }

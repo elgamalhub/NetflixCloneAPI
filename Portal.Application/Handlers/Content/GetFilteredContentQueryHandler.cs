@@ -74,6 +74,20 @@ public class GetFilteredContentQueryHandler : IRequestHandler<GetFilteredContent
                 _ => contentQuery.OrderByDescending(c => c.ReleaseDate) // Default: newest first
             };
         }
+        // Filter by Language
+        if (request.LanguageId.HasValue || !string.IsNullOrEmpty(request.LanguageType))
+        {
+            var allContentLanguages = await _unitOfWork.ContentLanguageRepository.GetAllAsync(cancellationToken);
+
+            if (request.LanguageId.HasValue)
+                allContentLanguages = allContentLanguages.Where(cl => cl.LanguageId == request.LanguageId.Value).ToList();
+
+            if (!string.IsNullOrEmpty(request.LanguageType))
+                allContentLanguages = allContentLanguages.Where(cl => cl.Type.ToLower() == request.LanguageType.ToLower()).ToList();
+
+            var filteredContentIds = allContentLanguages.Select(cl => cl.ContentId).Distinct().ToHashSet();
+            contentQuery = contentQuery.Where(c => filteredContentIds.Contains(c.Id));
+        }
 
         var filteredContents = contentQuery.ToList();
         var totalCount = filteredContents.Count;

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Portal.Application.Commands.Content;
 using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
+using Portal.Domain.Entities;
 using Portal.Shared.Dtos;
 using Portal.Shared.DTOs;
 
@@ -58,7 +59,9 @@ namespace Portal.WebApi.Controllers
     [FromQuery] Guid? contentTypeId,
     [FromQuery] List<Guid>? categoryIds,
     [FromQuery] int? releaseYear,
-    [FromQuery] string? sortBy, // "title_asc", "title_desc", "a-z", "z-a", "release_date_asc", "release_date_desc", "newest", "oldest"
+    [FromQuery] string? sortBy,
+    [FromQuery] Guid? languageId,
+    [FromQuery] string? languageType, // Original | Dubbed | Subtitled
     [FromQuery] int pageNumber = 1,
     [FromQuery] int pageSize = 20,
     CancellationToken cancellationToken = default)
@@ -102,6 +105,8 @@ namespace Portal.WebApi.Controllers
                 CategoryIds = categoryIds,
                 ReleaseYear = releaseYear,
                 SortBy = sortBy,
+                LanguageId = languageId,
+                LanguageType = languageType,
                 PageNumber = pageNumber,
                 PageSize = pageSize
             };

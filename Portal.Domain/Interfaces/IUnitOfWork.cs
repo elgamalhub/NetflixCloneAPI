@@ -18,7 +18,11 @@ public interface IUnitOfWork : IDisposable
     IAccountRepository AccountRepository { get; }
     IProfileRepository ProfileRepository { get; }
     IProfileTypeRepository ProfileTypeRepository { get; }
-    
+
+    IRepository<Content> ContentRepository { get; }
+    IRepository<Language> LanguageRepository { get; }
+    IRepository<ContentLanguage> ContentLanguageRepository { get; }
+
     // NEW: Payment and Plan repositories
     IPaymentRepository PaymentRepository { get; }
     IPaymentLogRepository PaymentLogRepository { get; }
@@ -39,7 +43,6 @@ public interface IUnitOfWork : IDisposable
     // Generic repositories (for entities without custom repos)
     IRepository<Todo> TodoRepository { get; }
     IRepository<Episode> EpisodeRepository { get; }
-    IRepository<Content> ContentRepository { get; }
     IRepository<UserRole> UserRoleRepository { get; }
     IRepository<Category> CategoryRepository { get; }
     IRepository<ContentType> ContentTypeRepository { get; }
@@ -53,7 +56,6 @@ public interface IUnitOfWork : IDisposable
     IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
     IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
     IRepository<Curruncy> CurruncyRepository { get; }
-    IRepository<Language> LanguageRepository { get; }
     IRepository<PaymentWay> PaymentWayRepository { get; }
     IRepository<AdminSettings> AdminSettingsRepository { get; }   
     IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
@@ -63,4 +65,6 @@ public interface IUnitOfWork : IDisposable
     Task BeginTransactionAsync(CancellationToken cancellationToken = default);
     Task CommitTransactionAsync(CancellationToken cancellationToken = default);
     Task RollbackTransactionAsync(CancellationToken cancellationToken = default);
+
+
 }

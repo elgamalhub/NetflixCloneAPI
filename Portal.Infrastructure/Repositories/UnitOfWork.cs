@@ -66,6 +66,9 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<AdminSettings> AdminSettingsRepository { get; }
     public IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
 
+    public IRepository<ContentLanguage> ContentLanguageRepository { get; }
+
+
 
 
     // Logger fields for generic repositories
@@ -113,6 +116,8 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<Repository<ProfileParentControl>> _profileParentControlLogger;
     private readonly ILogger<PromoCodeRepository> _promoCodeLogger;
     private readonly ILogger<UserPromoCodeRepository> _userPromoCodeLogger;
+    private readonly ILogger<Repository<ContentLanguage>> _contentLanguageLogger;
+
 
 
 
@@ -144,6 +149,8 @@ public class UnitOfWork : IUnitOfWork
         ILogger<UserSubscriptionRepository> userSubscriptionLogger,
         ILogger<ProfileRepository> profileLogger,
         ILogger<ProfileTypeRepository> profileTypeLogger,
+        ILogger<Repository<ContentLanguage>> contentLanguageLogger,
+
         // NEW: Payment repository loggers
         ILogger<PaymentRepository> paymentLogger,
         ILogger<PaymentLogRepository> paymentLogLogger,
@@ -194,8 +201,11 @@ ILogger<UserPromoCodeRepository> userPromoCodeLogger
         _roleLogger = roleLogger;
         _currncyLogger = currncyLogger;
         _languagLogger = languagLogger;
-       
-        
+        _contentLanguageLogger = contentLanguageLogger;
+        ContentLanguageRepository = new Repository<ContentLanguage>(_context, _contentLanguageLogger);
+
+
+
         // NEW: Initialize payment loggers
         _paymentLogger = paymentLogger;
         _paymentLogLogger = paymentLogLogger;
