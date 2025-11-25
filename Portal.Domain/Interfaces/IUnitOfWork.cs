@@ -20,7 +20,6 @@ public interface IUnitOfWork : IDisposable
     IProfileTypeRepository ProfileTypeRepository { get; }
 
     IRepository<Content> ContentRepository { get; }
-    IRepository<Language> LanguageRepository { get; }
     IRepository<ContentLanguage> ContentLanguageRepository { get; }
 
     // NEW: Payment and Plan repositories
@@ -55,8 +54,6 @@ public interface IUnitOfWork : IDisposable
     IRepository<SubtitleAppearance> SubtitleAppearanceRepository { get; }
     IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
     IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
-    IRepository<Curruncy> CurruncyRepository { get; }
-    IRepository<PaymentWay> PaymentWayRepository { get; }
     IRepository<AdminSettings> AdminSettingsRepository { get; }   
     IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
 

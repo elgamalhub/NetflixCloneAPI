@@ -59,9 +59,7 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<PlaybackSetting> PlaybackSettingRepository { get; }
     public IRepository<DataUsageLookup> DataUsageLookupRepository { get; }
 
-    public IRepository<Curruncy> CurruncyRepository { get; }
-    public IRepository<Language> LanguageRepository { get; }
-    public IRepository<PaymentWay> PaymentWayRepository { get; }
+
 
     public IRepository<AdminSettings> AdminSettingsRepository { get; }
     public IRepository<ProfileParentControl> ProfileParentControlRepository { get; }
@@ -109,9 +107,7 @@ public class UnitOfWork : IUnitOfWork
     private readonly ILogger<OfferRepository> _offerLogger;
     private readonly ILogger<WalletPaymentRepository> _walletPaymentLogger;
     private readonly ILogger<UserRegistrationProgressRepository> _userRegistrationProgressLogger;
-    private readonly ILogger<Repository<Curruncy>> _currncyLogger;
-    private readonly ILogger<Repository<Language>> _languagLogger;
-    private readonly ILogger<Repository<PaymentWay>> _PaymentWayLogger;
+
     private readonly ILogger<Repository<AdminSettings>> _adminSettingsLogger;
     private readonly ILogger<Repository<ProfileParentControl>> _profileParentControlLogger;
     private readonly ILogger<PromoCodeRepository> _promoCodeLogger;
@@ -161,10 +157,7 @@ public class UnitOfWork : IUnitOfWork
         ILogger<WalletPaymentRepository> walletPaymentLogger,
         ILogger<UserRegistrationProgressRepository> userRegistrationProgressLogger,
         ILogger<RoleRepository> roleLogger,
-          ILogger<Repository<Curruncy>> currncyLogger,
-         ILogger<Repository<Language>> languagLogger,
-        
-         ILogger<Repository<PaymentWay>> PaymentWayLogger,
+
          
           ILogger<Repository<AdminSettings>> adminSettingsLogger,
           ILogger<Repository<ProfileParentControl>> profileParentControlLogger,
@@ -199,8 +192,7 @@ ILogger<UserPromoCodeRepository> userPromoCodeLogger
         _profileLogger = profileLogger;
         _profileTypeLogger = profileTypeLogger;
         _roleLogger = roleLogger;
-        _currncyLogger = currncyLogger;
-        _languagLogger = languagLogger;
+
         _contentLanguageLogger = contentLanguageLogger;
         ContentLanguageRepository = new Repository<ContentLanguage>(_context, _contentLanguageLogger);
 
@@ -215,7 +207,6 @@ ILogger<UserPromoCodeRepository> userPromoCodeLogger
         _offerLogger = offerLogger;
         _walletPaymentLogger = walletPaymentLogger;
         _userRegistrationProgressLogger = userRegistrationProgressLogger;
-        _PaymentWayLogger=PaymentWayLogger;
         _adminSettingsLogger= adminSettingsLogger;
         _profileParentControlLogger = profileParentControlLogger;
         _promoCodeLogger = promoCodeLogger;
@@ -235,10 +226,7 @@ ILogger<UserPromoCodeRepository> userPromoCodeLogger
         
 
 
-        ///////////
-        CurruncyRepository = new Repository<Curruncy>(_context, _currncyLogger);
-        LanguageRepository = new Repository<Language>(_context, _languagLogger);
-        PaymentWayRepository = new Repository<PaymentWay>(_context, _PaymentWayLogger);
+
         ///
         AdminSettingsRepository = new Repository<AdminSettings>(_context,_adminSettingsLogger);
         ProfileParentControlRepository = new Repository<ProfileParentControl>(_context, _profileParentControlLogger);

@@ -10,7 +10,7 @@ namespace Portal.Domain.Entities
         public Content Content { get; private set; } = null!;
 
         public Guid LanguageId { get; private set; }
-        public Language Language { get; private set; } = null!;
+        public Lookup Language { get; private set; } = null!;
 
         /// <summary>
         /// Original / Dubbed / Subtitled
