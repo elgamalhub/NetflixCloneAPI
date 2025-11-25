@@ -47,6 +47,27 @@ public class JwtService : IJwtService
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
+    public string GenerateResetPasswordToken(string email)
+    {
+        var claims = new List<Claim>
+        {
+            new(JwtRegisteredClaimNames.Email, email),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new("token_type", "reset_password")
+        };
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
+        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var token = new JwtSecurityToken(
+            issuer: _issuer,
+            audience: _audience,
+            claims: claims,
+            notBefore: DateTime.UtcNow,
+            expires: DateTime.UtcNow.AddHours(1), // Reset password token valid for 1 hour
+            signingCredentials: credentials
+        );
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+
     public string GenerateAccessToken(Guid userId, string email, string role)
     {
         var claims = new List<Claim>
@@ -178,6 +199,74 @@ public class JwtService : IJwtService
         }
     }
 
+    public TokenValidationResult ValidateResetPasswordToken(string token)
+    {
+        try
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var key = Encoding.UTF8.GetBytes(_secretKey);
+
+            var validationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(key),
+                ValidateIssuer = true,
+                ValidIssuer = _issuer,
+                ValidateAudience = true,
+                ValidAudience = _audience,
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero
+            };
+
+            var principal = tokenHandler.ValidateToken(token, validationParameters, out _);
+
+            var emailClaim = principal.FindFirst(ClaimTypes.Email)
+                             ?? principal.FindFirst(JwtRegisteredClaimNames.Email);
+            var tokenTypeClaim = principal.FindFirst("token_type");
+
+            // Verify it's a reset_password token
+            if (tokenTypeClaim?.Value != "reset_password")
+            {
+                return new TokenValidationResult
+                {
+                    IsValid = false,
+                    ErrorMessage = "Invalid token type"
+                };
+            }
+
+            if (emailClaim == null || string.IsNullOrWhiteSpace(emailClaim.Value))
+            {
+                return new TokenValidationResult
+                {
+                    IsValid = false,
+                    ErrorMessage = "Invalid or missing email in token"
+                };
+            }
+
+            return new TokenValidationResult
+            {
+                IsValid = true,
+                Email = emailClaim?.Value ?? string.Empty
+            };
+        }
+        catch (SecurityTokenExpiredException)
+        {
+            return new TokenValidationResult
+            {
+                IsValid = false,
+                ErrorMessage = "Token has expired"
+            };
+        }
+        catch (Exception ex)
+        {
+            return new TokenValidationResult
+            {
+                IsValid = false,
+                ErrorMessage = $"Token validation failed: {ex.Message}"
+            };
+        }
+    }
+
     //public Guid? GetUserIdFromToken(string token)
     //{
     //  var principal = ValidateToken(token);
@@ -258,7 +347,8 @@ public class JwtService : IJwtService
 //    {
 //        var randomBytes = new byte[64];
 //     using var rng = RandomNumberGenerator.Create();
-//      rng.GetBytes(randomBytes);
+
+//        rng.GetBytes(randomBytes);
 //        return Convert.ToBase64String(randomBytes);
 //    }
 
