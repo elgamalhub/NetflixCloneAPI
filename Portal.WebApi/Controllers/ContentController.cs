@@ -54,12 +54,14 @@ namespace Portal.WebApi.Controllers
         /// filter content based on profile, content type, and categories with pagination
         [HttpGet("filtered")]
         public async Task<ActionResult<ApiResponse<GetFilteredContentResult>>> GetFilteredContent(
-            [FromQuery] Guid? profileId,
-            [FromQuery] Guid? contentTypeId,
-            [FromQuery] List<Guid>? categoryIds,
-            [FromQuery] int pageNumber = 1,
-            [FromQuery] int pageSize = 20,
-            CancellationToken cancellationToken = default)
+    [FromQuery] Guid? profileId,
+    [FromQuery] Guid? contentTypeId,
+    [FromQuery] List<Guid>? categoryIds,
+    [FromQuery] int? releaseYear,
+    [FromQuery] string? sortBy, // "title_asc", "title_desc", "a-z", "z-a", "release_date_asc", "release_date_desc", "newest", "oldest"
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 20,
+    CancellationToken cancellationToken = default)
         {
             // Validation
             if (pageNumber < 1)
@@ -76,17 +78,35 @@ namespace Portal.WebApi.Controllers
                     "Page size must be between 1 and 100"));
             }
 
+            // Validate release year
+            if (releaseYear.HasValue && (releaseYear < 1900 || releaseYear > DateTime.Now.Year + 5))
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_RELEASE_YEAR",
+                    "Release year must be between 1900 and current year + 5"));
+            }
+
+            // Validate sortBy parameter
+            var validSortOptions = new[] { "title_asc", "title_desc", "a-z", "z-a", "release_date_asc", "release_date_desc", "newest", "oldest" };
+            if (!string.IsNullOrEmpty(sortBy) && !validSortOptions.Contains(sortBy.ToLower()))
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_SORT_BY",
+                    $"Valid sort options are: {string.Join(", ", validSortOptions)}"));
+            }
+
             var query = new GetFilteredContentQuery
             {
                 ProfileId = profileId,
                 ContentTypeId = contentTypeId,
                 CategoryIds = categoryIds,
+                ReleaseYear = releaseYear,
+                SortBy = sortBy,
                 PageNumber = pageNumber,
                 PageSize = pageSize
             };
 
             var result = await _mediator.Send(query, cancellationToken);
-
             return Ok(ApiResponse<GetFilteredContentResult>.Success(result));
         }
 

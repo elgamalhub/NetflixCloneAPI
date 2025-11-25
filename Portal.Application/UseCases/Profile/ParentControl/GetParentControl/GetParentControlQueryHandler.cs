@@ -29,6 +29,12 @@ public class GetParentControlQueryHandler
             .FindAsync(x => x.ChosenProfileId == request.ChosenProfileId, cancellationToken))
             .FirstOrDefault();
 
+        if (entity == null)
+        {
+            return ApiResponse<GetParentControlResponseDto>.Failure(
+                "NOT_FOUND",
+                "Parent control settings not found for this profile");
+        }
 
         var response = new GetParentControlResponseDto
         {
