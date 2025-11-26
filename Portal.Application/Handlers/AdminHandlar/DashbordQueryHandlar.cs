@@ -36,11 +36,11 @@ namespace Portal.Application.Handlers.AdminHandlar
             var TotalProfilesFromDb = await unitOfWork.ProfileRepository.GetAllAsync(cancellationToken);
             if (TotalProfilesFromDb != null) DashBoredDtoResponse.TotalProfiles = TotalProfilesFromDb.Count();
             
-            var TotalAdultsAndKidds = await unitOfWork.ProfileTypeRepository.GetAllAsync(cancellationToken);
-            if (TotalAdultsAndKidds != null)
+          
+            if (TotalProfilesFromDb != null)
             {
-                DashBoredDtoResponse.TotalAdults = TotalAdultsAndKidds.Where(e => e.Name.ToLower() == "adult").Count();
-                DashBoredDtoResponse.TotalslKids = TotalAdultsAndKidds.Where(e => e.Name.ToLower() == "kid").Count();
+                DashBoredDtoResponse.TotalAdults = TotalProfilesFromDb.Where(e => e.Name.ToLower().Contains("adult") ).Count();
+                DashBoredDtoResponse.TotalslKids = TotalProfilesFromDb.Where(e => e.Name.ToLower().Contains("kid")).Count();
             }
 
           
