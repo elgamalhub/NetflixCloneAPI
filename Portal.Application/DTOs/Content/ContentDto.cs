@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Portal.Application.DTOs.Content
 {
@@ -24,11 +21,14 @@ namespace Portal.Application.DTOs.Content
         public string TypeAr { get; set; } = string.Empty;
         public DateTime ReleaseDate { get; set; }
         public int AgeRating { get; set; }
+
         public List<string> CategoriesEn { get; set; } = new();
         public List<string> CategoriesAr { get; set; } = new();
 
         public List<EpisodeDto> Episodes { get; set; } = new();
+        public List<ContentLanguageDto> Languages { get; set; } = new();
     }
+
     public class EpisodeDto
     {
         public Guid Id { get; set; }
