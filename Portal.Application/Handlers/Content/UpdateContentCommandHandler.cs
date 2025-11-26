@@ -18,11 +18,10 @@ namespace Portal.Application.Handlers.Content
         public async Task<bool> Handle(UpdateContentCommand request, CancellationToken cancellationToken)
         {
             var content = await _uow.ContentRepository.GetByIdAsync(request.Id);
-
             if (content == null)
                 return false;
 
-            // Update fields
+            // Update basic fields
             typeof(Domain.Entities.Content).GetProperty("TitleEn")!.SetValue(content, request.TitleEn);
             typeof(Domain.Entities.Content).GetProperty("TitleAr")!.SetValue(content, request.TitleAr);
             typeof(Domain.Entities.Content).GetProperty("DescriptionEn")!.SetValue(content, request.DescriptionEn);
@@ -35,25 +34,35 @@ namespace Portal.Application.Handlers.Content
             typeof(Domain.Entities.Content).GetProperty("UpdatedAt")!.SetValue(content, DateTime.UtcNow);
 
             // Replace categories
-            var field = typeof(Domain.Entities.Content).GetField("_categoryIds", BindingFlags.NonPublic | BindingFlags.Instance);
+            var field = typeof(Domain.Entities.Content)
+                .GetField("_categoryIds", BindingFlags.NonPublic | BindingFlags.Instance);
             field!.SetValue(content, new List<Guid>(request.CategoryIds));
-            // delete existing ContentCategory entries
-            var existingCategories = await _uow.ContentCategoryRepository
-                .FindAsync(cc => cc.ContentId == content.Id);
+
+            var existingCategories = await _uow.ContentCategoryRepository.FindAsync(cc => cc.ContentId == content.Id);
             foreach (var cat in existingCategories)
-            {
                 await _uow.ContentCategoryRepository.DeleteAsync(cat);
-            }
-            // add new ContentCategory entries
+
             foreach (var catId in request.CategoryIds)
             {
-                await _uow.ContentCategoryRepository.AddAsync(new ContentCategory
-                (
-                    Guid.NewGuid(),
-                    content.Id,
-                    catId
-                ));
+                await _uow.ContentCategoryRepository.AddAsync(
+                    new ContentCategory(Guid.NewGuid(), content.Id, catId)
+                );
             }
+
+            // Replace Languages
+            var existingLanguages = await _uow.ContentLanguageRepository.FindAsync(cl => cl.ContentId == content.Id);
+            foreach (var lang in existingLanguages)
+                await _uow.ContentLanguageRepository.DeleteAsync(lang);
+
+            if (request.Languages != null && request.Languages.Any())
+            {
+                foreach (var lang in request.Languages)
+                {
+                    var newLang = new ContentLanguage(content.Id, lang.LanguageId, lang.Type);
+                    await _uow.ContentLanguageRepository.AddAsync(newLang);
+                }
+            }
+
             // Movie info
             if (request.Duration.HasValue && !string.IsNullOrEmpty(request.VideoUrl))
                 content.SetMovieInfo(request.Duration.Value, request.VideoUrl);
@@ -64,5 +73,4 @@ namespace Portal.Application.Handlers.Content
             return true;
         }
     }
-
 }

@@ -23,46 +23,6 @@ namespace Portal.WebApi.Controllers
             
         }
 
-        [HttpGet("currencies")]
-        public async Task<IActionResult> GetAllCurrucies()
-        {
-            var result = await mediator.Send(new CurrncyQueryRequst());
-
-            if (result.IsSuccess)
-                return Ok(result);
-
-            if (result.HasValidationErrors)
-                return BadRequest(result);
-
-            return StatusCode(500, result);
-        }
-
-        [HttpGet("languages")]
-        public async Task<IActionResult> GetLanguages()
-        {
-            var result = await mediator.Send(new LangagesRequsrQuery());
-
-            if (result.IsSuccess)
-                return Ok(result);
-
-            if (result.HasValidationErrors)
-                return BadRequest(result);
-
-            return StatusCode(500, result);
-        }
-        [HttpGet("paymentways")]
-        public async Task<IActionResult> GetPaymentWays()
-        {
-            var result = await mediator.Send(new PaymentWayQueryRequst());
-
-            if (result.IsSuccess)
-                return Ok(result);
-
-            if (result.HasValidationErrors)
-                return BadRequest(result);
-
-            return StatusCode(500, result);
-        }
 
         // Update settings - frontend sends the lookup IDs from user selections
         [HttpPost("adminsettings")]

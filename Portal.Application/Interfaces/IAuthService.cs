@@ -29,6 +29,23 @@ namespace Application.Common.Interfaces
 
         #endregion
 
+        #region Forgot Password & Reset Password
+        Task<ApiResponse<ForgotPasswordResponseDto>> ForgotPasswordAsync(
+            string email,
+            CancellationToken cancellationToken = default);
+
+        Task<ApiResponse<VerifyResetTokenResponseDto>> VerifyResetPasswordTokenAsync(
+            string token,
+            CancellationToken cancellationToken = default);
+
+        Task<ApiResponse<ResetPasswordResponseDto>> ResetPasswordAsync(
+            string email,
+            string token,
+            string newPassword,
+            string confirmPassword,
+            CancellationToken cancellationToken = default);
+        #endregion
+
         #region Login
         public Task<ApiResponse<LoginResponseDto>> LoginWithPasswordAsync(
             string email,

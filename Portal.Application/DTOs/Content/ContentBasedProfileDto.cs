@@ -26,6 +26,16 @@ public class ContentBasedProfileDto
     public List<EmotionSummaryDto> Emotions { get; set; } = new();
     public UserReactionSummaryDto? UserReaction { get; set; }
     public bool IsInMyList { get; set; }
+    public List<ContentLanguageDto> Languages { get; set; } = new();
+
+}
+
+public class ContentLanguageDto
+{
+    public Guid LanguageId { get; set; }
+    public string LanguageNameEn { get; set; } = string.Empty;
+    public string LanguageNameAr { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty; // Original / Dubbed / Subtitled
 }
 
 public class EmotionSummaryDto
@@ -36,6 +46,7 @@ public class EmotionSummaryDto
     public string Icon { get; set; } = string.Empty;
     public int Count { get; set; }
     public int DisplayOrder { get; set; }
+
 }
 
 public class UserReactionSummaryDto

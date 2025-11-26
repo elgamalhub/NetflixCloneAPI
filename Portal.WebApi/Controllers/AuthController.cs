@@ -113,6 +113,50 @@ public class AuthController : ControllerBase
     }
 
     /// <summary>
+    /// Step 1: Request password reset - sends reset link via email
+    /// </summary>
+    [HttpPost("forgot-password")]
+    [ProducesResponseType(typeof(ApiResponse<ForgotPasswordResponseDto>), 200)]
+    public async Task<IActionResult> ForgotPassword(
+        [FromBody] ForgotPasswordDto dto,
+        CancellationToken cancellationToken)
+    {
+        var command = new Portal.Application.Features.Auth.Commands.ForgotPassword.ForgotPasswordCommand(dto.Email);
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Step 2: Verify reset password token
+    /// </summary>
+    [HttpGet("verify-reset-token")]
+    [ProducesResponseType(typeof(ApiResponse<VerifyResetTokenResponseDto>), 200)]
+    public async Task<IActionResult> VerifyResetToken([FromQuery] string token, CancellationToken cancellationToken)
+    {
+        var command = new Portal.Application.Features.Auth.Commands.VerifyResetToken.VerifyResetTokenCommand(token);
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
+    /// Step 3: Reset password with token
+    /// </summary>
+    [HttpPost("reset-password")]
+    [ProducesResponseType(typeof(ApiResponse<ResetPasswordResponseDto>), 200)]
+    public async Task<IActionResult> ResetPassword(
+        [FromBody] ResetPasswordDto dto,
+        CancellationToken cancellationToken)
+    {
+        var command = new Portal.Application.Features.Auth.Commands.ResetPassword.ResetPasswordCommand(
+            dto.Email,
+            dto.Token,
+            dto.NewPassword,
+            dto.ConfirmPassword);
+        var result = await _mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+
+    /// <summary>
     /// Login with email and password
     /// </summary>
     [HttpPost("login/password")]

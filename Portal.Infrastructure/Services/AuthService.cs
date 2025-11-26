@@ -696,6 +696,271 @@ CreatedAt = DateTime.UtcNow,
         }
     }
 
+    #region Forgot Password & Reset Password
+
+    public async Task<ApiResponse<ForgotPasswordResponseDto>> ForgotPasswordAsync(
+        string email,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return ApiResponse<ForgotPasswordResponseDto>.Failure(
+                    "INVALID_EMAIL",
+                    "Email is required.");
+
+            email = email.Trim().ToLowerInvariant();
+
+            // Get user
+            var user = await _unitOfWork.UserRepository.GetByEmailAsync(email, cancellationToken);
+
+            if (user == null)
+            {
+                _logger.LogWarning("Password reset attempt for non-existent email: {Email}", email);
+                // Return success to prevent email enumeration
+                return ApiResponse<ForgotPasswordResponseDto>.Success(
+                    new ForgotPasswordResponseDto
+                    {
+                        Message = "If the email exists, a password reset link has been sent."
+                    });
+            }
+
+            // Check if user is activated
+            if (!user.IsEmailVerified)
+            {
+                _logger.LogWarning("Password reset attempt for unverified user: {Email}", email);
+                return ApiResponse<ForgotPasswordResponseDto>.Failure(
+                    "EMAIL_NOT_VERIFIED",
+                    "Please verify your email first before resetting password.");
+            }
+
+            // Invalidate old reset tokens
+            await _unitOfWork.ActivationTokenRepository
+                .InvalidateUserTokensAsync(user.Id, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            // Generate reset token
+            var token = _jwtService.GenerateActivationToken(user.Email);
+
+            var resetToken = new UserToken
+            {
+                Id = Guid.NewGuid(),
+                UserId = user.Id,
+                Token = token,
+                CreatedAt = DateTime.UtcNow,
+                ExpiresAt = DateTime.UtcNow.AddHours(1), // Shorter expiry for reset tokens
+                IsUsed = false
+            };
+
+            await _unitOfWork.ActivationTokenRepository.AddAsync(resetToken, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            _logger.LogInformation("Password reset token generated for user: {Email}", email);
+
+            // TODO: Publish event to send reset email
+            // await _mediator.Publish(new PasswordResetRequestedEvent(user.Email, token), cancellationToken);
+
+            return ApiResponse<ForgotPasswordResponseDto>.Success(
+                new ForgotPasswordResponseDto
+                {
+                    Message = "If the email exists, a password reset link has been sent.",
+                    Token = token // Include token for testing
+                });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error processing password reset request for {Email}", email);
+            return ApiResponse<ForgotPasswordResponseDto>.Failure(
+                "SERVER_ERROR",
+                "An error occurred while processing your request.");
+        }
+    }
+
+    public async Task<ApiResponse<VerifyResetTokenResponseDto>> VerifyResetPasswordTokenAsync(
+        string token,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                _logger.LogWarning("Reset token verification attempt with empty token");
+                return ApiResponse<VerifyResetTokenResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Token is required.");
+            }
+
+            // Validate JWT token structure
+            var tokenValidation = _jwtService.ValidateActivationToken(token);
+            if (!tokenValidation.IsValid)
+            {
+                _logger.LogWarning("Invalid reset token format: {Error}", tokenValidation.ErrorMessage);
+                return ApiResponse<VerifyResetTokenResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Invalid reset token format.");
+            }
+
+            // Get valid token from database
+            var resetToken = await _unitOfWork.ActivationTokenRepository
+                .GetValidTokenAsync(token, cancellationToken);
+
+            if (resetToken == null)
+            {
+                _logger.LogWarning("Reset token not found or invalid");
+                return ApiResponse<VerifyResetTokenResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Invalid or expired reset token.");
+            }
+
+            // Get user
+            var user = await _unitOfWork.UserRepository
+                .GetByIdAsync(resetToken.UserId.Value, cancellationToken);
+
+            if (user == null)
+            {
+                _logger.LogError(
+                    "User not found for reset token: {TokenId}, UserId: {UserId}",
+                    resetToken.Id,
+                    resetToken.UserId);
+                return ApiResponse<VerifyResetTokenResponseDto>.Failure(
+                    "USER_NOT_FOUND",
+                    "User not found.");
+            }
+
+            _logger.LogInformation(
+                "Reset token verified successfully for user: {Email}",
+                user.Email);
+
+            return ApiResponse<VerifyResetTokenResponseDto>.Success(
+                new VerifyResetTokenResponseDto
+                {
+                    Message = "Token is valid. Please enter your new password.",
+                    Email = user.Email
+                });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error verifying reset token");
+            return ApiResponse<VerifyResetTokenResponseDto>.Failure(
+                "SERVER_ERROR",
+                "An error occurred while verifying the token.");
+        }
+    }
+
+    public async Task<ApiResponse<ResetPasswordResponseDto>> ResetPasswordAsync(
+        string email,
+        string token,
+        string newPassword,
+        string confirmPassword,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            // Validate input
+            if (string.IsNullOrWhiteSpace(token))
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Token is required.");
+
+            if (string.IsNullOrWhiteSpace(email))
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "INVALID_EMAIL",
+                    "Email is required.");
+
+            if (string.IsNullOrWhiteSpace(newPassword))
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "INVALID_PASSWORD",
+                    "Password is required.");
+
+            if (newPassword != confirmPassword)
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "PASSWORD_MISMATCH",
+                    "Passwords do not match.");
+
+            if (newPassword.Length < 8)
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "WEAK_PASSWORD",
+                    "Password must be at least 8 characters long.");
+
+            email = email.Trim().ToLowerInvariant();
+
+            // Get valid token from database
+            var resetToken = await _unitOfWork.ActivationTokenRepository
+                .GetValidTokenAsync(token, cancellationToken);
+
+            if (resetToken == null)
+            {
+                _logger.LogWarning("Invalid or expired token for password reset");
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "INVALID_TOKEN",
+                    "Invalid or expired reset token.");
+            }
+
+            // Get user
+            var user = await _unitOfWork.UserRepository
+                .GetByIdAsync(resetToken.UserId.Value, cancellationToken);
+
+            if (user == null)
+            {
+                _logger.LogError(
+                    "User not found for reset token: {TokenId}",
+                    resetToken.Id);
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "USER_NOT_FOUND",
+                    "User not found.");
+            }
+
+            // Verify email matches
+            if (user.Email.ToLowerInvariant() != email)
+            {
+                _logger.LogWarning(
+                    "Email mismatch in password reset. Token email: {TokenEmail}, Provided: {ProvidedEmail}",
+                    user.Email,
+                    email);
+                return ApiResponse<ResetPasswordResponseDto>.Failure(
+                    "INVALID_REQUEST",
+                    "Invalid request.");
+            }
+
+            // Hash password and update
+            var passwordHash = _passwordHasher.HashPassword(newPassword);
+            user.UpdatePasswordHash(passwordHash);
+
+            // Mark token as used
+            resetToken.IsUsed = true;
+            resetToken.UsedAt = DateTime.UtcNow;
+
+            // Save changes
+            await _unitOfWork.UserRepository.UpdateAsync(user, cancellationToken);
+            await _unitOfWork.ActivationTokenRepository.UpdateAsync(
+                resetToken,
+                cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            _logger.LogInformation(
+                "User {Email} reset password successfully",
+                user.Email);
+
+            // TODO: Publish PasswordResetEvent - handler can send confirmation email
+            // await _mediator.Publish(new PasswordResetEvent(user.Id, user.Email), cancellationToken);
+
+            return ApiResponse<ResetPasswordResponseDto>.Success(
+                new ResetPasswordResponseDto
+                {
+                    Message = "Password reset successfully. You can now login with your new password."
+                });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error resetting password");
+            return ApiResponse<ResetPasswordResponseDto>.Failure(
+                "SERVER_ERROR",
+                "An error occurred while resetting the password.");
+        }
+    }
+
+    #endregion
+
     public async Task<ApiResponse<RefreshTokenResponseDto>> RefreshTokenAsync(
         string refreshToken,
         string? ipAddress = null,

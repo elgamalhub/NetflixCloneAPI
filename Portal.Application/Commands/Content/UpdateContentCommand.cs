@@ -29,5 +29,12 @@ namespace Portal.Application.Commands.Content
         // Movie
         public int? Duration { get; set; }
         public string? VideoUrl { get; set; }
+        public class UpdateContentLanguageDto
+        {
+            public Guid LanguageId { get; set; }
+            public string Type { get; set; } = null!;
+        }
+        public List<UpdateContentLanguageDto> Languages { get; set; } = new();
+
     }
 }

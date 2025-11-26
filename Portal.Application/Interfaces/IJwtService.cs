@@ -5,10 +5,12 @@ namespace Portal.Application.Interfaces;
 public interface IJwtService
 {
     public string GenerateActivationToken(string email);
+    string GenerateResetPasswordToken(string email);
     string GenerateAccessToken(Guid userId, string email, string role);
     string GenerateAccessTokenWithProfile(Guid userId, string email, List<string> roles, Guid profileId, string profileName, string profileType);
     string GenerateRefreshToken();
     TokenValidationResult ValidateActivationToken(string token);
+    TokenValidationResult ValidateResetPasswordToken(string token);
     //Guid? GetUserIdFromToken(string token);
 }
 

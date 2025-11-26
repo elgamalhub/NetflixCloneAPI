@@ -27,5 +27,13 @@ namespace Portal.Application.Commands.Content
         // Movie fields (optional)
         public int? Duration { get; set; }
         public string? VideoUrl { get; set; }
+
+        public class CreateContentLanguageDto
+        {
+            public Guid LanguageId { get; set; } // من جدول Lookups
+            public string Type { get; set; } = null!; // Original / Dubbed / Subtitled
+        }
+        public List<CreateContentLanguageDto> Languages { get; set; } = new();
+
     }
 }
