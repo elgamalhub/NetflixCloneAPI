@@ -39,6 +39,47 @@ namespace Portal.WebApi.Controllers
             var response = await mediator.Send(query);
             return Ok(response);
         }
+        [HttpGet("summery-uesr-report")]
+        public async Task<IActionResult> GetDashboardReport()
+        {
+            var result = await mediator.Send(new UsersDashboardReportQuery());
+            return Ok(result);
+        }
+
+
+        [HttpGet("users-growth-report")]
+        public async Task<IActionResult> GetUsersGrowthReport()
+        {
+            var result = await mediator.Send(new UsersGrowthReportQuery());
+            return Ok(result);
+        }
+
+        [HttpGet("users-status-report")]
+        public async Task<IActionResult> GetUsersStatusReport()
+        {
+            var result = await mediator.Send(new UsersStatusReportQuery());
+            return Ok(result);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         // POST: api/admin/ContentReport
         [HttpGet("getfilteredcontent")]
         public async Task<IActionResult> GetAllContent(
@@ -56,5 +97,34 @@ namespace Portal.WebApi.Controllers
             var response = await mediator.Send(query);
             return Ok(response);
         }
+
+        [HttpGet("content-report")]
+        public async Task<IActionResult> GetContentDashboardReport()
+        {
+            var result = await mediator.Send(new ContentDashboardReportQuery());
+            return Ok(result);
+        }
+
+
+        [HttpGet("content-by-age-report")]
+        public async Task<IActionResult> GetContentByAgeReport()
+        {
+            var result = await mediator.Send(new ContentByAgeReportQuery());
+            return Ok(result);
+        }
+        [HttpGet("content-by-year-report")]
+        public async Task<IActionResult> GetContentByYearReport()
+        {
+            var result = await mediator.Send(new ContentByYearReportQuery());
+            return Ok(result);
+        }
+        [HttpGet("content-type-report")]
+        public async Task<IActionResult> GetContentTypeReport()
+        {
+            var result = await mediator.Send(new ContentTypeReportQuery());
+            return Ok(result);
+        }
+
+
     }
 }
