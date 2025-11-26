@@ -23,17 +23,17 @@ namespace Portal.Application.Handlers.Content
 
         public async Task<ContentDto?> Handle(GetContentByIdQuery request, CancellationToken cancellationToken)
         {
-            // 1️⃣ Fetch content by Id
+            // Fetch content by Id
             var content = await _unitOfWork.ContentRepository
                 .GetByIdAsync(request.Id, cancellationToken, c => c.Episodes);
 
             if (content == null)
                 return null;
 
-            // 2️⃣ Map basic fields
+            // Map basic fields
             var dto = _mapper.Map<ContentDto>(content);
 
-            // 3️⃣ Fetch ContentType
+            // Fetch ContentType
             var contentType = (await _unitOfWork.ContentTypeRepository
                 .FindAsync(t => t.Id == content.ContentTypeId, cancellationToken))
                 .FirstOrDefault();
@@ -41,7 +41,7 @@ namespace Portal.Application.Handlers.Content
             dto.TypeEn = contentType?.NameEn ?? "";
             dto.TypeAr = contentType?.NameAr ?? "";
 
-            // 4️⃣ Fetch Content Categories
+            // Fetch Content Categories
             var contentCategories = (await _unitOfWork.ContentCategoryRepository
                 .FindAsync(cc => cc.ContentId == content.Id, cancellationToken))
                 .ToList();
@@ -52,7 +52,7 @@ namespace Portal.Application.Handlers.Content
                 content.AddCategory(catId);
             }
 
-            // 5️⃣ Fetch Categories details
+            // Fetch Categories details
             var categories = (await _unitOfWork.CategoryRepository
                 .FindAsync(c => content.CategoryIds.Contains(c.Id), cancellationToken))
                 .ToList();
@@ -60,7 +60,7 @@ namespace Portal.Application.Handlers.Content
             dto.CategoriesEn = categories.Select(c => c.NameEn).ToList();
             dto.CategoriesAr = categories.Select(c => c.NameAr).ToList();
 
-            // 6️⃣ Fetch Languages
+            // Fetch Languages
             var contentLanguages = (await _unitOfWork.ContentLanguageRepository
                 .FindAsync(cl => cl.ContentId == content.Id, cancellationToken))
                 .ToList();
@@ -78,7 +78,7 @@ namespace Portal.Application.Handlers.Content
                 Type = cl.Type
             }).ToList();
 
-            // 7️⃣ Map Episodes (if series)
+            // Map Episodes (if series)
             dto.Episodes = content.Episodes.Select(e => new EpisodeDto
             {
                 Id = e.Id,
