@@ -62,24 +62,6 @@ namespace Portal.WebApi.Controllers
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         // POST: api/admin/ContentReport
         [HttpGet("getfilteredcontent")]
         public async Task<IActionResult> GetAllContent(
@@ -124,7 +106,89 @@ namespace Portal.WebApi.Controllers
             var result = await mediator.Send(new ContentTypeReportQuery());
             return Ok(result);
         }
+        /////ContentVeiw
+        [HttpGet("content-views")]
+        public async Task<IActionResult> GetContentWithViews(
+     [FromQuery] int pageNumber = 1,
+     [FromQuery] int pageSize = 10,
+     [FromQuery] string? searchTerm = null,
+     [FromQuery] DateTime? fromDate = null,
+     [FromQuery] DateTime? toDate = null)
+        {
+            var query = new ContentWithViewsQueryRequest
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                SearchTerm = searchTerm,
+                FromDate = fromDate,
+                ToDate = toDate
+            };
 
+            var result = await mediator.Send(query);
+            return Ok(result);
+        }
+     //payments
+        [HttpGet("user-payments-paginated")]
+        public async Task<IActionResult> GetUserPaymentsPaginated(
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10,
+    [FromQuery] DateTime? fromDate = null,
+    [FromQuery] DateTime? toDate = null,
+    [FromQuery] string? searchTerm = null)
+        {
+            var query = new UserPaymentsPaginatedQuery
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                FromDate = fromDate,
+                ToDate = toDate,
+                SearchTerm = searchTerm
+            };
+
+            var result = await mediator.Send(query);
+            return Ok(result);
+        }
+        [HttpGet("user-card-payments-paginated")]
+        public async Task<IActionResult> GetUserCardPaymentsPaginated(
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10,
+    [FromQuery] DateTime? fromDate = null,
+    [FromQuery] DateTime? toDate = null,
+    [FromQuery] string? searchTerm = null)
+        {
+            var query = new UserCardPaymentsPaginatedQuery
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                FromDate = fromDate,
+                ToDate = toDate,
+                SearchTerm = searchTerm
+            };
+
+            var result = await mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet("user-card-payments-with-type")]
+        public async Task<IActionResult> GetUserCardPaymentsWithType(
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10,
+    [FromQuery] DateTime? fromDate = null,
+    [FromQuery] DateTime? toDate = null,
+    [FromQuery] string? searchTerm = null)
+        {
+            var query = new UserCardPaymentsWithTypeQuery
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                FromDate = fromDate,
+                ToDate = toDate,
+                SearchTerm = searchTerm
+            };
+
+            var result = await mediator.Send(query);
+            return Ok(result);
+        }
 
     }
 }
