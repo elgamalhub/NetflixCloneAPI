@@ -39,7 +39,6 @@ namespace Portal.Application.Handlers.AdminHandlar
             settings.CurrId = request.CurrId;
             settings.PaymentwayId = request.PaymentwayId;
             settings.PlatFormNAme = request.PlatFormNAme;
-            settings.PlatFormNAme = request.SupporEmail;
             settings.SupporEmail = request.SupporEmail;
 
             // Update Video URLs

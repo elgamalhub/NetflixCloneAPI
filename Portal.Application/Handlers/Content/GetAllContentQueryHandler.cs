@@ -3,10 +3,12 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.Content;
+using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -61,6 +63,12 @@ namespace Portal.Application.Handlers.Content
                 "releasedate" => filter.IsDescending ? queryable.OrderByDescending(c => c.ReleaseDate) : queryable.OrderBy(c => c.ReleaseDate),
                 _ => filter.IsDescending ? queryable.OrderByDescending(c => c.Id) : queryable.OrderBy(c => c.Id)
             };
+            var allLookups = await _unitOfWork.LookupRepository.GetAllAsync(cancellationToken);
+            var allLanguages = allLookups
+                .Where(l => l.Type.Equals("Lang", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            var languageDict = allLanguages.ToDictionary(l => l.Id, l => l);
+
 
             // 5️⃣ Pagination
             var pagedContents = queryable
@@ -74,7 +82,13 @@ namespace Portal.Application.Handlers.Content
             var contentCategoryDict = contentCategories
                 .GroupBy(cc => cc.ContentId)
                 .ToDictionary(g => g.Key, g => g.Select(cc => cc.CategoryId).ToList());
+            var allContentLanguages = await _unitOfWork.ContentLanguageRepository.GetAllAsync(cancellationToken);
+
+            // Languages for this content
+
             // Assign categoryIds to each content
+            
+            var contentLanguages = new List<ContentLanguageDto>();
             foreach (var content in pagedContents)
             {
                 if (contentCategoryDict.TryGetValue(content.Id, out var categoryIds))
@@ -84,6 +98,7 @@ namespace Portal.Application.Handlers.Content
                         content.AddCategory(categoryId);
                     }
                 }
+
             }
             // 6️⃣ Map to DTOs
             var dtos = pagedContents.Select(c =>
@@ -113,7 +128,16 @@ namespace Portal.Application.Handlers.Content
                     EpisodeNumber = e.EpisodeNumber,
                     VideoUrl = e.VideoUrl
                 }).ToList();
-
+                dto.Languages = allContentLanguages
+                .Where(cl => cl.ContentId == c.Id)
+                .Select(cl => new ContentLanguageDto
+                {
+                    LanguageId = cl.LanguageId,
+                    LanguageNameEn = languageDict.GetValueOrDefault(cl.LanguageId)?.NameEn ?? "",
+                    LanguageNameAr = languageDict.GetValueOrDefault(cl.LanguageId)?.NameAr ?? "",
+                    Type = cl.Type
+                })
+                .ToList();
                 return dto;
             }).ToList();
 

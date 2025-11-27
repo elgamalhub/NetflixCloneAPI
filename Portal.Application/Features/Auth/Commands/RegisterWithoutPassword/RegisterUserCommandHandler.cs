@@ -22,17 +22,20 @@ namespace Portal.Application.Features.Auth.Commands.Register
         private readonly IJwtService _jwtService;
         private readonly IMediator _mediator;
         private readonly ILogger<RegisterCommandHandler> _logger;
+        private readonly INotificationService _notificationService;
 
         public RegisterCommandHandler(
             IUnitOfWork unitOfWork,
             IJwtService jwtService,
             IMediator mediator,
-            ILogger<RegisterCommandHandler> logger)
+            ILogger<RegisterCommandHandler> logger,
+            INotificationService notificationService)
         {
             _unitOfWork = unitOfWork;
             _jwtService = jwtService;
             _mediator = mediator;
             _logger = logger;
+            _notificationService = notificationService;
         }
 
         public async Task<ApiResponse<RegisterResponseDto>> Handle(
@@ -78,6 +81,20 @@ namespace Portal.Application.Features.Auth.Commands.Register
                 await _mediator.Publish(
                     new UserRegisteredEvent(email, token),
                     cancellationToken);
+
+                // Send notification to admins about new user registration
+                try
+                {
+                    var registrationTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss UTC");
+                    var notificationMessage = $"New user registered: '{email}' at {registrationTime}. Awaiting email verification.";
+                    await _notificationService.SendToAdminsAsync(notificationMessage, cancellationToken);
+                    _logger.LogInformation("Admin notification sent for new user registration: {Email}", email);
+                }
+                catch (Exception ex)
+                {
+                    // Log but don't fail the registration if notification fails
+                    _logger.LogWarning(ex, "Failed to send admin notification for user registration: {Email}", email);
+                }
 
                 return ApiResponse<RegisterResponseDto>.Success(
                     new RegisterResponseDto

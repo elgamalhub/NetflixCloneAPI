@@ -19,17 +19,20 @@ public class SelectProfileCommandHandler
     private readonly IJwtService _jwtService;
     private readonly ILogger<SelectProfileCommandHandler> _logger;
     private readonly IEmailService _emailService;
+    private readonly INotificationService _notificationService;
 
     public SelectProfileCommandHandler(
         IUnitOfWork unitOfWork,
         IJwtService jwtService,
         ILogger<SelectProfileCommandHandler> logger,
-        IEmailService emailService)
+        IEmailService emailService,
+        INotificationService notificationService)
     {
         _unitOfWork = unitOfWork;
         _jwtService = jwtService;
         _logger = logger;
         _emailService = emailService;
+        _notificationService = notificationService;
     }
 
     public async Task<ApiResponse<SelectProfileResponseDto>> Handle(
@@ -114,6 +117,20 @@ public class SelectProfileCommandHandler
                 user.Id,
                 profile.Id,
                 profile.Name);
+
+            // Send notification to admins about profile selection
+            try
+            {
+                var profileSelectionTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss UTC");
+                var notificationMessage = $"User '{user.Email}' selected profile '{profile.Name}' ({profile.ProfileType.DisplayName}) at {profileSelectionTime}";
+                await _notificationService.SendToAdminsAsync(notificationMessage, cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                // Log but don't fail the profile selection if notification fails
+                _logger.LogWarning(ex, "Failed to send admin notification for profile selection");
+            }
+
             return ApiResponse<SelectProfileResponseDto>.Success(
                 new SelectProfileResponseDto
                 {
