@@ -26,16 +26,12 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-    app.MapOpenApi();
-    app.MapScalarApiReference();
-
+   
     // Apply database migrations automatically in development
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await dbContext.Database.MigrateAsync();
-    
+
     // Seed data in the correct order
     await PlanTypeSeeder.SeedAsync(dbContext);
     await PaymentTypeSeeder.SeedAsync(dbContext);
@@ -60,6 +56,14 @@ app.MapControllers();
 app.MapHub<NotificationHub>("/notificationHub");
 
 // Redirect root to Swagger UI
-app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
+app.UseSwagger();
+app.UseSwaggerUI();
+app.MapOpenApi();
+app.MapScalarApiReference();
+app.MapGet("/", context =>
+{
+    context.Response.Redirect("/swagger/index.html");
+    return Task.CompletedTask;
+});
 app.Run();
