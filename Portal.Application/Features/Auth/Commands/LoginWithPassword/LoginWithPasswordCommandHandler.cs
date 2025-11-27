@@ -1,6 +1,7 @@
 using Application.Common.Interfaces;
 using MediatR;
 using Portal.Application.DTOs.Auth;
+using Portal.Application.Interfaces;
 using Portal.Shared.DTOs;
 using System;
 using System.Collections.Generic;
@@ -14,10 +15,14 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
     : IRequestHandler<LoginWithPasswordCommand, ApiResponse<LoginResponseDto>>
     {
         private readonly IAuthService _authService;
+        private readonly INotificationService _notificationService;
 
-        public LoginWithPasswordCommandHandler(IAuthService authService)
+        public LoginWithPasswordCommandHandler(
+            IAuthService authService,
+            INotificationService notificationService)
         {
             _authService = authService;
+            _notificationService = notificationService;
         }
 
         public async Task<ApiResponse<LoginResponseDto>> Handle(
@@ -25,7 +30,7 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
             CancellationToken cancellationToken)
         {
             // Pass IsAdminLogin to the service for admin login logic
-            return await _authService.LoginWithPasswordAsync(
+            var result = await _authService.LoginWithPasswordAsync(
                 request.Email,
                 request.Password,
                 request.IpAddress,
@@ -33,6 +38,30 @@ namespace Portal.Application.Features.Auth.Commands.LoginWithPassword
                 cancellationToken,
                 request.IsAdminLogin // new flag
             );
+
+            // Send notification to admins on successful login (skip for admin logins)
+            if (result.IsSuccess && !request.IsAdminLogin)
+            {
+                try
+                {
+                    var loginTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss UTC");
+                    var message = $"User '{request.Email}' logged in successfully at {loginTime}";
+
+                    if (!string.IsNullOrEmpty(request.IpAddress))
+                    {
+                        message += $" from IP: {request.IpAddress}";
+                    }
+
+                    await _notificationService.SendToAdminsAsync(message, cancellationToken);
+                }
+                catch (Exception ex)
+                {
+                    // Log but don't fail the login if notification fails
+                    Console.WriteLine($"Failed to send admin notification: {ex.Message}");
+                }
+            }
+
+            return result;
         }
     }
 }
