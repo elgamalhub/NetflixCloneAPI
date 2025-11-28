@@ -146,8 +146,8 @@ namespace Portal.WebApi.Controllers
         // GET: api/Content/TrendingByProfile
         [HttpGet("TrendingByProfile")]
         public async Task<IActionResult> GetTrendingContentByProfile(
+            [FromQuery] int? lastDays,
             [FromQuery] int top = 10,
-            [FromQuery] int? lastDays = 10,
             [FromQuery] Guid? profileId = null,
             CancellationToken cancellationToken = default)
         {
