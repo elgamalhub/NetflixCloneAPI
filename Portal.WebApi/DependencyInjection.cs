@@ -74,7 +74,7 @@ public static class DependencyInjection
         {
    options.AddPolicy("AllowFrontend", builder =>
   {
-            builder.AllowAnyOrigin()
+            builder.WithOrigins(allowedOrigins)
        .AllowAnyMethod()
          .AllowAnyHeader()
    .AllowCredentials();
