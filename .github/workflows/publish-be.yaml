@@ -11,7 +11,7 @@ on:
       - master
 
 env:
-  DOCKER_IMAGE_NAME: netflix-fe
+  DOCKER_IMAGE_NAME: netflix-be
   DOCKER_IMAGE_TAG: latest
 
 jobs:
