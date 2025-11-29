@@ -3,9 +3,7 @@ using Portal.Application.Commands.ContentViewCommands;
 using Portal.Domain.Entities;
 using Portal.Domain.Interfaces;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Portal.Application.Handlers.ContentViewHandlers
@@ -21,11 +19,17 @@ namespace Portal.Application.Handlers.ContentViewHandlers
 
         public async Task<bool> Handle(AddContentViewCommand request, CancellationToken cancellationToken)
         {
-            var view = new ContentView(Guid.NewGuid(), request.ContentId, request.UserId, request.WatchDuration, request.IsComplated);
+            var view = new ContentView(
+                Guid.NewGuid(),
+                request.ContentId,
+                request.ProfileId, // Changed from UserId
+                request.WatchDuration,
+                request.IsCompleted // Fixed typo
+            );
+
             await _uow.ContentViewRepository.AddAsync(view);
             await _uow.SaveChangesAsync();
             return true;
         }
     }
-
 }

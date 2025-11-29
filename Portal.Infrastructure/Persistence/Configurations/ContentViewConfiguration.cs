@@ -9,15 +9,21 @@ namespace Portal.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<ContentView> builder)
         {
             builder.ToTable("ContentView");
-
             builder.HasKey(x => x.Id);
-
+            builder.Property(x => x.ProfileId).IsRequired();
             builder.Property(x => x.WatchDuration).IsRequired();
             builder.Property(x => x.WatchedAt).IsRequired();
+            builder.Property(x => x.IsCompleted).IsRequired();
 
             builder.HasOne<Content>()
                 .WithMany()
                 .HasForeignKey(x => x.ContentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Add relationship with Profile if needed
+            builder.HasOne<Profile>()
+                .WithMany()
+                .HasForeignKey(x => x.ProfileId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

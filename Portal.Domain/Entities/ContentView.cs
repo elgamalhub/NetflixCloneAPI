@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Portal.Domain.Entities
 {
@@ -10,18 +6,18 @@ namespace Portal.Domain.Entities
     {
         public Guid Id { get; private set; }
         public Guid ContentId { get; private set; }
-        public Guid UserId { get; private set; }
+        public Guid ProfileId { get; private set; } // Changed from UserId to ProfileId
         public DateTime WatchedAt { get; private set; }
         public int WatchDuration { get; private set; }
         public bool IsCompleted { get; private set; }
 
         private ContentView() { }
 
-        public ContentView(Guid id, Guid contentId, Guid userId, int watchDuration, bool isCompleted)
+        public ContentView(Guid id, Guid contentId, Guid profileId, int watchDuration, bool isCompleted)
         {
             Id = id;
             ContentId = contentId;
-            UserId = userId;
+            ProfileId = profileId;
             WatchDuration = watchDuration;
             IsCompleted = isCompleted;
             WatchedAt = DateTime.UtcNow;
