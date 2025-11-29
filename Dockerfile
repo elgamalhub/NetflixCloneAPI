@@ -31,6 +31,7 @@ COPY --from=build-env /app/Portal.WebApi/out .
 
 # Set environment variable to bind to all interfaces
 ENV ASPNETCORE_URLS=http://+:80
+ENV ASPNETCORE_ENVIRONMENT=Production
 
 # Expose port 80
 EXPOSE 80
