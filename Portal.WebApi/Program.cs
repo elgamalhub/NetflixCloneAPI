@@ -42,10 +42,14 @@ if (app.Environment.IsDevelopment())
     await ProfileSeeder.SeedAsync(dbContext);
 }
 
-app.UseHttpsRedirection();
-
-// Enable CORS - MUST be before MapHub for SignalR to work
+// Enable CORS FIRST - before any other middleware that might modify responses
 app.UseCors("AllowFrontend");
+
+// Add error handling that preserves CORS headers
+app.UseExceptionHandler("/error");
+
+// Then HTTPS redirection (if needed)
+app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
