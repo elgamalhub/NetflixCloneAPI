@@ -8,10 +8,37 @@ using Portal.Infrastructure.Persistence.Seeders;
 using Portal.WebApi;
 using Scalar.AspNetCore;
 
-// Load environment variables from .env file
-Env.Load();
+// Load environment variables from .env file (but don't override existing env vars)
+// Only load .env if ASPNETCORE_ENVIRONMENT is not already set
+if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")))
+{
+    Env.Load();
+}
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Force Production environment if running in Docker/Production
+// This ensures Production settings are used even if .env file says otherwise
+if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
+{
+    builder.Environment.EnvironmentName = "Production";
+}
+
+// DEBUG: Log which environment and configuration is being used
+var environment = builder.Environment.EnvironmentName;
+var corsOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+Console.WriteLine($"=== CONFIGURATION DEBUG ===");
+Console.WriteLine($"Environment: {environment}");
+Console.WriteLine($"ASPNETCORE_ENVIRONMENT: {Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}");
+Console.WriteLine($"CORS Origins Count: {corsOrigins?.Length ?? 0}");
+if (corsOrigins != null)
+{
+    Console.WriteLine($"CORS Origins: {string.Join(", ", corsOrigins)}");
+}
+Console.WriteLine($"Connection String Server: {(connectionString?.Contains("DESKTOP-E0GTB2L") == true ? "PRODUCTION" : "DEVELOPMENT")}");
+Console.WriteLine($"===========================");
 
 // Add services from each layer
 builder.Services.AddWebApiServices(builder.Configuration);
@@ -45,11 +72,14 @@ if (app.Environment.IsDevelopment())
 // Enable CORS FIRST - before any other middleware that might modify responses
 app.UseCors("AllowFrontend");
 
-// Add error handling that preserves CORS headers
-app.UseExceptionHandler("/error");
+// Remove the broken exception handler - it's causing 404 errors
+// app.UseExceptionHandler("/error");  // REMOVE THIS LINE
 
-// Then HTTPS redirection (if needed)
-app.UseHttpsRedirection();
+// Only use HTTPS redirection in development (production uses HTTP on port 80)
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthentication();
 app.UseAuthorization();
