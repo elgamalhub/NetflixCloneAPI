@@ -28,6 +28,9 @@ public class Profile
     public bool IsPrimary { get; set; } = false; // Make public setter for seeding
     public string? PinCode { get; set; } // New column for profile PIN code
 
+    public string? RestrictedKeywords { get; set; } // Comma-separated keywords
+
+
     // Private constructor for EF Core
     private Profile() { }
 
@@ -61,7 +64,13 @@ public class Profile
      Email = email;
     }
 
-  public void UpdateName(string name)
+    public void UpdateRestrictedKeywords(string? keywords)
+    {
+        RestrictedKeywords = keywords;
+        ModifiedAt = DateTime.UtcNow;
+    }
+
+    public void UpdateName(string name)
   {
 if (string.IsNullOrWhiteSpace(name))
        throw new ArgumentException("Profile name cannot be empty.", nameof(name));

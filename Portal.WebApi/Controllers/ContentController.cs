@@ -54,17 +54,21 @@ namespace Portal.WebApi.Controllers
         /// <summary>
         /// filter content based on profile, content type, and categories with pagination
         [HttpGet("filtered")]
+        [ProducesResponseType(typeof(ApiResponse<GetFilteredContentResult>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<GetFilteredContentResult>), StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<ApiResponse<GetFilteredContentResult>>> GetFilteredContent(
-    [FromQuery] Guid? profileId,
-    [FromQuery] Guid? contentTypeId,
-    [FromQuery] List<Guid>? categoryIds,
-    [FromQuery] int? releaseYear,
-    [FromQuery] string? sortBy,
-    [FromQuery] Guid? languageId,
-    [FromQuery] string? languageType, // Original | Dubbed | Subtitled
-    [FromQuery] int pageNumber = 1,
-    [FromQuery] int pageSize = 20,
-    CancellationToken cancellationToken = default)
+            [FromQuery] Guid? profileId,
+            [FromQuery] Guid? contentTypeId,
+            [FromQuery] List<Guid>? categoryIds,
+            [FromQuery] int? releaseYear,
+            [FromQuery] string? sortBy,
+            [FromQuery] Guid? languageId,
+            [FromQuery] string? languageType,
+            [FromQuery] string? restrictedKeywords, // NEW: Comma-separated keywords
+            [FromQuery] bool useProfileRestrictions = true, // NEW: Use profile restrictions
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20,
+            CancellationToken cancellationToken = default)
         {
             // Validation
             if (pageNumber < 1)
@@ -98,6 +102,26 @@ namespace Portal.WebApi.Controllers
                     $"Valid sort options are: {string.Join(", ", validSortOptions)}"));
             }
 
+            // Validate languageType
+            var validLanguageTypes = new[] { "Original", "Dubbed", "Subtitled" };
+            if (!string.IsNullOrEmpty(languageType) && !validLanguageTypes.Contains(languageType, StringComparer.OrdinalIgnoreCase))
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_LANGUAGE_TYPE",
+                    $"Valid language types are: {string.Join(", ", validLanguageTypes)}"));
+            }
+
+            // Parse restricted keywords
+            List<string>? restrictedKeywordsList = null;
+            if (!string.IsNullOrWhiteSpace(restrictedKeywords))
+            {
+                restrictedKeywordsList = restrictedKeywords
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(k => k.Trim())
+                    .Where(k => !string.IsNullOrWhiteSpace(k))
+                    .ToList();
+            }
+
             var query = new GetFilteredContentQuery
             {
                 ProfileId = profileId,
@@ -107,6 +131,8 @@ namespace Portal.WebApi.Controllers
                 SortBy = sortBy,
                 LanguageId = languageId,
                 LanguageType = languageType,
+                RestrictedKeywords = restrictedKeywordsList,
+                UseProfileRestrictions = useProfileRestrictions,
                 PageNumber = pageNumber,
                 PageSize = pageSize
             };
@@ -114,6 +140,7 @@ namespace Portal.WebApi.Controllers
             var result = await _mediator.Send(query, cancellationToken);
             return Ok(ApiResponse<GetFilteredContentResult>.Success(result));
         }
+    
 
         // -----------------------------------------
         // GET: api/Content/{id}

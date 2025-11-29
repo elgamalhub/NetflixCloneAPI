@@ -15,6 +15,9 @@ public class GetFilteredContentQuery : IRequest<GetFilteredContentResult>
     public Guid? LanguageId { get; init; }
     public string? LanguageType { get; init; } // Original / Dubbed / Subtitled
 
+    public List<string>? RestrictedKeywords { get; set; }
+    public bool UseProfileRestrictions { get; set; } = true;
+
 }
 
 public record GetFilteredContentResult(

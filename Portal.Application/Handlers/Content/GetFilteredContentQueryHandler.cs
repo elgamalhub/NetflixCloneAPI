@@ -3,6 +3,7 @@ using Portal.Application.DTOs.Content;
 using Portal.Application.Queries.CategoriesQueries;
 using Portal.Application.Queries.Content;
 using Portal.Domain.Interfaces;
+using System.Text.RegularExpressions;
 
 namespace Portal.Application.Handlers.Content
 {
@@ -25,16 +26,54 @@ namespace Portal.Application.Handlers.Content
             if (request.ContentTypeId.HasValue)
                 contentQuery = contentQuery.Where(c => c.ContentTypeId == request.ContentTypeId.Value);
 
-            // Filter by Profile (Kid)
+            // Collect restricted keywords
+            var restrictedKeywords = new List<string>();
+
+            // Add keywords from query parameter
+            if (request.RestrictedKeywords != null && request.RestrictedKeywords.Any())
+            {
+                restrictedKeywords.AddRange(request.RestrictedKeywords
+                    .Where(k => !string.IsNullOrWhiteSpace(k))
+                    .Select(k => k.Trim().ToLower()));
+            }
+
+            // Filter by Profile (Kid + Restricted Keywords)
             if (request.ProfileId.HasValue)
             {
                 var profile = await _unitOfWork.ProfileRepository.GetByIdAsync(request.ProfileId.Value, cancellationToken);
                 if (profile != null)
                 {
                     var profileType = await _unitOfWork.ProfileTypeRepository.GetByIdAsync(profile.ProfileTypeId, cancellationToken);
+
+                    // Apply age rating for Kids
                     if (profileType?.Name == "Kid")
                         contentQuery = contentQuery.Where(c => c.AgeRating <= KidMaxAgeRating);
+
+                    // Apply profile-level restrictions
+                    if (request.UseProfileRestrictions && !string.IsNullOrWhiteSpace(profile.RestrictedKeywords))
+                    {
+                        var profileKeywords = profile.RestrictedKeywords
+                            .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                            .Select(k => k.Trim().ToLower())
+                            .Where(k => !string.IsNullOrWhiteSpace(k));
+
+                        restrictedKeywords.AddRange(profileKeywords);
+                    }
                 }
+            }
+
+            // Apply restricted keywords filter
+            if (restrictedKeywords.Any())
+            {
+                // Remove duplicates and make case-insensitive
+                var uniqueKeywords = restrictedKeywords.Distinct().ToList();
+
+                contentQuery = contentQuery.Where(c =>
+                    !ContainsRestrictedKeywords(c.TitleEn, uniqueKeywords) &&
+                    !ContainsRestrictedKeywords(c.TitleAr, uniqueKeywords) &&
+                    !ContainsRestrictedKeywords(c.DescriptionEn, uniqueKeywords) &&
+                    !ContainsRestrictedKeywords(c.DescriptionAr, uniqueKeywords)
+                );
             }
 
             // Filter by CategoryIds
@@ -239,11 +278,29 @@ namespace Portal.Application.Handlers.Content
                     Emotions = emotionSummary,
                     UserReaction = userReaction,
                     IsInMyList = isInMyList,
-                    Languages = contentLanguages 
+                    Languages = contentLanguages
                 });
             }
 
             return new GetFilteredContentResult(contentDtos, totalCount, request.PageNumber, request.PageSize, totalPages);
+        }
+
+        /// <summary>
+        /// Check if text contains any restricted keywords
+        /// </summary>
+        private static bool ContainsRestrictedKeywords(string? text, List<string> keywords)
+        {
+            if (string.IsNullOrWhiteSpace(text) || !keywords.Any())
+                return false;
+
+            var lowerText = text.ToLower();
+
+            return keywords.Any(keyword =>
+            {
+                // Use word boundary regex for exact word matching
+                var pattern = $@"\b{Regex.Escape(keyword)}\b";
+                return Regex.IsMatch(lowerText, pattern, RegexOptions.IgnoreCase);
+            });
         }
     }
 }
