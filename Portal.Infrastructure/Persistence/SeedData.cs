@@ -376,10 +376,10 @@ public static class SeedData
               PaymentwayId = Guid.Parse("B0000000-2222-0000-0000-000000000002"), // Paymob
          PlatFormNAme = "Netflix Clone",
           SupporEmail = "support@netflixclone.com",
-         HomePageVedioUrl = "https://example.com/videos/home.mp4",
-       TVShowUrl = "https://example.com/videos/tvshows.mp4",
-     MoviesDefualtPreviewUrl = "https://example.com/videos/movies.mp4",
-  GamsDefualtPreviewUrl = "https://example.com/videos/games.mp4",
+         HomePageVedioUrl = "",
+       TVShowUrl = "",
+     MoviesDefualtPreviewUrl = "",
+  GamsDefualtPreviewUrl = "",
     EmailNotifications = true,
    PushNotifications = true,
        SmsNotifications = false
