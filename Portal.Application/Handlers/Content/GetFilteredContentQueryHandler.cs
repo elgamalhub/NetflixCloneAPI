@@ -26,10 +26,19 @@ namespace Portal.Application.Handlers.Content
             if (request.ContentTypeId.HasValue)
                 contentQuery = contentQuery.Where(c => c.ContentTypeId == request.ContentTypeId.Value);
 
+            // Filter by Availability based on ReleaseDate
+            var now = DateTime.UtcNow;
+            contentQuery = request.AvailabilityFilter?.ToLower() switch
+            {
+                "available" => contentQuery.Where(c => c.ReleaseDate <= now),
+                "upcoming" => contentQuery.Where(c => c.ReleaseDate > now),
+                "all" => contentQuery,
+                _ => contentQuery.Where(c => c.ReleaseDate <= now) // default: available only
+            };
+
             // Collect restricted keywords
             var restrictedKeywords = new List<string>();
 
-            // Add keywords from query parameter
             if (request.RestrictedKeywords != null && request.RestrictedKeywords.Any())
             {
                 restrictedKeywords.AddRange(request.RestrictedKeywords
@@ -37,7 +46,7 @@ namespace Portal.Application.Handlers.Content
                     .Select(k => k.Trim().ToLower()));
             }
 
-            // Filter by Profile (Kid + Restricted Keywords)
+            // Filter by Profile (Kid + Restricted Keywords + Age Rating from ParentControl)
             if (request.ProfileId.HasValue)
             {
                 var profile = await _unitOfWork.ProfileRepository.GetByIdAsync(request.ProfileId.Value, cancellationToken);
@@ -45,19 +54,34 @@ namespace Portal.Application.Handlers.Content
                 {
                     var profileType = await _unitOfWork.ProfileTypeRepository.GetByIdAsync(profile.ProfileTypeId, cancellationToken);
 
-                    // Apply age rating for Kids
+                    // Apply Kid profile age restriction
                     if (profileType?.Name == "Kid")
                         contentQuery = contentQuery.Where(c => c.AgeRating <= KidMaxAgeRating);
 
-                    // Apply profile-level restrictions
-                    if (request.UseProfileRestrictions && !string.IsNullOrWhiteSpace(profile.RestrictedKeywords))
+                    // Apply Parent Control restrictions if enabled
+                    if (request.UseProfileRestrictions)
                     {
-                        var profileKeywords = profile.RestrictedKeywords
-                            .Split(',', StringSplitOptions.RemoveEmptyEntries)
-                            .Select(k => k.Trim().ToLower())
-                            .Where(k => !string.IsNullOrWhiteSpace(k));
+                        var parentControl = await _unitOfWork.ProfileParentControlRepository
+                            .FindAsync(pc => pc.ChosenProfileId == request.ProfileId.Value, cancellationToken);
 
-                        restrictedKeywords.AddRange(profileKeywords);
+                        var activeParentControl = parentControl.FirstOrDefault();
+
+                        if (activeParentControl != null)
+                        {
+                            // Apply Age Rating restriction
+                            contentQuery = contentQuery.Where(c => c.AgeRating <= activeParentControl.AgeRate);
+
+                            // Apply Restriction keywords
+                            if (!string.IsNullOrWhiteSpace(activeParentControl.Restriction))
+                            {
+                                var parentControlKeywords = activeParentControl.Restriction
+                                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                                    .Select(k => k.Trim().ToLower())
+                                    .Where(k => !string.IsNullOrWhiteSpace(k));
+
+                                restrictedKeywords.AddRange(parentControlKeywords);
+                            }
+                        }
                     }
                 }
             }
@@ -65,7 +89,6 @@ namespace Portal.Application.Handlers.Content
             // Apply restricted keywords filter
             if (restrictedKeywords.Any())
             {
-                // Remove duplicates and make case-insensitive
                 var uniqueKeywords = restrictedKeywords.Distinct().ToList();
 
                 contentQuery = contentQuery.Where(c =>
@@ -89,23 +112,21 @@ namespace Portal.Application.Handlers.Content
                 contentQuery = contentQuery.Where(c => contentIdsWithCategories.Contains(c.Id));
             }
 
-            // Filter by Release Year
+            // Filter by Release Year (only if specified)
             if (request.ReleaseYear.HasValue)
             {
-                contentQuery = contentQuery.Where(c => c.ReleaseDate.Year == request.ReleaseYear.Value)
-                                           .OrderByDescending(c => c.ReleaseDate);
+                contentQuery = contentQuery.Where(c => c.ReleaseDate.Year == request.ReleaseYear.Value);
             }
-            else
+
+            // Sorting
+            contentQuery = request.SortBy?.ToLower() switch
             {
-                contentQuery = request.SortBy?.ToLower() switch
-                {
-                    "title_asc" or "a-z" => contentQuery.OrderBy(c => c.TitleEn),
-                    "title_desc" or "z-a" => contentQuery.OrderByDescending(c => c.TitleEn),
-                    "release_date_asc" or "oldest" => contentQuery.OrderBy(c => c.ReleaseDate),
-                    "release_date_desc" or "newest" => contentQuery.OrderByDescending(c => c.ReleaseDate),
-                    _ => contentQuery.OrderByDescending(c => c.ReleaseDate)
-                };
-            }
+                "title_asc" or "a-z" => contentQuery.OrderBy(c => c.TitleEn),
+                "title_desc" or "z-a" => contentQuery.OrderByDescending(c => c.TitleEn),
+                "release_date_asc" or "oldest" => contentQuery.OrderBy(c => c.ReleaseDate),
+                "release_date_desc" or "newest" => contentQuery.OrderByDescending(c => c.ReleaseDate),
+                _ => contentQuery.OrderByDescending(c => c.ReleaseDate) // Default: newest first
+            };
 
             // Filter by Language
             var allContentLanguages = await _unitOfWork.ContentLanguageRepository.GetAllAsync(cancellationToken);
@@ -196,7 +217,6 @@ namespace Portal.Application.Handlers.Content
 
                 var contentType = contentTypeDict.GetValueOrDefault(content.ContentTypeId);
 
-                // Languages for this content
                 var contentLanguages = allContentLanguages
                     .Where(cl => cl.ContentId == content.Id)
                     .Select(cl => new ContentLanguageDto
@@ -208,7 +228,6 @@ namespace Portal.Application.Handlers.Content
                     })
                     .ToList();
 
-                // Emotions summary
                 var emotionSummary = new List<EmotionSummaryDto>();
                 if (reactionsByContent.TryGetValue(content.Id, out var reactions))
                 {
@@ -231,7 +250,6 @@ namespace Portal.Application.Handlers.Content
                         .ToList();
                 }
 
-                // User reaction
                 UserReactionSummaryDto? userReaction = null;
                 if (userReactions != null && userReactions.TryGetValue(content.Id, out var reaction))
                 {
@@ -248,6 +266,14 @@ namespace Portal.Application.Handlers.Content
 
                 bool isInMyList = savedContentIds?.Contains(content.Id) ?? false;
 
+                // Calculate if upcoming and days until release
+                bool isUpcoming = content.ReleaseDate > now;
+                int? daysUntilRelease = null;
+                if (isUpcoming)
+                {
+                    daysUntilRelease = (int)Math.Ceiling((content.ReleaseDate - now).TotalDays);
+                }
+
                 contentDtos.Add(new ContentBasedProfileDto
                 {
                     Id = content.Id,
@@ -263,6 +289,8 @@ namespace Portal.Application.Handlers.Content
                     Duration = content.Duration,
                     VideoUrl = content.VideoUrl,
                     ReleaseDate = content.ReleaseDate,
+                    IsUpcoming = isUpcoming,
+                    DaysUntilRelease = daysUntilRelease,
                     AgeRating = content.AgeRating,
                     Categories = categories,
                     EpisodeCount = content.Episodes?.Count ?? 0,
@@ -285,9 +313,6 @@ namespace Portal.Application.Handlers.Content
             return new GetFilteredContentResult(contentDtos, totalCount, request.PageNumber, request.PageSize, totalPages);
         }
 
-        /// <summary>
-        /// Check if text contains any restricted keywords
-        /// </summary>
         private static bool ContainsRestrictedKeywords(string? text, List<string> keywords)
         {
             if (string.IsNullOrWhiteSpace(text) || !keywords.Any())
@@ -297,7 +322,6 @@ namespace Portal.Application.Handlers.Content
 
             return keywords.Any(keyword =>
             {
-                // Use word boundary regex for exact word matching
                 var pattern = $@"\b{Regex.Escape(keyword)}\b";
                 return Regex.IsMatch(lowerText, pattern, RegexOptions.IgnoreCase);
             });

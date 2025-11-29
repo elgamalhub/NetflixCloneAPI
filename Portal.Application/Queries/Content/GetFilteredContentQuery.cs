@@ -17,6 +17,7 @@ public class GetFilteredContentQuery : IRequest<GetFilteredContentResult>
 
     public List<string>? RestrictedKeywords { get; set; }
     public bool UseProfileRestrictions { get; set; } = true;
+    public string? AvailabilityFilter { get; set; } = "available";
 
 }
 

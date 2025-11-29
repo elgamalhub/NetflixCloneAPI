@@ -28,6 +28,9 @@ public class ContentBasedProfileDto
     public bool IsInMyList { get; set; }
     public List<ContentLanguageDto> Languages { get; set; } = new();
 
+    public bool IsUpcoming { get; set; } // Is ReleaseDate in the future?
+    public int? DaysUntilRelease { get; set; } // Days until ReleaseDate
+
 }
 
 public class ContentLanguageDto

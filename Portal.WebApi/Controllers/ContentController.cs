@@ -64,8 +64,9 @@ namespace Portal.WebApi.Controllers
             [FromQuery] string? sortBy,
             [FromQuery] Guid? languageId,
             [FromQuery] string? languageType,
-            [FromQuery] string? restrictedKeywords, // NEW: Comma-separated keywords
-            [FromQuery] bool useProfileRestrictions = true, // NEW: Use profile restrictions
+            [FromQuery] string? restrictedKeywords,
+            [FromQuery] bool useProfileRestrictions = true,
+            [FromQuery] string? availabilityFilter = "available",
             [FromQuery] int pageNumber = 1,
             [FromQuery] int pageSize = 20,
             CancellationToken cancellationToken = default)
@@ -85,15 +86,13 @@ namespace Portal.WebApi.Controllers
                     "Page size must be between 1 and 100"));
             }
 
-            // Validate release year
-            if (releaseYear.HasValue && (releaseYear < 1900 || releaseYear > DateTime.Now.Year + 5))
+            if (releaseYear.HasValue && (releaseYear < 1900 || releaseYear > DateTime.Now.Year + 10))
             {
                 return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
                     "INVALID_RELEASE_YEAR",
-                    "Release year must be between 1900 and current year + 5"));
+                    "Release year must be between 1900 and current year + 10"));
             }
 
-            // Validate sortBy parameter
             var validSortOptions = new[] { "title_asc", "title_desc", "a-z", "z-a", "release_date_asc", "release_date_desc", "newest", "oldest" };
             if (!string.IsNullOrEmpty(sortBy) && !validSortOptions.Contains(sortBy.ToLower()))
             {
@@ -102,7 +101,6 @@ namespace Portal.WebApi.Controllers
                     $"Valid sort options are: {string.Join(", ", validSortOptions)}"));
             }
 
-            // Validate languageType
             var validLanguageTypes = new[] { "Original", "Dubbed", "Subtitled" };
             if (!string.IsNullOrEmpty(languageType) && !validLanguageTypes.Contains(languageType, StringComparer.OrdinalIgnoreCase))
             {
@@ -111,7 +109,14 @@ namespace Portal.WebApi.Controllers
                     $"Valid language types are: {string.Join(", ", validLanguageTypes)}"));
             }
 
-            // Parse restricted keywords
+            var validAvailabilityFilters = new[] { "available", "upcoming", "all" };
+            if (!string.IsNullOrEmpty(availabilityFilter) && !validAvailabilityFilters.Contains(availabilityFilter.ToLower()))
+            {
+                return BadRequest(ApiResponse<GetFilteredContentResult>.Failure(
+                    "INVALID_AVAILABILITY_FILTER",
+                    $"Valid availability filters are: {string.Join(", ", validAvailabilityFilters)}"));
+            }
+
             List<string>? restrictedKeywordsList = null;
             if (!string.IsNullOrWhiteSpace(restrictedKeywords))
             {
@@ -133,6 +138,7 @@ namespace Portal.WebApi.Controllers
                 LanguageType = languageType,
                 RestrictedKeywords = restrictedKeywordsList,
                 UseProfileRestrictions = useProfileRestrictions,
+                AvailabilityFilter = availabilityFilter,
                 PageNumber = pageNumber,
                 PageSize = pageSize
             };
@@ -140,7 +146,7 @@ namespace Portal.WebApi.Controllers
             var result = await _mediator.Send(query, cancellationToken);
             return Ok(ApiResponse<GetFilteredContentResult>.Success(result));
         }
-    
+
 
         // -----------------------------------------
         // GET: api/Content/{id}
