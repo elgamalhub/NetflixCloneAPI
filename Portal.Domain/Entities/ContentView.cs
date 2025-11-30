@@ -22,5 +22,11 @@ namespace Portal.Domain.Entities
             IsCompleted = isCompleted;
             WatchedAt = DateTime.UtcNow;
         }
+        public void Update(int watchDuration, bool isCompleted)
+        {
+            WatchDuration = watchDuration;
+            IsCompleted = isCompleted;
+            WatchedAt = DateTime.UtcNow; // Update timestamp
+        }
     }
 }

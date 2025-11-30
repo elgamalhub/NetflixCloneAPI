@@ -6,6 +6,7 @@ using Portal.Application.Queries.ContentViewQueries;
 using Portal.Shared.DTOs;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Portal.WebApi.Controllers
@@ -22,7 +23,7 @@ namespace Portal.WebApi.Controllers
         }
 
         /// <summary>
-        /// Record a content view
+        /// Record a new content view
         /// </summary>
         [HttpPost("ViewContent")]
         [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
@@ -38,9 +39,49 @@ namespace Portal.WebApi.Controllers
 
                 return BadRequest(ApiResponse<bool>.Failure("CONTENT_VIEW_FAILED", "Failed to record content view"));
             }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ApiResponse<bool>.Failure("VALIDATION_ERROR", ex.Message));
+            }
             catch (Exception ex)
             {
                 return BadRequest(ApiResponse<bool>.Failure("CONTENT_VIEW_ERROR", ex.Message));
+            }
+        }
+
+        /// <summary>
+        /// Update an existing content view (e.g., update watch duration or completion status)
+        /// </summary>
+        [HttpPut("{id}")]
+        [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> UpdateContentView(Guid id, [FromBody] UpdateContentViewCommand command)
+        {
+            // Ensure URL ID matches body ID
+            if (id != command.Id)
+            {
+                return BadRequest(ApiResponse<bool>.Failure(
+                    "ID_MISMATCH",
+                    "URL ID and body ID do not match"));
+            }
+
+            try
+            {
+                var result = await _mediator.Send(command);
+
+                if (result)
+                    return Ok(ApiResponse<bool>.Success(true));
+
+                return BadRequest(ApiResponse<bool>.Failure("UPDATE_FAILED", "Failed to update content view"));
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(ApiResponse<bool>.Failure("CONTENT_VIEW_NOT_FOUND", ex.Message));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ApiResponse<bool>.Failure("UPDATE_ERROR", ex.Message));
             }
         }
 
