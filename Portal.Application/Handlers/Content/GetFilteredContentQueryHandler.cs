@@ -36,6 +36,16 @@ namespace Portal.Application.Handlers.Content
                 _ => contentQuery.Where(c => c.ReleaseDate <= now) // default: available only
             };
 
+            {
+                var searchTerm = request.SearchText.Trim().ToLower();
+                contentQuery = contentQuery.Where(c =>
+                    (c.TitleEn != null && c.TitleEn.ToLower().Contains(searchTerm)) ||
+                    (c.TitleAr != null && c.TitleAr.ToLower().Contains(searchTerm)) ||
+                    (c.DescriptionEn != null && c.DescriptionEn.ToLower().Contains(searchTerm)) ||
+                    (c.DescriptionAr != null && c.DescriptionAr.ToLower().Contains(searchTerm))
+                );
+            }
+
             // Collect restricted keywords
             var restrictedKeywords = new List<string>();
 

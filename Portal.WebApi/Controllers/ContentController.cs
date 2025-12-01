@@ -57,19 +57,20 @@ namespace Portal.WebApi.Controllers
         [ProducesResponseType(typeof(ApiResponse<GetFilteredContentResult>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<GetFilteredContentResult>), StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<ApiResponse<GetFilteredContentResult>>> GetFilteredContent(
-            [FromQuery] Guid? profileId,
-            [FromQuery] Guid? contentTypeId,
-            [FromQuery] List<Guid>? categoryIds,
-            [FromQuery] int? releaseYear,
-            [FromQuery] string? sortBy,
-            [FromQuery] Guid? languageId,
-            [FromQuery] string? languageType,
-            [FromQuery] string? restrictedKeywords,
-            [FromQuery] bool useProfileRestrictions = true,
-            [FromQuery] string? availabilityFilter = "available",
-            [FromQuery] int pageNumber = 1,
-            [FromQuery] int pageSize = 20,
-            CancellationToken cancellationToken = default)
+    [FromQuery] Guid? profileId,
+    [FromQuery] Guid? contentTypeId,
+    [FromQuery] List<Guid>? categoryIds,
+    [FromQuery] int? releaseYear,
+    [FromQuery] string? sortBy,
+    [FromQuery] string? searchText, 
+    [FromQuery] Guid? languageId,
+    [FromQuery] string? languageType,
+    [FromQuery] string? restrictedKeywords,
+    [FromQuery] bool useProfileRestrictions = true,
+    [FromQuery] string? availabilityFilter = "available",
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 20,
+    CancellationToken cancellationToken = default)
         {
             // Validation
             if (pageNumber < 1)
@@ -134,6 +135,7 @@ namespace Portal.WebApi.Controllers
                 CategoryIds = categoryIds,
                 ReleaseYear = releaseYear,
                 SortBy = sortBy,
+                SearchText = searchText,
                 LanguageId = languageId,
                 LanguageType = languageType,
                 RestrictedKeywords = restrictedKeywordsList,
