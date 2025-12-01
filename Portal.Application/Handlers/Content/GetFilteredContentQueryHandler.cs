@@ -28,14 +28,17 @@ namespace Portal.Application.Handlers.Content
 
             // Filter by Availability based on ReleaseDate
             var now = DateTime.UtcNow;
-            contentQuery = request.AvailabilityFilter?.ToLower() switch
+            var availabilityFilter = request.AvailabilityFilter?.ToLower() ?? "available";
+            contentQuery = availabilityFilter switch
             {
                 "available" => contentQuery.Where(c => c.ReleaseDate <= now),
                 "upcoming" => contentQuery.Where(c => c.ReleaseDate > now),
                 "all" => contentQuery,
-                _ => contentQuery.Where(c => c.ReleaseDate <= now) // default: available only
+                _ => contentQuery.Where(c => c.ReleaseDate <= now)
             };
 
+            // ===== إضافة فلتر البحث النصي =====
+            if (!string.IsNullOrWhiteSpace(request.SearchText))
             {
                 var searchTerm = request.SearchText.Trim().ToLower();
                 contentQuery = contentQuery.Where(c =>
@@ -129,13 +132,14 @@ namespace Portal.Application.Handlers.Content
             }
 
             // Sorting
-            contentQuery = request.SortBy?.ToLower() switch
+            var sortBy = request.SortBy?.ToLower() ?? "newest";
+            contentQuery = sortBy switch
             {
                 "title_asc" or "a-z" => contentQuery.OrderBy(c => c.TitleEn),
                 "title_desc" or "z-a" => contentQuery.OrderByDescending(c => c.TitleEn),
                 "release_date_asc" or "oldest" => contentQuery.OrderBy(c => c.ReleaseDate),
                 "release_date_desc" or "newest" => contentQuery.OrderByDescending(c => c.ReleaseDate),
-                _ => contentQuery.OrderByDescending(c => c.ReleaseDate) // Default: newest first
+                _ => contentQuery.OrderByDescending(c => c.ReleaseDate)
             };
 
             // Filter by Language
