@@ -23,7 +23,7 @@ public class CreateProfileCommandHandler : IRequestHandler<CreateProfileCommand,
     {
         // Check if user is admin
         var user = await _unitOfWork.UserRepository.GetByIdAsync(request.UserId, cancellationToken);
-        if (user != null && user.Role.Name == "Admin")
+        if (user != null && user.RoleId == Guid.Parse("11111111-1111-1111-1111-111111111111"))
             return ApiResponse<CreateProfileResponseDto>.Failure("ADMIN_PROFILE_FORBIDDEN", "Admin accounts cannot have profiles.");
 
         // Check max profiles
