@@ -15,9 +15,9 @@ public class StripeSettings
 
     public StripeSettings(IConfiguration configuration)
     {
-        PublishableKey = configuration["STRIPE_PUBLISHABLE_KEY"] ?? string.Empty;
-        SecretKey = configuration["STRIPE_SECRET_KEY"] ?? string.Empty;
+        PublishableKey = "pk_test_51SVc5URPhlIrXzW4gybVB9qAJAf8Grqc9xxwTuPeMe0Tzas8HtwJkAKXayHWXk37LJIT6YGDwZGWGSxEjDJ3WHFP007AVJOQy1" ?? string.Empty;
+        SecretKey = "sk_test_51SVc5URPhlIrXzW4dJHPGlRlgqUby1OTrE8erOYEp5kkxR3KrZt3W1VlaiOLKRxzj9xeXdCun13vMYOsLxK0k9Y300PeGCgO8Q" ?? string.Empty;
         WebhookSecret = configuration["STRIPE_WEBHOOK_SECRET"] ?? string.Empty;
-        IsTestMode = configuration["STRIPE_IS_TEST_MODE"] == "true";
+        IsTestMode =  true;
     }
 }
